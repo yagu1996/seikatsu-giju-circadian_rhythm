@@ -1,0 +1,2429 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="vitals">
+  <title>人間関係とコミュニケーションB 問題集</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Vitals) */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      /* Text */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      /* Rules */
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      /* Accents */
+      --primary: #0f7c8a;
+      --primary-hover: #0b636f;
+      --on-primary: #ffffff;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --tertiary-soft: #e6f4ec;
+      --error: #b3261e;
+      --error-soft: #fbeae9;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      /* Semantic & Focus */
+      --positive: #2e7d4f;
+      --warning: #b86e00;
+      --warning-soft: #fdf4e3;
+      --focus: #0f7c8a;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans JP', 'Figtree', sans-serif;
+      --font-body: 'Noto Sans JP', 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Noto Sans JP', 'Figtree', sans-serif;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.55rem, 1.25rem + 1.1vw, 2.15rem);
+      --headline-size: clamp(1.18rem, 1.05rem + 0.45vw, 1.4rem);
+      --subhead-size: clamp(1.02rem, 0.98rem + 0.2vw, 1.125rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.02rem);
+      --label-size: 0.78rem;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+      --focus-ring: 0 0 0 3px var(--surface-container-high), 0 0 0 5px var(--focus);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-text-size-adjust: 100%;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    /* Ruby styling for effortless reading */
+    ruby {
+      ruby-position: over;
+      ruby-align: center;
+    }
+    rt {
+      font-size: 0.58em;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      line-height: 1.1;
+      letter-spacing: 0;
+      user-select: none;
+    }
+    .btn-primary rt, .chip-active rt {
+      color: var(--on-primary);
+      opacity: 0.92;
+    }
+
+    /* Top bar & page container */
+    .page-shell {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+    }
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg) var(--space-md) var(--space-xl);
+      max-width: 880px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header / Title Block */
+    .title-block {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-primary-container);
+      background: var(--primary-container);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      margin-bottom: var(--space-sm);
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      line-height: 1.45;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .lede {
+      font-size: var(--subhead-size);
+      line-height: 1.85;
+      color: var(--on-surface-variant);
+      margin: var(--space-sm) 0 0;
+    }
+
+    /* Vitals Status Card */
+    .status-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+    .status-card[data-status="info"] {
+      background: var(--primary-container);
+      border-left-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+    .status-card[data-status="ok"] {
+      border-left-color: var(--tertiary);
+    }
+    .status-card[data-status="alert"] {
+      border-left-color: var(--error);
+    }
+    .notice-heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.6;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-primary-container);
+    }
+    .notice-body {
+      margin: 0;
+      line-height: 1.85;
+      font-size: var(--body-size);
+      color: var(--on-primary-container);
+    }
+    .notice-heading rt, .notice-body rt {
+      color: var(--on-primary-container);
+    }
+
+    /* Student Info Form Card */
+    .section-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.65;
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.9rem;
+      line-height: 1.8;
+      color: var(--on-surface);
+    }
+    .text-input {
+      width: 100%;
+      min-height: 48px;
+      padding: 0.65rem 0.85rem;
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 1rem;
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .text-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: var(--focus-ring);
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      margin-top: var(--space-md);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 46px;
+      padding: 0.6rem 1.15rem;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-align: center;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary {
+      background: var(--background);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover { background: var(--surface-container-low); }
+    .btn-success {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .btn-success:hover { background: var(--secondary); }
+    .btn-success rt { color: var(--on-primary); opacity: 0.92; }
+    .btn-danger-ghost {
+      background: var(--background);
+      color: var(--error);
+      border-color: var(--outline-variant);
+    }
+    .btn-danger-ghost:hover { background: var(--error-soft); border-color: var(--error); }
+    .btn-sm {
+      min-height: 44px;
+      padding: 0.45rem 0.95rem;
+      font-size: 0.9rem;
+    }
+
+    /* Inline Feedback Banner */
+    .feedback-msg {
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.92rem;
+      line-height: 1.8;
+      display: none;
+    }
+    .feedback-msg.show { display: block; }
+    .feedback-msg.ok {
+      background: var(--tertiary-soft);
+      color: var(--secondary);
+      border: 1px solid var(--tertiary);
+    }
+    .feedback-msg.ok rt { color: var(--secondary); }
+    .feedback-msg.info {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--primary);
+    }
+    .feedback-msg.info rt { color: var(--on-primary-container); }
+    .feedback-msg.warn {
+      background: var(--warning-soft);
+      color: var(--on-surface);
+      border: 1px solid var(--warning);
+    }
+
+    /* KPI / Progress Summary */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .kpi-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .kpi-card[data-status="ok"] { border-left-color: var(--tertiary); }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      line-height: 1.7;
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.85rem);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      margin-top: var(--space-xs);
+      line-height: 1.25;
+    }
+    .kpi-sub {
+      font-size: 0.8rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+      line-height: 1.65;
+    }
+
+    /* Target reference-range progress bar (Vitals Treatment 5) */
+    .meter-wrap {
+      margin-top: var(--space-sm);
+    }
+    .meter-labels {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+      line-height: 1.7;
+    }
+    .meter-svg {
+      width: 100%;
+      height: 22px;
+      display: block;
+    }
+    .meter-track {
+      fill: var(--surface-container-low);
+      stroke: var(--outline-variant);
+      stroke-width: 1;
+    }
+    .range-band {
+      fill: var(--tertiary);
+      fill-opacity: 0.14;
+      stroke: none;
+    }
+    .meter-fill {
+      fill: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .meter-fill.pass {
+      fill: var(--tertiary);
+    }
+    .meter-threshold {
+      stroke: var(--outline);
+      stroke-width: 1.5;
+      stroke-dasharray: 3 3;
+    }
+
+    /* Filter & Range Controls */
+    .controls-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .filter-group-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+      line-height: 1.7;
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .filter-chip {
+      min-height: 44px;
+      padding: 0.4rem 0.9rem;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .filter-chip:hover {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+    }
+    .filter-chip:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+    .filter-chip.chip-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Question List */
+    .questions-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+    .q-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+      transition: border-left-color var(--dur-short) var(--ease-out);
+    }
+    .q-card[data-state="answered"] {
+      border-left-color: var(--primary);
+    }
+    .q-card[data-state="correct"] {
+      border-left-color: var(--tertiary);
+    }
+    .q-card[data-state="incorrect"] {
+      border-left-color: var(--error);
+    }
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .q-num-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .q-number {
+      font-family: var(--font-headline);
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.6;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.78rem;
+      line-height: 1.6;
+      padding: 0.15rem 0.65rem;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+    }
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-status="info"] rt { color: var(--on-primary-container); }
+    .chip[data-status="ok"] {
+      background: var(--tertiary-soft);
+      color: var(--secondary);
+    }
+    .chip[data-status="ok"] rt { color: var(--secondary); }
+    .chip[data-status="alert"] {
+      background: var(--error-soft);
+      color: var(--error);
+    }
+    .chip[data-status="alert"] rt { color: var(--error); }
+
+    .q-stem {
+      font-size: 1.04rem;
+      line-height: 2.15;
+      color: var(--on-surface);
+      margin: var(--space-sm) 0 var(--space-md);
+    }
+    .blank-mark {
+      display: inline-block;
+      min-width: 4.5rem;
+      padding: 0 0.45rem;
+      margin: 0 0.15rem;
+      border-bottom: 2px solid var(--primary);
+      background: var(--surface-container-low);
+      border-radius: 0.25rem;
+      text-align: center;
+      font-weight: 700;
+      color: var(--on-primary-container);
+      line-height: 1.8;
+    }
+
+    /* 4-Choice Options */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 52px;
+      padding: 0.6rem 0.85rem;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      text-align: left;
+      line-height: 1.9;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+    }
+    .option-btn:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+    .option-badge {
+      flex-shrink: 0;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--primary);
+      line-height: 1;
+    }
+    .option-text {
+      flex: 1;
+      font-weight: 500;
+    }
+    .option-btn.selected {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+    .option-btn.selected .option-badge {
+      color: var(--on-primary-container);
+    }
+    .option-btn.opt-correct {
+      background: var(--tertiary-soft);
+      border-color: var(--tertiary);
+      box-shadow: inset 0 0 0 1px var(--tertiary);
+      color: var(--secondary);
+    }
+    .option-btn.opt-correct .option-badge,
+    .option-btn.opt-correct rt {
+      color: var(--secondary);
+    }
+    .option-btn.opt-wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+      box-shadow: inset 0 0 0 1px var(--error);
+      color: var(--error);
+    }
+    .option-btn.opt-wrong .option-badge,
+    .option-btn.opt-wrong rt {
+      color: var(--error);
+    }
+
+    /* Per-question footer & explanation */
+    .q-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .q-inline-warn {
+      font-size: 0.88rem;
+      color: var(--error);
+      line-height: 1.75;
+      display: none;
+    }
+    .q-inline-warn.show { display: inline-block; }
+
+    .explanation-box {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border-left: var(--status-bar-width) solid var(--primary);
+      line-height: 2.0;
+      display: none;
+    }
+    .explanation-box.show { display: block; }
+    .explanation-box[data-result="ok"] {
+      background: var(--tertiary-soft);
+      border-left-color: var(--tertiary);
+    }
+    .explanation-box[data-result="alert"] {
+      background: var(--error-soft);
+      border-left-color: var(--error);
+    }
+    .exp-title {
+      font-weight: 800;
+      font-size: 0.95rem;
+      margin-bottom: var(--space-xs);
+      line-height: 1.8;
+    }
+    .exp-body {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      line-height: 2.05;
+    }
+
+    /* Classroom Submission Area */
+    .copy-preview-wrap {
+      margin-top: var(--space-md);
+      display: none;
+    }
+    .copy-preview-wrap.show { display: block; }
+    .copy-textarea {
+      width: 100%;
+      min-height: 160px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.85rem;
+      line-height: 1.5;
+      resize: vertical;
+    }
+    .empty-state {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      text-align: center;
+      color: var(--on-surface-variant);
+      line-height: 1.9;
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-xl);
+        gap: var(--space-md);
+      }
+      .title-block, .section-card, .q-card, .status-card {
+        padding: var(--space-md);
+      }
+      .form-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--space-sm);
+      }
+      .kpi-card {
+        padding: var(--space-sm);
+      }
+      .options-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .btn-row .btn {
+        flex: 1 1 auto;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <main class="page-grid">
+
+      <!-- 1. Title Header -->
+      <header class="title-block">
+        <span class="kicker">
+          <ruby>介護福祉<rt>かいごふくし</rt></ruby> <ruby>第<rt>だい</rt></ruby>3<ruby>章<rt>しょう</rt></ruby> チームマネジメント
+        </span>
+        <h1 class="title">
+          <ruby>人間関係<rt>にんげんかんけい</rt></ruby>とコミュニケーションB <ruby>問題集<rt>もんだいしゅう</rt></ruby>
+        </h1>
+        <p class="lede">
+          <ruby>介護実践<rt>かいごじっせん</rt></ruby>におけるチームマネジメント（<ruby>全<rt>ぜん</rt></ruby>100<ruby>問<rt>もん</rt></ruby>・4<ruby>択<rt>たく</rt></ruby><ruby>穴埋<rt>あなう</rt></ruby>め<ruby>問題<rt>もんだい</rt></ruby>）です。<ruby>空欄<rt>くうらん</rt></ruby>に<ruby>入<rt>はい</rt></ruby>る<ruby>適切<rt>てきせつ</rt></ruby>な<ruby>用語<rt>ようご</rt></ruby>を①〜④から<ruby>選<rt>えら</rt></ruby>んでください。
+        </p>
+      </header>
+
+      <!-- 2. Browser Notice -->
+      <section class="status-card" data-status="info" aria-label="ちゅういがき">
+        <h2 class="notice-heading">
+          SafariやChromeなどのブラウザで<ruby>開<rt>ひら</rt></ruby>いてください
+        </h2>
+        <p class="notice-body">
+          LINEやGoogle Classroomのアプリ<ruby>内画面<rt>ないがめん</rt></ruby>のまま<ruby>開<rt>ひら</rt></ruby>くと、<ruby>解答<rt>かいとう</rt></ruby>の<ruby>保存<rt>ほぞん</rt></ruby>やコピーがうまく<ruby>動<rt>うご</rt></ruby>かないことがあります。<ruby>必<rt>かなら</rt></ruby>ずSafariやChromeなどのブラウザで<ruby>開<rt>ひら</rt></ruby>き<ruby>直<rt>なお</rt></ruby>してから<ruby>取<rt>と</rt></ruby>り<ruby>組<rt>く</rt></ruby>んでください。
+        </p>
+      </section>
+
+      <!-- 3. Student Info & Save Card -->
+      <section class="section-card" aria-label="がくせいじょうほう">
+        <h2 class="section-title">
+          <ruby>学生情報<rt>がくせいじょうほう</rt></ruby>の<ruby>入力<rt>にゅうりょく</rt></ruby>と<ruby>保存<rt>ほぞん</rt></ruby>
+        </h2>
+        <div class="form-grid">
+          <div class="field-group">
+            <label class="field-label" for="input-class">
+              <ruby>組<rt>くみ</rt></ruby>（クラス）
+            </label>
+            <input type="text" id="input-class" class="text-input" autocomplete="off" placeholder="れい: 1A" oninput="syncInputsToState()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="input-id">
+              <ruby>学籍番号<rt>がくせきばんごう</rt></ruby>
+            </label>
+            <input type="text" id="input-id" class="text-input" autocomplete="off" placeholder="れい: 26001" oninput="syncInputsToState()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="input-name">
+              <ruby>氏名<rt>しめい</rt></ruby>
+            </label>
+            <input type="text" id="input-name" class="text-input" autocomplete="name" placeholder="れい: たなか たろう" oninput="syncInputsToState()">
+          </div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" onclick="saveAllState(true)">
+            <ruby>保存<rt>ほぞん</rt></ruby>
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="gradeAllQuestions()">
+            まとめて<ruby>答<rt>こた</rt></ruby>え<ruby>合<rt>あ</rt></ruby>わせ
+          </button>
+          <button type="button" class="btn btn-success" onclick="copySubmissionText()">
+            <ruby>提出用<rt>ていしゅつよう</rt></ruby>テキストをコピー
+          </button>
+        </div>
+        <div id="top-feedback" class="feedback-msg" role="status" aria-live="polite"></div>
+      </section>
+
+      <!-- 4. Progress & Score Summary -->
+      <section class="section-card" aria-label="しんちょくととくてん">
+        <h2 class="section-title">
+          <ruby>学習<rt>がくしゅう</rt></ruby>の<ruby>進捗<rt>しんちょく</rt></ruby>・<ruby>得点<rt>とくてん</rt></ruby>
+        </h2>
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label"><ruby>解答<rt>かいとう</rt></ruby><ruby>済<rt>ず</rt></ruby>み</div>
+            <div class="kpi-value" id="kpi-answered">0 / 100</div>
+            <div class="kpi-sub"><ruby>選択<rt>せんたく</rt></ruby>した<ruby>問題数<rt>もんだいすう</rt></ruby></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><ruby>採点<rt>さいてん</rt></ruby><ruby>済<rt>ず</rt></ruby>み</div>
+            <div class="kpi-value" id="kpi-checked">0 / 100</div>
+            <div class="kpi-sub"><ruby>答<rt>こた</rt></ruby>え<ruby>合<rt>あ</rt></ruby>わせ<ruby>済<rt>ず</rt></ruby>み</div>
+          </div>
+          <div class="kpi-card" id="kpi-score-card">
+            <div class="kpi-label"><ruby>正解数<rt>せいかいすう</rt></ruby>（<ruby>得点<rt>とくてん</rt></ruby>）</div>
+            <div class="kpi-value" id="kpi-score">0 <ruby>点<rt>てん</rt></ruby></div>
+            <div class="kpi-sub" id="kpi-rate"><ruby>正答率<rt>せいとうりつ</rt></ruby> 0%</div>
+          </div>
+        </div>
+        <div class="meter-wrap">
+          <div class="meter-labels">
+            <span><ruby>得点<rt>とくてん</rt></ruby>ゲージ（<ruby>全<rt>ぜん</rt></ruby>100<ruby>問<rt>もん</rt></ruby>）</span>
+            <span><ruby>合格<rt>ごうかく</rt></ruby><ruby>目標<rt>もくひょう</rt></ruby>：60<ruby>点<rt>てん</rt></ruby><ruby>以上<rt>いじょう</rt></ruby></span>
+          </div>
+          <svg class="meter-svg" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">
+            <rect class="meter-track" x="0" y="1" width="100" height="8" rx="4"></rect>
+            <rect class="range-band" x="60" y="1" width="40" height="8" rx="2"></rect>
+            <rect id="meter-fill" class="meter-fill" x="0" y="1" width="0" height="8" rx="4"></rect>
+            <line class="meter-threshold" x1="60" y1="0" x2="60" y2="10"></line>
+          </svg>
+        </div>
+      </section>
+
+      <!-- 5. Filter & Range Navigation -->
+      <section class="section-card" aria-label="しぼりこみとひょうじはんい">
+        <div class="controls-stack">
+          <div>
+            <div class="filter-group-label"><ruby>表示<rt>ひょうじ</rt></ruby><ruby>範囲<rt>はんい</rt></ruby></div>
+            <div class="chip-row" id="range-chips">
+              <button type="button" class="filter-chip chip-active" data-range="all" onclick="setRangeFilter('all', this)">
+                <ruby>全<rt>ぜん</rt></ruby>100<ruby>問<rt>もん</rt></ruby>
+              </button>
+              <button type="button" class="filter-chip" data-range="0-20" onclick="setRangeFilter('0-20', this)">
+                <ruby>問<rt>とい</rt></ruby>1〜20
+              </button>
+              <button type="button" class="filter-chip" data-range="20-40" onclick="setRangeFilter('20-40', this)">
+                <ruby>問<rt>とい</rt></ruby>21〜40
+              </button>
+              <button type="button" class="filter-chip" data-range="40-60" onclick="setRangeFilter('40-60', this)">
+                <ruby>問<rt>とい</rt></ruby>41〜60
+              </button>
+              <button type="button" class="filter-chip" data-range="60-80" onclick="setRangeFilter('60-80', this)">
+                <ruby>問<rt>とい</rt></ruby>61〜80
+              </button>
+              <button type="button" class="filter-chip" data-range="80-100" onclick="setRangeFilter('80-100', this)">
+                <ruby>問<rt>とい</rt></ruby>81〜100
+              </button>
+            </div>
+          </div>
+          <div>
+            <div class="filter-group-label"><ruby>状態<rt>じょうたい</rt></ruby>で<ruby>絞<rt>しぼ</rt></ruby>り<ruby>込<rt>こ</rt></ruby>み</div>
+            <div class="chip-row" id="status-chips">
+              <button type="button" class="filter-chip chip-active" data-status-filter="all" onclick="setStatusFilter('all', this)">
+                <ruby>全<rt>すべ</rt></ruby>て
+              </button>
+              <button type="button" class="filter-chip" data-status-filter="unanswered" onclick="setStatusFilter('unanswered', this)">
+                <ruby>未解答<rt>みかいとう</rt></ruby>
+              </button>
+              <button type="button" class="filter-chip" data-status-filter="wrong" onclick="setStatusFilter('wrong', this)">
+                <ruby>不正解<rt>ふせいかい</rt></ruby>
+              </button>
+              <button type="button" class="filter-chip" data-status-filter="correct" onclick="setStatusFilter('correct', this)">
+                <ruby>正解<rt>せいかい</rt></ruby>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Question Cards Container -->
+      <section id="questions-container" class="questions-list" aria-label="もんだいいちらん"></section>
+
+      <!-- 7. Bottom Action & Classroom Copy Panel -->
+      <section class="section-card" aria-label="さいてんとていしゅつ">
+        <h2 class="section-title">
+          <ruby>採点<rt>さいてん</rt></ruby>・<ruby>保存<rt>ほぞん</rt></ruby>・Google Classroomへの<ruby>提出<rt>ていしゅつ</rt></ruby>
+        </h2>
+        <p class="lede" style="margin-top: 0;">
+          <ruby>問題<rt>もんだい</rt></ruby>を<ruby>解<rt>と</rt></ruby>き<ruby>終<rt>お</rt></ruby>わったら、「まとめて<ruby>答<rt>こた</rt></ruby>え<ruby>合<rt>あ</rt></ruby>わせ」と「<ruby>保存<rt>ほぞん</rt></ruby>」を<ruby>押<rt>お</rt></ruby>し、「<ruby>提出用<rt>ていしゅつよう</rt></ruby>テキストをコピー」ボタンで<ruby>結果<rt>けっか</rt></ruby>をコピーして、Google Classroomの<ruby>課題<rt>かだい</rt></ruby><ruby>提出欄<rt>ていしゅつらん</rt></ruby>などに<ruby>貼<rt>は</rt></ruby>り<ruby>付<rt>つ</rt></ruby>けてください。
+        </p>
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" onclick="gradeAllQuestions()">
+            まとめて<ruby>答<rt>こた</rt></ruby>え<ruby>合<rt>あ</rt></ruby>わせ
+          </button>
+          <button type="button" class="btn btn-primary" onclick="saveAllState(true)">
+            <ruby>保存<rt>ほぞん</rt></ruby>
+          </button>
+          <button type="button" class="btn btn-success" onclick="copySubmissionText()">
+            <ruby>提出用<rt>ていしゅつよう</rt></ruby>テキストをコピー
+          </button>
+          <button type="button" class="btn btn-danger-ghost" id="reset-btn" onclick="handleReset(this)">
+            <ruby>解答<rt>かいとう</rt></ruby>をリセット
+          </button>
+        </div>
+        <div id="bottom-feedback" class="feedback-msg" role="status" aria-live="polite"></div>
+        <div id="copy-preview-wrap" class="copy-preview-wrap">
+          <label class="field-label" for="copy-preview-text">
+            <ruby>提出用<rt>ていしゅつよう</rt></ruby>テキスト（<ruby>手動<rt>しゅどう</rt></ruby>でコピーしたい<ruby>場合<rt>ばあい</rt></ruby>はこちらを<ruby>長押<rt>ながお</rt></ruby>し）
+          </label>
+          <textarea id="copy-preview-text" class="copy-textarea" readonly></textarea>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. Helpers: {漢字|かんじ} -> <ruby>漢字<rt>かんじ</rt></ruby> & plain text
+    // =========================================================================
+    function renderRuby(str) {
+      if (!str) return '';
+      return str.replace(/\{([^|{}]+)\|([^{}]+)\}/g, '<ruby>$1<rt>$2</rt></ruby>');
+    }
+
+    function stripRuby(str) {
+      if (!str) return '';
+      return str.replace(/\{([^|{}]+)\|([^{}]+)\}/g, '$1');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderSafeRuby(str) {
+      return renderRuby(escapeHtml(str));
+    }
+
+    // =========================================================================
+    // 2. Source Question Bank (100 Questions proportional to all 5 source files)
+    //    Txt-3-1: 21 | Txt-3-2-1_3-2-2: 19 | Txt-3-2-3: 20 | Txt-3-3: 21 | Txt-3-4: 19
+    //    Wait: Fixed deterministic shuffle order common to ALL students!
+    // =========================================================================
+    const RAW_QUESTIONS = [
+      // --- Txt-3-1 (21 items) ---
+      {
+        id: `3-1-1`,
+        sec: `第3章 第1節`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}1{節|せつ}`,
+        stem: `{介護|かいご}サービスには{物質的|ぶっしつてき}な「かたち」がないという（　）の{特性|とくせい}がある。`,
+        opts: [`{無形性|むけいせい}`, `{不可分性|ふかぶんせい}`, `{消滅性|しょうめつせい}`, `{専門性|せんもんせい}`],
+        ans: 0,
+        exp: `{正解|せいかい}は「{無形性|むけいせい}」です。{介護|かいご}サービスは{物|もの}のように{手|て}にとって{見|み}ることができないため、{無形性|むけいせい}という{特性|とくせい}をもちます。`
+      },
+      {
+        id: `3-1-2`,
+        sec: `第3章 第1節`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}1{節|せつ}`,
+        stem: `{介護|かいご}サービスは{生産|せいさん}と{消費|しょうひ}を{切|き}り{離|はな}すことができない（　）の{特性|とくせい}をもつ。`,
+        opts: [`{無形性|むけいせい}`, `{不可分性|ふかぶんせい}`, `{品質|ひんしつ}の{変動性|へんどうせい}`, `{継続性|けいぞくせい}`],
+        ans: 1,
+        exp: `{正解|せいかい}は「{不可分性|ふかぶんせい}」です。{支援|しえん}する{瞬間|しゅんかん}と{利用者|りようしゃ}が{受|う}ける{瞬間|しゅんかん}が{同時|どうじ}に{起|お}こり、{分|わ}けることができない{性質|せいしつ}をさします。`
+      },
+      {
+        id: `3-1-3`,
+        sec: `第3章 第1節`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}1{節|せつ}`,
+        stem: `{提供|ていきょう}する{人|ひと}やタイミングによって{内容|ないよう}が{異|こと}なる{性質|せいしつ}を（　）という。`,
+        opts: [`{消滅性|しょうめつせい}`, `{不可分性|ふかぶんせい}`, `{品質|ひんしつ}の{変動性|へんどうせい}`, `{多様性|たようせい}`],
+        ans: 2,
+        exp: `{正解|せいかい}は「{品質|ひんしつ}の{変動性|へんどうせい}」です。{誰|だれ}がいつ{ケア|けあ}をするかによって{質|しつ}が{変|か}わりやすいため、チームでの{標準化|ひょうじゅんか}が{大切|たいせつ}です。`
+      },
+      {
+        id: `3-1-4`,
+        sec: `第3章 第1節`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}1{節|せつ}`,
+        stem: `サービスを{保管|ほかん}してためておくことができない{性質|せいしつ}を（　）という。`,
+        opts: [`{無形性|むけいせい}`, `{一貫性|いっかんせい}`, `{品質|ひんしつ}の{変動性|へんどうせい}`, `{消滅性|しょうめつせい}`],
+        ans: 3,
+        exp: `{正解|せいかい}は「{消滅性|しょうめつせい}」です。{介護|かいご}サービスは{在庫|ざいこ}として{保存|ほぞん}しておくことができず、その{場|ば}で{消|き}えてしまう{性質|せいしつ}があります。`
+      },
+      {
+        id: `3-1-5`,
+        sec: `第3章 第1節`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}1{節|せつ}`,
+        stem: `「{人|ひと}が{人|ひと}に{対|たい}して{行|おこな}うサービス」のことを（　）という。`,
+        opts: [`ヒューマンサービス`, `ケアマネジメント`, `チームアプローチ`, `リスクマネジメント`],
+        ans: 0,
+        exp: `{正解|せいかい}は「ヒューマンサービス」です。{介護|かいご}・{福祉|ふくし}・{医療|いりょう}など、{人|ひと}が{人|ひと}を{直接|ちょくせつ}{支援|しえん}する{仕事|しごと}をさします。`
+      },
+      {
+        id: `3-1-6`,
+        sec: `第3章 第1節`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}1{節|せつ}`,
+        stem: `{利用者|りようしゃ}の{身体面|しんたいめん}・{精神面|せいしんめん}・{社会環境面|しゃかいかんきょうめん}を{含|ふく}めた{全体|ぜんたい}をとらえる（　）が{重要|じゅうよう}である。`,
+        opts: [`{個別的|こべつてき}な{視点|してん}`, `{全体|ぜんたい}をとらえる{視点|してん}`, `{専門的|せんもんてき}な{視点|してん}`, `{客観的|きゃっかんてき}な{視点|してん}`],
+        ans: 1,
+        exp: `{正解|せいかい}は「{全体|ぜんたい}をとらえる{視点|してん}」です。{病気|びょうき}や{身体|しんたい}だけでなく、{心|こころ}や{家族|かぞく}・{地域|ちいき}など{多面的|ためんてき}に{理解|りかい}します。`
+      },
+      {
+        id: `3-1-7`,
+        sec: `第3章 第1節`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}1{節|せつ}`,
+        stem: `{利用者|りようしゃ}の{過去|かこ}から{現在|げんざい}、{将来|しょうらい}にわたる{生活|せいかつ}に（　）にかかわる{視点|してん}が{求|もと}められる。`,
+        opts: [`{一体的|いったいてき}`, `{自律的|じりつてき}`, `{継続的|けいぞくてき}`, `{効果的|こうかてき}`],
+        ans: 2,
+        exp: `{正解|せいかい}は「{継続的|けいぞくてき}」です。{過去|かこ}の{暮|く}らしから{将来|しょうらい}の{望|のぞ}む{生活|せいかつ}まで、つながりを{持|も}って{支援|しえん}する{視点|してん}が{大切|たいせつ}です。`
+      },
+      {
+        id: `3-1-8`,
+        sec: `第3章 第1節`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}1{節|せつ}`,
+        stem: `{介護現場|かいごげんば}において{危険|きけん}や{事故|じこ}を{予測|よそく}し{未然|みぜん}に{防|ふせ}ぐ{取|と}り{組|く}みを（　）という。`,
+        opts: [`ケアマネジメント`, `チームマネジメント`, `リスクマネジメント`, `ストレスチェック`],
+        ans: 2,
+        exp: `{正解|せいかい}は「リスクマネジメント」です。{転倒|てんとう}や{誤嚥|ごえん}などの{事故|じこ}を{事前|じぜん}に{防|ふせ}ぎ、{発生時|はっせいじ}の{被害|ひがい}を{最小限|さいしょうげん}にする{管理|かんり}です。`
+      },
+      {
+        id: `3-1-9`,
+        sec: `第3章 第1節`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}1{節|せつ}`,
+        stem: `アセスメントや{計画作成|けいかくさくせい}などを{通|つう}じて{自立|じりつ}を{支援|しえん}する{対人援助|たいじんえんじょ}を（　）という。`,
+        opts: [`ケアマネジメント`, `リスクマネジメント`, `モニタリング`, `キャリア{開発|かいはつ}`],
+        ans: 0,
+        exp: `{正解|せいかい}は「ケアマネジメント」です。{課題|かだい}を{分析|ぶんせき}（アセスメント）し、{適切|てきせつ}なサービスを{組|く}み{合|あ}わせて{自立|じりつ}を{支|ささ}えます。`
+      },
+      {
+        id: `3-1-10`,
+        sec: `第3章 第1節`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}1{節|せつ}`,
+        stem: `{多職種連携|たしょくしゅれんけい}と{同義|どうぎ}で{用|もち}いられ、{対象者|たいしょうしゃ}の{理解|りかい}や{課題整理|かだいせいり}を{深|ふか}めるかかわりを（　）という。`,
+        opts: [`チームケア`, `チームアプローチ`, `チームワーク`, `スーパービジョン`],
+        ans: 1,
+        exp: `{正解|せいかい}は「チームアプローチ」です。さまざまな{専門職|せんもんしょく}が{情報|じょうほう}を{持|も}ち{寄|よ}り、{課題|かだい}を{整理|せいり}して{支援|しえん}につなげます。`
+      },
+      {
+        id: `3-1-11`,
+        sec: `第3章 第1節`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}1{節|せつ}`,
+        stem: `{職種|しょくしゅ}や{役割|やくわり}の{枠|わく}を{超|こ}えた{多職種協働|たしょくしゅきょうどう}による{一体的|いったいてき}・{包括的|ほうかつてき}なケアを（　）という。`,
+        opts: [`ヒューマンサービス`, `チームアプローチ`, `チームケア`, `メンバーシップ`],
+        ans: 2,
+        exp: `{正解|せいかい}は「チームケア」です。{専門職|せんもんしょく}がそれぞれの{強|つよ}みを{生|い}かし、{一体|いったい}となって{利用者|りようしゃ}に{届|とど}けるケアそのものをさします。`
+      },
+      {
+        id: `3-1-12`,
+        sec: `第3章 第1節`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}1{節|せつ}`,
+        stem: `2025{年度|ねんど}には{約|やく}（　）{万人|まんにん}の{介護人材|かいごじんざい}が{不足|ふそく}する{見通|みとお}しである。`,
+        opts: [`17.7`, `27.7`, `37.7`, `47.7`],
+        ans: 2,
+        exp: `{正解|せいかい}は「37.7」です。{少子高齢化|しょうしこうれいか}により2025{年度|ねんど}には{約|やく}37.7{万人|まんにん}の{介護人材|かいごじんざい}が{不足|ふそく}すると{推計|すいけい}されています。`
+      },
+      {
+        id: `3-1-13`,
+        sec: `第3章 第1節`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}1{節|せつ}`,
+        stem: `チーム{全員|ぜんいん}が{協力|きょうりょく}し{合|あ}い、{主体性|しゅたいせい}と{補佐的|ほさてき}{役割|やくわり}を{果|は}たす（　）とフォロワーシップの{発揮|はっき}が{求|もと}められる。`,
+        opts: [`メンバーシップ`, `リーダーシップ`, `コンプライアンス`, `キャリアパス`],
+        ans: 1,
+        exp: `{正解|せいかい}は「リーダーシップ」です。チームでは{導|みちび}くリーダーシップと{支|ささ}えるフォロワーシップの{両方|りょうほう}が{大切|たいせつ}です。`
+      },
+      {
+        id: `3-1-14`,
+        sec: `第3章 第1節`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}1{節|せつ}`,
+        stem: `{新任職員|しんにんしょくいん}や{多様|たよう}な{背景|はいけい}をもつ{介護人材|かいごじんざい}のリーダーとして{期待|きたい}されるのが（　）である。`,
+        opts: [`{介護支援専門員|かいごしえんせんもんいん}`, `{介護福祉士|かいごふくしし}`, `{医師|いし}`, `{看護師|かんごし}`],
+        ans: 1,
+        exp: `{正解|せいかい}は「{介護福祉士|かいごふくしし}」です。{専門的|せんもんてき}な{知識|ちしき}と{技術|ぎじゅつ}をもつ{介護福祉士|かいごふくしし}は、{介護チーム|かいごちーむ}の{中核|ちゅうかく}リーダーとして{期待|きたい}されています。`
+      },
+      {
+        id: `3-1-16`,
+        sec: `第3章 第1節`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}1{節|せつ}`,
+        stem: `チームマネジメントの3つの{柱|はしら}のうち2つ{目|め}は、{学|まな}びや{学|まな}び{合|あ}いを{通|つう}じて{成長|せいちょう}する（　）である。`,
+        opts: [`ケアの{展開|てんかい}`, `{組織|そしき}の{目標達成|もくひょうたっせい}`, `{人材育成|じんざいいくせい}・{自己研鑽|じこけんさん}`, `{地域貢献|ちいきこうけん}`],
+        ans: 2,
+        exp: `{正解|せいかい}は「{人材育成|じんざいいくせい}・{自己研鑽|じこけんさん}」です。チームマネジメントの3つの{柱|はしら}は「ケアの{展開|てんかい}」「{人材育成|じんざいいくせい}・{自己研鑽|じこけんさん}」「{組織|そしき}の{目標達成|もくひょうたっせい}」です。`
+      },
+      {
+        id: `3-1-20`,
+        sec: `第3章 第1節`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}1{節|せつ}`,
+        stem: `{関係者|かんけいしゃ}が{集|あつ}まり{情報共有|じょうほうきょうゆう}や{共通理解|きょうつうりかい}をはかり{課題解決|かだいかいけつ}を{行|おこな}う{会議|かいぎ}を（　）という。`,
+        opts: [`ケアカンファレンス`, `スーパービジョン`, `{申|もう}し{送|おく}り`, `{生涯研修|しょうがいけんしゅう}`],
+        ans: 0,
+        exp: `{正解|せいかい}は「ケアカンファレンス」です。{多職種|たしょくしゅ}や{担当者|たんとうしゃ}が{集|あつ}まり、{利用者|りようしゃ}のよりよい{支援|しえん}について{話|はな}し{合|あ}う{会議|かいぎ}です。`
+      },
+      {
+        id: `3-1-21`,
+        sec: `第3章 第1節`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}1{節|せつ}`,
+        stem: `{介護|かいご}サービスの{質|しつ}を{高|たか}めるために、チーム{全体|ぜんたい}で{取|と}り{組|く}む{活動|かつどう}を（　）という。`,
+        opts: [`リスクマネジメント`, `チームマネジメント`, `ケアマネジメント`, `{集団力学|しゅうだんりきがく}`],
+        ans: 1,
+        exp: `{正解|せいかい}は「チームマネジメント」です。チームの{力|ちから}を{最大限|さいだいげん}に{引|ひ}き{出|だ}し、{介護|かいご}の{質|しつ}を{高|たか}める{活動|かつどう}です。`
+      },
+      {
+        id: `3-1-22`,
+        sec: `第3章 第1節`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}1{節|せつ}`,
+        stem: `サービスの{内容|ないよう}や{効果|こうか}を{確認|かくにん}・{再評価|さいひょうか}するプロセスのことを（　）という。`,
+        opts: [`アセスメント`, `モニタリング`, `プランニング`, `スーパービジョン`],
+        ans: 1,
+        exp: `{正解|せいかい}は「モニタリング」です。{計画通|けいかくどお}りにケアが{行|おこな}われているか、{目標|もくひょう}に{合|あ}っているかを{継続的|けいぞくてき}に{確認|かくにん}します。`
+      },
+      {
+        id: `3-1-23`,
+        sec: `第3章 第1節`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}1{節|せつ}`,
+        stem: `ケアプランの{立案|りつあん}において{中心的|ちゅうしんてき}な{役割|やくわり}を{担|にな}う{職種|しょくしゅ}は（　）である。`,
+        opts: [`{介護福祉士|かいごふくしし}`, `{介護支援専門員|かいごしえんせんもんいん}`, `{理学療法士|りがくりょうほうし}`, `{施設長|しせつちょう}`],
+        ans: 1,
+        exp: `{正解|せいかい}は「{介護支援専門員|かいごしえんせんもんいん}」（ケアマネジャー）です。{利用者|りようしゃ}や{家族|かぞく}と{相談|そうだん}しながらケアプランを{作成|さくせい}します。`
+      },
+      {
+        id: `3-1-24`,
+        sec: `第3章 第1節`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}1{節|せつ}`,
+        stem: `{利用者|りようしゃ}の{自立|じりつ}に{向|む}けた{目標|もくひょう}を{設定|せってい}し、{個別|こべつ}の{支援内容|しえんないよう}をまとめた{計画|けいかく}を（　）という。`,
+        opts: [`{事業計画|じぎょうけいかく}`, `{介護計画|かいごけいかく}`, `{業務継続計画|ぎょうむけいぞくけいかく}`, `{勤務表|きんむひょう}`],
+        ans: 1,
+        exp: `{正解|せいかい}は「{介護計画|かいごけいかく}」です。ケアプランに{基|もと}づいて、{介護福祉士|かいごふくしし}などが{具体的|ぐたいてき}な{介護|かいご}の{目標|もくひょう}と{方法|ほうほう}をまとめたものです。`
+      },
+      {
+        id: `3-1-25`,
+        sec: `第3章 第1節`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}1{節|せつ}`,
+        stem: `チームでケアを{展開|てんかい}するプロセスのことを（　）という。`,
+        opts: [`{介護過程|かいごかてい}`, `{生涯研修|しょうがいけんしゅう}`, `{組織図|そしきず}`, `{事業計画|じぎょうけいかく}`],
+        ans: 0,
+        exp: `{正解|せいかい}は「{介護過程|かいごかてい}」です。アセスメント・{計画|けいかく}・{実施|じっし}・{評価|ひょうか}という{一連|いちれん}の{流|なが}れで{根拠|こんきょ}のあるケアを{展開|てんかい}します。`
+      },
+
+      // --- Txt-3-2-1_3-2-2 (19 items) ---
+      {
+        id: `3-2-1`,
+        sec: `第3章 第2節 1・2項`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}2{節|せつ} 1・2{項|こう}`,
+        stem: `{介護実践|かいごじっせん}の{場|ば}は、{介護施設|かいごしせつ}や{病院|びょういん}、{利用者|りようしゃ}の（　）など{多様|たよう}であり、その{場|ば}の{特性|とくせい}に{応|おう}じたチームが{作|つく}られる。`,
+        opts: [`{居宅|きょたく}`, `{職場|しょくば}`, `{法人|ほうじん}`, `{地域|ちいき}`],
+        ans: 0,
+        exp: `{正解|せいかい}は「{居宅|きょたく}」です。{施設|しせつ}や{病院|びょういん}だけでなく、{利用者|りようしゃ}が{住|す}む{自宅|じたく}（{居宅|きょたく}）でも{訪問介護|ほうもんかいご}などのチームケアが{行|おこな}われます。`
+      },
+      {
+        id: `3-2-2`,
+        sec: `第3章 第2節 1・2項`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}2{節|せつ} 1・2{項|こう}`,
+        stem: `{介護福祉職|かいごふくししょく}のみで{構成|こうせい}され、{食事|しょくじ}・{排泄|はいせつ}・{入浴|にゅうよく}ケアチームや{研修委員会|けんしゅういいんかい}などを{行|おこな}うチームを（　）チームという。`,
+        opts: [`{多職種|たしょくしゅ}`, `{同職種|どうしょくしゅ}`, `{地域|ちいき}`, `{専門|せんもん}`],
+        ans: 1,
+        exp: `{正解|せいかい}は「{同職種|どうしょくしゅ}」です。{介護職|かいごしょく}どうしで{組|く}むチームを{同職種|どうしょくしゅ}チームといいます。`
+      },
+      {
+        id: `3-2-3`,
+        sec: `第3章 第2節 1・2項`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}2{節|せつ} 1・2{項|こう}`,
+        stem: `{医療職|いりょうしょく}、{相談職|そうだんしょく}、{地域|ちいき}の{関係者|かんけいしゃ}など、{異|こと}なる{専門|せんもん}をもつ{職種|しょくしゅ}が{連携|れんけい}するチームを（　）チームという。`,
+        opts: [`{同職種|どうしょくしゅ}`, `{専任|せんにん}`, `{多職種|たしょくしゅ}`, `{中間管理|ちゅうかんかんり}`],
+        ans: 2,
+        exp: `{正解|せいかい}は「{多職種|たしょくしゅ}」です。{医師|いし}・{看護師|かんごし}・{介護福祉士|かいごふくしし}・ケアマネジャーなどが{協力|きょうりょく}するチームです。`
+      },
+      {
+        id: `3-2-5`,
+        sec: `第3章 第2節 1・2項`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}2{節|せつ} 1・2{項|こう}`,
+        stem: `{地域包括|ちいきほうかつ}ケアの{展開|てんかい}においては、{個別|こべつ}の{課題解決|かだいかいけつ}やネットワーク{構築|こうちく}の{場|ば}として（　）ケア{会議|かいぎ}が{重要|じゅうよう}である。`,
+        opts: [`{施設|しせつ}`, `{地域|ちいき}`, `{担当者|たんとうしゃ}`, `{法人|ほうじん}`],
+        ans: 1,
+        exp: `{正解|せいかい}は「{地域|ちいき}」です。{地域|ちいき}ケア{会議|かいぎ}は、{高齢者|こうれいしゃ}の{支援|しえん}や{地域|ちいき}の{課題|かだい}を{関係者|かんけいしゃ}で{話|はな}し{合|あ}う{場|ば}です。`
+      },
+      {
+        id: `3-2-6`,
+        sec: `第3章 第2節 1・2項`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}2{節|せつ} 1・2{項|こう}`,
+        stem: `{人|ひと}の{行動|こうどう}や{考|かんが}え{方|かた}は{集団|しゅうだん}から{影響|えいきょう}を{受|う}け、{個人|こじん}の{行動|こうどう}も{集団|しゅうだん}に{影響|えいきょう}を{与|あた}えるという{特性|とくせい}を（　）（グループ・ダイナミクス）という。`,
+        opts: [`{集団力学|しゅうだんりきがく}`, `PM{理論|りろん}`, `フォロワーシップ`, `サーバントリーダーシップ`],
+        ans: 0,
+        exp: `{正解|せいかい}は「{集団力学|しゅうだんりきがく}」です。{集団|しゅうだん}の{中|なか}での{人間関係|にんげんかんけい}や{心理的|しんりてき}な{力|ちから}の{働|はたら}きをさします。`
+      },
+      {
+        id: `3-2-7`,
+        sec: `第3章 第2節 1・2項`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}2{節|せつ} 1・2{項|こう}`,
+        stem: `クルト・レヴィンは、{集団|しゅうだん}における{人|ひと}の{行動|こうどう}や{考|かんが}え{方|かた}を{分析|ぶんせき}する{際|さい}に「（　）の{力|ちから}」をとらえることの{重要性|じゅうようせい}を{指摘|してき}した。`,
+        opts: [`{個|こ}`, `{場|ば}`, `{組織|そしき}`, `{時間|じかん}`],
+        ans: 1,
+        exp: `{正解|せいかい}は「{場|ば}」です。クルト・レヴィンは{人|ひと}の{行動|こうどう}が{環境|かんきょう}や{周囲|しゅうい}の{人|ひと}など「{場|ば}の{力|ちから}」によって{変化|へんか}すると{考|かんが}えました。`
+      },
+      {
+        id: `3-2-8`,
+        sec: `第3章 第2節 1・2項`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}2{節|せつ} 1・2{項|こう}`,
+        stem: `{三隅二不二|みすみじゅうじ}が{提唱|ていしょう}したリーダーシップ{理論|りろん}であり、2つの{機能|きのう}の{頭文字|かしらもじ}をとったものを（　）{理論|りろん}という。`,
+        opts: [`BCP`, `PDCA`, `PM`, `SDS`],
+        ans: 2,
+        exp: `{正解|せいかい}は「PM」です。{目標達成|もくひょうたっせい}のP{機能|きのう}と{集団維持|しゅうだんいじ}のM{機能|きのう}の2つでリーダーシップを{説明|せつめい}する{理論|りろん}です。`
+      },
+      {
+        id: `3-2-9`,
+        sec: `第3章 第2節 1・2項`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}2{節|せつ} 1・2{項|こう}`,
+        stem: `PM{理論|りろん}において、{組織|そしき}の{目的|もくてき}を{達成|たっせい}させる「{職務|しょくむ}を{遂行|すいこう}させる{機能|きのう}」を（　）{機能|きのう}という。`,
+        opts: [`M（メンテナンス）`, `P（パフォーマンス）`, `{支持的|しじてき}`, `{教育的|きょういくてき}`],
+        ans: 1,
+        exp: `{正解|せいかい}は「P（パフォーマンス）」です。{計画|けいかく}や{指示|しじ}を{出|だ}して、{仕事|しごと}を{確実|かくじつ}に{進|すす}め{目標|もくひょう}を{達成|たっせい}する{働|はたら}きです。`
+      },
+      {
+        id: `3-2-10`,
+        sec: `第3章 第2節 1・2項`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}2{節|せつ} 1・2{項|こう}`,
+        stem: `PM{理論|りろん}において、メンバー{間|かん}の{摩擦|まさつ}や{葛藤|かっとう}を{回避|かいひ}しチーム{意識|いしき}を{醸成|じょうせい}させる「{集団|しゅうだん}を{維持|いじ}させる{機能|きのう}」を（　）{機能|きのう}という。`,
+        opts: [`P（パフォーマンス）`, `M（メンテナンス）`, `S（サポート）`, `C（ケア）`],
+        ans: 1,
+        exp: `{正解|せいかい}は「M（メンテナンス）」です。チームの{雰囲気|ふんいき}をよくし、{人間関係|にんげんかんけい}を{保|たも}つ{働|はたら}きをさします。`
+      },
+      {
+        id: `3-2-12`,
+        sec: `第3章 第2節 1・2項`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}2{節|せつ} 1・2{項|こう}`,
+        stem: `チームで{目標|もくひょう}を{共有|きょうゆう}し、{目標達成|もくひょうたっせい}のためにメンバー{全員|ぜんいん}で{協働|きょうどう}することをチーム（　）という。`,
+        opts: [`ケア`, `ワーク`, `アプローチ`, `リーダー`],
+        ans: 1,
+        exp: `{正解|せいかい}は「ワーク」です。同じ{目標|もくひょう}に{向|む}かって{力|ちから}を{合|あ}わせて{取|と}り{組|く}むことをチームワークといいます。`
+      },
+      {
+        id: `3-2-13`,
+        sec: `第3章 第2節 1・2項`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}2{節|せつ} 1・2{項|こう}`,
+        stem: `{複数|ふくすう}の{職員|しょくいん}が{把握|はあく}した{情報|じょうほう}をつなぎ{合|あ}わせることで、{利用者|りようしゃ}の（　）{像|ぞう}をより{広|ひろ}く{理解|りかい}することができる。`,
+        opts: [`{個別|こべつ}`, `{全体|ぜんたい}`, `{身体|しんたい}`, `{過去|かこ}`],
+        ans: 1,
+        exp: `{正解|せいかい}は「{全体|ぜんたい}」です。いろいろな{時間|じかん}や{場面|ばめん}の{情報|じょうほう}を{集|あつ}めることで、{利用者|りようしゃ}の{全体像|ぜんたいぞう}が{見|み}えてきます。`
+      },
+      {
+        id: `3-2-14`,
+        sec: `第3章 第2節 1・2項`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}2{節|せつ} 1・2{項|こう}`,
+        stem: `{介護保険|かいごほけん}のケアマネジメントにおいて、ケアマネジャーがケアプランを{立案|りつあん}・モニタリングする{際|さい}に{開催|かいさい}される{会議|かいぎ}をサービス（　）{会議|かいぎ}という。`,
+        opts: [`{責任者|せきにんしゃ}`, `{担当者|たんとうしゃ}`, `{管理者|かんりしゃ}`, `{利用者|りようしゃ}`],
+        ans: 1,
+        exp: `{正解|せいかい}は「{担当者|たんとうしゃ}」です。サービス{担当者|たんとうしゃ}{会議|かいぎ}には、{利用者|りようしゃ}・{家族|かぞく}とサービス{提供|ていきょう}の{担当者|たんとうしゃ}が{参加|さんか}します。`
+      },
+      {
+        id: `3-2-16`,
+        sec: `第3章 第2節 1・2項`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}2{節|せつ} 1・2{項|こう}`,
+        stem: `{入所|にゅうしょ}サービスなどの{交代制勤務|こうたいせいきんむ}において、{勤務交代時|きんむこうたいじ}に{次|つぎ}の{勤務者|きんむしゃ}へ{情報|じょうほう}をひきつぐことを（　）という。`,
+        opts: [`カンファレンス`, `{申|もう}し{送|おく}り`, `{面談|めんだん}`, `{外部研修|がいぶけんしゅう}`],
+        ans: 1,
+        exp: `{正解|せいかい}は「{申|もう}し{送|おく}り」です。{早番|はやばん}・{遅番|おそばん}・{夜勤|やきん}などの{交代時|こうたいじ}に、{体調|たいちょう}や{注意点|ちゅういてん}を{正確|せいかく}に{伝|つた}えます。`
+      },
+      {
+        id: `3-2-17`,
+        sec: `第3章 第2節 1・2項`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}2{節|せつ} 1・2{項|こう}`,
+        stem: `{同|おな}じ「{食事量|しょくじりょう}の{低下|ていか}」という{事実|じじつ}に{対|たい}しても、{職種|しょくしゅ}によってその{情報|じょうほう}への「（　）づけ」が{異|こと}なる。`,
+        opts: [`{順序|じゅんじょ}`, `{意味|いみ}`, `{評価|ひょうか}`, `{価格|かかく}`],
+        ans: 1,
+        exp: `{正解|せいかい}は「{意味|いみ}」です。{医師|いし}・{栄養士|えいようし}・{介護職|かいごしょく}など、それぞれの{専門性|せんもんせい}によって{情報|じょうほう}の{見方|みかた}（{意味|いみ}づけ）が{違|ちが}います。`
+      },
+      {
+        id: `3-2-18`,
+        sec: `第3章 第2節 1・2項`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}2{節|せつ} 1・2{項|こう}`,
+        stem: `{職種|しょくしゅ}による{視点|してん}の{違|ちが}いはどれが{正|ただ}しいかではなく、{各|かく}{専門性|せんもんせい}の{情報|じょうほう}を（　）することが{求|もと}められる。`,
+        opts: [`{統合|とうごう}`, `{削減|さくげん}`, `{分離|ぶんり}`, `{保存|ほぞん}`],
+        ans: 0,
+        exp: `{正解|せいかい}は「{統合|とうごう}」です。それぞれの{専門職|せんもんしょく}の{視点|してん}を{否定|ひてい}せず、{合|あ}わせてひとつの{全体像|ぜんたいぞう}にまとめることが{重要|じゅうよう}です。`
+      },
+      {
+        id: `3-2-19`,
+        sec: `第3章 第2節 1・2項`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}2{節|せつ} 1・2{項|こう}`,
+        stem: `チームという{集団|しゅうだん}が{一体|いったい}となって「{何|なに}をめざすのか」を{示|しめ}す{道標|みちしるべ}となるものを、ケアの（　）という。`,
+        opts: [`{記録|きろく}`, `{方針|ほうしん}`, `{技術|ぎじゅつ}`, `{研修|けんしゅう}`],
+        ans: 1,
+        exp: `{正解|せいかい}は「{方針|ほうしん}」です。ケアの{方針|ほうしん}が{決|き}まっていることで、チーム{全員|ぜんいん}が{同|おな}じ{方向|ほうこう}を{向|む}いて{支援|しえん}できます。`
+      },
+      {
+        id: `3-2-20`,
+        sec: `第3章 第2節 1・2項`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}2{節|せつ} 1・2{項|こう}`,
+        stem: `ケアの{方針|ほうしん}が{明確|めいかく}でないと、それぞれの{介護職|かいごしょく}が{思|おも}い{思|おも}いのケアを{展開|てんかい}し、ケアの（　）{性|せい}がなくなってしまう。`,
+        opts: [`{無形|むけい}`, `{一貫|いっかん}`, `{消滅|しょうめつ}`, `{個別|こべつ}`],
+        ans: 1,
+        exp: `{正解|せいかい}は「{一貫|いっかん}」です。{職員|しょくいん}によってケアがばらばらになると、{利用者|りようしゃ}が{安心|あんしん}して{生活|せいかつ}できなくなります。`
+      },
+      {
+        id: `3-2-21`,
+        sec: `第3章 第2節 1・2項`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}2{節|せつ} 1・2{項|こう}`,
+        stem: `よりよいケアを{行|おこな}うためには、チームで{行|おこな}ったケアを「（　）・{修正|しゅうせい}」する{機会|きかい}を{設|もう}けることが{必要|ひつよう}である。`,
+        opts: [`{評価|ひょうか}`, `{削除|さくじょ}`, `{保管|ほかん}`, `{競争|きょうそう}`],
+        ans: 0,
+        exp: `{正解|せいかい}は「{評価|ひょうか}」です。ケアをふりかえって{評価|ひょうか}・{修正|しゅうせい}することで、ケアの{質|しつ}がどんどん{良|よ}くなります。`
+      },
+      {
+        id: `3-2-22`,
+        sec: `第3章 第2節 1・2項`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}2{節|せつ} 1・2{項|こう}`,
+        stem: `{無意識|むいしき}のうちに{展開|てんかい}している{質|しつ}の{高|たか}いケアをチーム{全体|ぜんたい}で{共有|きょうゆう}するため、（　）{化|か}して{業務体制|ぎょうむたいせい}をととのえることが{有効|ゆうこう}である。`,
+        opts: [`ルール`, `マニュアル`, `データ`, `キャリア`],
+        ans: 1,
+        exp: `{正解|せいかい}は「マニュアル」です。{手順|てじゅん}をマニュアル{化|か}することで、{新人|しんじん}でも{一定|いってい}の{質|しつ}のケアを{提供|ていきょう}しやすくなります。`
+      },
+
+      // --- Txt-3-2-3 (20 items) ---
+      {
+        id: `3-2-3-a`,
+        sec: `第3章 第2節 3項`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}2{節|せつ} 3{項|こう}`,
+        stem: `チームの{力|ちから}を{最大化|さいだいか}するには、{単|たん}に{職種|しょくしゅ}に{応|おう}じた{役割分担|やくわりぶんたん}だけでなく、メンバー{同士|どうし}の（　）や{協働|きょうどう}によって{相乗効果|そうじょうこうか}を{生|う}み{出|だ}すことが{重要|じゅうよう}である。`,
+        opts: [`{競争|きょうそう}`, `{連携|れんけい}`, `{批判|ひはん}`, `{独立|どくりつ}`],
+        ans: 1,
+        exp: `{正解|せいかい}は「{連携|れんけい}」です。{役割|やくわり}を{分|わ}けるだけでなく、お{互|たが}いに{連携|れんけい}し{合|あ}うことで{大|おお}きな{力|ちから}になります。`
+      },
+      {
+        id: `3-2-3-b`,
+        sec: `第3章 第2節 3項`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}2{節|せつ} 3{項|こう}`,
+        stem: `チームの{力|ちから}を{最大化|さいだいか}するには、{単|たん}に{職種|しょくしゅ}に{応|おう}じた{役割分担|やくわりぶんたん}だけでなく、メンバー{同士|どうし}の{連携|れんけい}や{協働|きょうどう}によって（　）を{生|う}み{出|だ}すことが{重要|じゅうよう}である。`,
+        opts: [`{相乗効果|そうじょうこうか}`, `{自己効力感|じここうりょくかん}`, `{消滅性|しょうめつせい}`, `{変動性|へんどうせい}`],
+        ans: 0,
+        exp: `{正解|せいかい}は「{相乗効果|そうじょうこうか}」です。1＋1が2{以上|いじょう}になるように、{協力|きょうりょく}することでひとりより{大|おお}きな{成果|せいか}が{生|う}まれます。`
+      },
+      {
+        id: `3-2-3-c`,
+        sec: `第3章 第2節 3項`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}2{節|せつ} 3{項|こう}`,
+        stem: `めざすべきケアの{方針|ほうしん}や{目標|もくひょう}を{共有|きょうゆう}し、{目標達成|もくひょうたっせい}のために{協力|きょうりょく}する{意識|いしき}や{行動|こうどう}を（　）という。`,
+        opts: [`リーダーシップ`, `フォロワーシップ`, `メンバーシップ`, `キャリアパス`],
+        ans: 2,
+        exp: `{正解|せいかい}は「メンバーシップ」です。チームの{一員|いちいん}として{目標|もくひょう}に{向|む}かって{協力|きょうりょく}する{姿勢|しせい}をさします。`
+      },
+      {
+        id: `3-2-3-d`,
+        sec: `第3章 第2節 3項`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}2{節|せつ} 3{項|こう}`,
+        stem: `リーダーが{発揮|はっき}すべき{意識|いしき}や{行動|こうどう}をリーダーシップといい、チームをまとめ{目標|もくひょう}へ{導|みちび}く（　）や{統率力|とうそつりょく}{等|など}が{中心的|ちゅうしんてき}な{機能|きのう}である。`,
+        opts: [`{指導力|しどうりょく}`, `{経済力|けいざいりょく}`, `{記憶力|きおくりょく}`, `{忍耐力|にんたいりょく}`],
+        ans: 0,
+        exp: `{正解|せいかい}は「{指導力|しどうりょく}」です。リーダーシップには、メンバーを{導|みちび}く{指導力|しどうりょく}や{統率力|とうそつりょく}が{含|ふく}まれます。`
+      },
+      {
+        id: `3-2-3-e`,
+        sec: `第3章 第2節 3項`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}2{節|せつ} 3{項|こう}`,
+        stem: `{経験|けいけん}の{浅|あさ}いメンバーが{多|おお}いチームや{緊急時|きんきゅうじ}には（　）な{導|みちび}きが{効果的|こうかてき}である。`,
+        opts: [`{曖昧|あいまい}で{弱|よわ}い`, `{明確|めいかく}で{強|つよ}い`, `{消極的|しょうきょくてき}`, `{放任的|ほうにんてき}`],
+        ans: 1,
+        exp: `{正解|せいかい}は「{明確|めいかく}で{強|つよ}い」です。{経験|けいけん}が{少|すく}ないときや{緊急時|きんきゅうじ}には、はっきりした{指示|しじ}や{導|みちび}きが{役|やく}に{立|た}ちます。`
+      },
+      {
+        id: `3-2-3-f`,
+        sec: `第3章 第2節 3項`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}2{節|せつ} 3{項|こう}`,
+        stem: `{専門職|せんもんしょく}が{集|あつ}まったチームではメンバーの{主体性|しゅたいせい}や{自律性|じりつせい}を{重視|じゅうし}した（　）{中心|ちゅうしん}のリーダーシップが{効果的|こうかてき}である。`,
+        opts: [`{命令|めいれい}`, `{調整|ちょうせい}`, `{監視|かんし}`, `{強制|きょうせい}`],
+        ans: 1,
+        exp: `{正解|せいかい}は「{調整|ちょうせい}」です。{専門職|せんもんしょく}のチームでは、それぞれの{意見|いけん}をまとめる{調整型|ちょうせいがた}のリーダーシップが{適|てき}しています。`
+      },
+      {
+        id: `3-2-3-g`,
+        sec: `第3章 第2節 3項`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}2{節|せつ} 3{項|こう}`,
+        stem: `チームの{目標達成|もくひょうたっせい}のためにフォロワーがリーダーを{支|ささ}える{機能|きのう}を（　）という。`,
+        opts: [`リーダーシップ`, `フォロワーシップ`, `スーパービジョン`, `リスクマネジメント`],
+        ans: 1,
+        exp: `{正解|せいかい}は「フォロワーシップ」です。リーダーの{指示|しじ}をただ{待|ま}つのではなく、{積極的|せっきょくてき}にリーダーやチームを{支|ささ}える{力|ちから}です。`
+      },
+      {
+        id: `3-2-3-h`,
+        sec: `第3章 第2節 3項`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}2{節|せつ} 3{項|こう}`,
+        stem: `フォロワーシップは{単|たん}に{指示|しじ}に{従|したが}って{動|うご}くことではなく、{自発的|じはつてき}に{意見|いけん}を{述|の}べ（　）に{行動|こうどう}する{機能|きのう}も{包括|ほうかつ}される。`,
+        opts: [`{受動的|じゅどうてき}`, `{自律的|じりつてき}`, `{消極的|しょうきょくてき}`, `{感情的|かんじょうてき}`],
+        ans: 1,
+        exp: `{正解|せいかい}は「{自律的|じりつてき}」です。{自分|じぶん}で{考|かんが}えて{判断|はんだん}し、{主体的|しゅたいてき}に{動|うご}くことがよいフォロワーシップです。`
+      },
+      {
+        id: `3-2-3-i`,
+        sec: `第3章 第2節 3項`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}2{節|せつ} 3{項|こう}`,
+        stem: `フォロワーシップには、{時|とき}にはリーダーやチーム{全体|ぜんたい}の{誤|あやま}りを（　）する{機能|きのう}も{包括|ほうかつ}される。`,
+        opts: [`{放置|ほうち}`, `{修正|しゅうせい}`, `{無視|むし}`, `{拡大|かくだい}`],
+        ans: 1,
+        exp: `{正解|せいかい}は「{修正|しゅうせい}」です。リーダーが{間違|まちが}えたときに{気|き}づいて{意見|いけん}を{伝|つた}え、{修正|しゅうせい}するのも{大切|たいせつ}な{役割|やくわり}です。`
+      },
+      {
+        id: `3-2-3-j`,
+        sec: `第3章 第2節 3項`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}2{節|せつ} 3{項|こう}`,
+        stem: `リーダーシップとフォロワーシップは（　）の{関係|かんけい}にある。`,
+        opts: [`{対立|たいりつ}`, `{無関係|むかんけい}`, `{表裏一体|ひょうりいったい}`, `{上下|じょうげ}`],
+        ans: 2,
+        exp: `{正解|せいかい}は「{表裏一体|ひょうりいったい}」です。{表|おもて}と{裏|うら}のように{切|き}り{離|はな}せず、{両方|りょうほう}がそろってチームの{力|ちから}が{発揮|はっき}されます。`
+      },
+      {
+        id: `3-2-3-k`,
+        sec: `第3章 第2節 3項`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}2{節|せつ} 3{項|こう}`,
+        stem: `{介護福祉士|かいごふくしし}は、{介護実践|かいごじっせん}の{現場|げんば}において{介護福祉職|かいごふくししょく}チームの（　）としてリーダーシップを{発揮|はっき}する。`,
+        opts: [`リーダー`, `フォロワー`, `{利用者|りようしゃ}`, `{顧問|こもん}`],
+        ans: 0,
+        exp: `{正解|せいかい}は「リーダー」です。{同職種|どうしょくしゅ}の{介護福祉職|かいごふくししょく}チームの{中|なか}では、{介護福祉士|かいごふくしし}がリーダーを{務|つと}めます。`
+      },
+      {
+        id: `3-2-3-l`,
+        sec: `第3章 第2節 3項`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}2{節|せつ} 3{項|こう}`,
+        stem: `{介護福祉士|かいごふくしし}は、{多職種|たしょくしゅ}チームにおいては{専門性|せんもんせい}を{発揮|はっき}して（　）としての{役割|やくわり}を{果|は}たす。`,
+        opts: [`{代表|だいひょう}`, `フォロワー`, `{管理者|かんりしゃ}`, `{監督者|かんとくしゃ}`],
+        ans: 1,
+        exp: `{正解|せいかい}は「フォロワー」です。{他職種|たしょくしゅ}とのチームでは、ケアマネジャーや{医師|いし}などを{支|ささ}えるフォロワーの{役割|やくわり}も{果|は}たします。`
+      },
+      {
+        id: `3-2-3-m`,
+        sec: `第3章 第2節 3項`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}2{節|せつ} 3{項|こう}`,
+        stem: `{介護福祉士|かいごふくしし}は、{所属|しょぞく}チームや{活動場面|かつどうばめん}に{応|おう}じて{役割|やくわり}を（　）{発揮|はっき}することが{求|もと}められる。`,
+        opts: [`{一方的|いっぽうてき}に`, `バランスよく`, `{別々|べつべつ}に`, `{形式的|けいしきてき}に`],
+        ans: 1,
+        exp: `{正解|せいかい}は「バランスよく」です。{場面|ばめん}に{応|おう}じてリーダーシップとフォロワーシップをバランスよく{使|つか}い{分|わ}けます。`
+      },
+      {
+        id: `3-2-3-n`,
+        sec: `第3章 第2節 3項`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}2{節|せつ} 3{項|こう}`,
+        stem: `ロバート・グリーンリーフが{提唱|ていしょう}した（　）は、「{相手|あいて}に{奉仕|ほうし}する」という{姿勢|しせい}が{互|たが}いに{支|ささ}え{合|あ}うチームの{行動力|こうどうりょく}を{高|たか}めるとする{理論|りろん}である。`,
+        opts: [`PM{理論|りろん}`, `サーバントリーダーシップ`, `{集団力学|しゅうだんりきがく}`, `スーパービジョン`],
+        ans: 1,
+        exp: `{正解|せいかい}は「サーバントリーダーシップ」です。まず{相手|あいて}に{奉仕|ほうし}し、それから{導|みちび}くというリーダーのあり{方|かた}です。`
+      },
+      {
+        id: `3-2-3-o`,
+        sec: `第3章 第2節 3項`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}2{節|せつ} 3{項|こう}`,
+        stem: `ロバート・グリーンリーフが{提唱|ていしょう}したサーバントリーダーシップは、「（　）」という{姿勢|しせい}が{目標達成|もくひょうたっせい}に{大|おお}きな{影響|えいきょう}を{与|あた}えるとする{理論|りろん}である。`,
+        opts: [`{自分|じぶん}が{命令|めいれい}する`, `{相手|あいて}に{奉仕|ほうし}する`, `{規則|きそく}を{守|まも}らせる`, `{一人|ひとり}で{決|き}める`],
+        ans: 1,
+        exp: `{正解|せいかい}は「{相手|あいて}に{奉仕|ほうし}する」です。メンバーや{利用者|りようしゃ}のニーズに{応|こた}え、{支|ささ}える{姿勢|しせい}がチームの{行動力|こうどうりょく}を{高|たか}めます。`
+      },
+      {
+        id: `3-2-3-p`,
+        sec: `第3章 第2節 3項`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}2{節|せつ} 3{項|こう}`,
+        stem: `サーバントリーダーシップでは、リーダーとフォロワーが{互|たが}いに（　）されてこそ、それぞれの{機能|きのう}が{発揮|はっき}される。`,
+        opts: [`{管理|かんり}`, `{信頼|しんらい}`, `{評価|ひょうか}`, `{競争|きょうそう}`],
+        ans: 1,
+        exp: `{正解|せいかい}は「{信頼|しんらい}」です。お{互|たが}いに{信頼|しんらい}し{合|あ}うことで、{支|ささ}え{合|あ}うチームワークが{生|う}まれます。`
+      },
+      {
+        id: `3-2-3-s`,
+        sec: `第3章 第2節 3項`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}2{節|せつ} 3{項|こう}`,
+        stem: `{日々|ひび}の{積|つ}み{重|かさ}ねにより{介護|かいご}の{質|しつ}が{高|たか}まり、{利用者|りようしゃ}の{望|のぞ}む（　）の{実現|じつげん}へと{発展|はってん}する。`,
+        opts: [`{暮|く}らし`, `{訓練|くんれん}`, `{施設|しせつ}`, `{規則|きそく}`],
+        ans: 0,
+        exp: `{正解|せいかい}は「{暮|く}らし」です。ケアの{質|しつ}が{高|たか}まることで、{利用者|りようしゃ}が{望|のぞ}むその{人|ひと}らしい{暮|く}らしが{実現|じつげん}します。`
+      },
+      {
+        id: `3-2-3-t`,
+        sec: `第3章 第2節 3項`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}2{節|せつ} 3{項|こう}`,
+        stem: `リーダーシップとフォロワーシップは{別々|べつべつ}に{存在|そんざい}するのではなく、（　）な{機能|きのう}として{存在|そんざい}する。`,
+        opts: [`{独立|どくりつ}`, `{一体的|いったいてき}`, `{対照的|たいしょうてき}`, `{一時的|いちじてき}`],
+        ans: 1,
+        exp: `{正解|せいかい}は「{一体的|いったいてき}」です。{介護実践|かいごじっせん}の{中|なか}で2つは{一体|いったい}となって{機能|きのう}します。`
+      },
+      {
+        id: `3-2-3-u`,
+        sec: `第3章 第2節 3項`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}2{節|せつ} 3{項|こう}`,
+        stem: `{介護|かいご}チームにおける{業務|ぎょうむ}は「（　）」「{人材育成|じんざいいくせい}・{自己研鑽|じこけんさん}」「{組織|そしき}の{目標達成|もくひょうたっせい}」という3つの{柱|はしら}に{整理|せいり}される。`,
+        opts: [`ケアの{展開|てんかい}`, `{資金管理|しきんかんり}`, `{地域|ちいき}イベント`, `{採用活動|さいようかつどう}`],
+        ans: 0,
+        exp: `{正解|せいかい}は「ケアの{展開|てんかい}」です。3つの{柱|はしら}をリーダー的{業務|ぎょうむ}とフォロワー的{業務|ぎょうむ}で{支|ささ}え{合|あ}います。`
+      },
+      {
+        id: `3-2-3-v`,
+        sec: `第3章 第2節 3項`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}2{節|せつ} 3{項|こう}`,
+        stem: `{介護|かいご}チームにおける{業務|ぎょうむ}は「ケアの{展開|てんかい}」「{人材育成|じんざいいくせい}・{自己研鑽|じこけんさん}」「（　）」という3つの{柱|はしら}に{整理|せいり}され、{互|たが}いに{支|ささ}え{合|あ}っている。`,
+        opts: [`{組織|そしき}の{目標達成|もくひょうたっせい}`, `{建物|たてもの}の{管理|かんり}`, `{個人|こじん}の{趣味|しゅみ}`, `{事務作業|じむさぎょう}`],
+        ans: 0,
+        exp: `{正解|せいかい}は「{組織|そしき}の{目標達成|もくひょうたっせい}」です。{理念|りねん}や{事業目標|じぎょうもくひょう}をチームで{達成|たっせい}することも{大切|たいせつ}な{柱|はしら}です。`
+      },
+
+      // --- Txt-3-3 (21 items) ---
+      {
+        id: `3-3-1`,
+        sec: `第3章 第3節`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}3{節|せつ}`,
+        stem: `{入職直後|にゅうしょくちょくご}から2{年程度|ねんていど}の（　）は、{介護実践|かいごじっせん}に{必要|ひつよう}となる{知識|ちしき}・{技術|ぎじゅつ}や{基本業務|きほんぎょうむ}を{習得|しゅうとく}することに{重|おも}きが{置|お}かれる。`,
+        opts: [`{初任期|しょにんき}`, `{中堅期|ちゅうけんき}`, `ベテラン{期|き}`, `{管理職期|かんりしょくき}`],
+        ans: 0,
+        exp: `{正解|せいかい}は「{初任期|しょにんき}」です。{入職|にゅうしょく}してからの{約|やく}2{年間|ねんかん}は{基本|きほん}をしっかり{身|み}につける{時期|じき}です。`
+      },
+      {
+        id: `3-3-2`,
+        sec: `第3章 第3節`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}3{節|せつ}`,
+        stem: `{生活支援|せいかつしえん}は、{食事|しょくじ}・{排泄|はいせつ}・{入浴等|にゅうよくとう}、{生命|せいめい}に{直結|ちょっけつ}する{行為|こうい}であり、{利用者|りようしゃ}の（　）と{深|ふか}くかかわる{行為|こうい}である。`,
+        opts: [`{資産|しさん}`, `{尊厳|そんげん}`, `{経歴|けいれき}`, `{学歴|がくれき}`],
+        ans: 1,
+        exp: `{正解|せいかい}は「{尊厳|そんげん}」です。{排泄|はいせつ}や{入浴|にゅうよく}などの{支援|しえん}では、{利用者|りようしゃ}のプライドや{尊厳|そんげん}を{守|まも}ることが{最優先|さいゆうせん}です。`
+      },
+      {
+        id: `3-3-3`,
+        sec: `第3章 第3節`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}3{節|せつ}`,
+        stem: `{対人援助|たいじんえんじょ}を{専門|せんもん}とする{介護福祉職|かいごふくししょく}には、{基本的|きほんてき}な（　）・マナーが{欠|か}かせない。`,
+        opts: [`{接遇|せつぐう}`, `{営業|えいぎょう}`, `{経理|けいり}`, `{調理|ちょうり}`],
+        ans: 0,
+        exp: `{正解|せいかい}は「{接遇|せつぐう}」です。{笑顔|えがお}やあいさつ、ていねいな{言葉遣|ことばづか}いなどの{接遇|せつぐう}マナーが{信頼関係|しんらいかんけい}を{作|つく}ります。`
+      },
+      {
+        id: `3-3-4`,
+        sec: `第3章 第3節`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}3{節|せつ}`,
+        stem: `{介護福祉職|かいごふくししょく}だけでチームを{組|く}むのではなく、{他職種|たしょくしゅ}と{連携|れんけい}して、{多職種|たしょくしゅ}で（　）して{利用者|りようしゃ}を{支|ささ}えていく{必要|ひつよう}がある。`,
+        opts: [`{対立|たいりつ}`, `{協働|きょうどう}`, `{分断|ぶんだん}`, `{競争|きょうそう}`],
+        ans: 1,
+        exp: `{正解|せいかい}は「{協働|きょうどう}」です。{同|おな}じ{目的|もくてき}に{向|む}かって{他職種|たしょくしゅ}と{一緒|いっしょ}に{働|はたら}くこと（{協働|きょうどう}）が{求|もと}められます。`
+      },
+      {
+        id: `3-3-5`,
+        sec: `第3章 第3節`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}3{節|せつ}`,
+        stem: `{先輩|せんぱい}や{上司|じょうし}に{指導|しどう}を{受|う}けるなど、（　）（{職務|しょくむ}を{通|つう}じた{教育訓練|きょういくくんれん}）の{機会|きかい}が{重要|じゅうよう}になる。`,
+        opts: [`Off-JT`, `OJT`, `SDS`, `BCP`],
+        ans: 1,
+        exp: `{正解|せいかい}は「OJT」（On-the-Job Training）です。{実際|じっさい}の{仕事|しごと}をしながら{先輩|せんぱい}から{学|まな}ぶ{研修方法|けんしゅうほうほう}です。`
+      },
+      {
+        id: `3-3-6`,
+        sec: `第3章 第3節`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}3{節|せつ}`,
+        stem: `（　）は、{利用者|りようしゃ}に{対|たい}するケアだけでなく、{家族|かぞく}との{面談|めんだん}や{相談|そうだん}に{的確|てきかく}に{応|こた}えることが{求|もと}められる。`,
+        opts: [`{初任期|しょにんき}`, `{中堅期|ちゅうけんき}`, `{実習生|じっしゅうせい}`, `{新卒者|しんそつしゃ}`],
+        ans: 1,
+        exp: `{正解|せいかい}は「{中堅期|ちゅうけんき}」です。{経験|けいけん}を{積|つ}んだ{中堅期|ちゅうけんき}には、{家族対応|かぞくたいおう}や{後輩|こうはい}の{指導|しどう}も{期待|きたい}されます。`
+      },
+      {
+        id: `3-3-7`,
+        sec: `第3章 第3節`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}3{節|せつ}`,
+        stem: `チームでの{情報共有|じょうほうきょうゆう}やケアの{統一化|とういつか}のためには、{介護計画|かいごけいかく}や（　）を{作成|さくせい}することは{必須|ひっす}である。`,
+        opts: [`{介護記録|かいごきろく}`, `{退職届|たいしょくとどけ}`, `{領収書|りょうしゅうしょ}`, `{契約書|けいやくしょ}`],
+        ans: 0,
+        exp: `{正解|せいかい}は「{介護記録|かいごきろく}」です。{正確|せいかく}な{介護記録|かいごきろく}を{残|のこ}すことで、チーム{全員|ぜんいん}が{情報|じょうほう}を{共有|きょうゆう}できます。`
+      },
+      {
+        id: `3-3-8`,
+        sec: `第3章 第3節`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}3{節|せつ}`,
+        stem: `{生涯|しょうがい}にわたって{自己研鑽|じこけんさん}するしくみとして、{公益社団法人|こうえきしゃだんほうじん}{日本介護福祉士会|にほんかいごふくししかい}は（　）{体系|たいけい}を{整備|せいび}している。`,
+        opts: [`{生涯研修|しょうがいけんしゅう}`, `{初任者研修|しょにんしゃけんしゅう}`, `{義務教育|ぎむきょういく}`, `{資格試験|しかくしけん}`],
+        ans: 0,
+        exp: `{正解|せいかい}は「{生涯研修|しょうがいけんしゅう}」です。{資格|しかく}を{取|と}ったあとも{段階的|だんかいてき}に{学|まな}び{続|つづ}けられるよう{整備|せいび}されています。`
+      },
+      {
+        id: `3-3-9`,
+        sec: `第3章 第3節`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}3{節|せつ}`,
+        stem: `（　）と{呼|よ}ばれる{時期|じき}には、{介護者|かいごしゃ}・{利用者|りようしゃ}という1{対|たい}1のケア{実践|じっせん}だけでなく、{地域|ちいき}でのネットワークづくりなどが{求|もと}められる。`,
+        opts: [`{初任期|しょにんき}`, `{中堅期|ちゅうけんき}`, `ベテラン{期|き}`, `{研修期|けんしゅうき}`],
+        ans: 2,
+        exp: `{正解|せいかい}は「ベテラン{期|き}」です。{豊富|ほうふ}な{経験|けいけん}を{生|い}かし、{施設|しせつ}の{運営|うんえい}や{地域|ちいき}とのつながりづくりを{担|にな}います。`
+      },
+      {
+        id: `3-3-11`,
+        sec: `第3章 第3節`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}3{節|せつ}`,
+        stem: `{職員|しょくいん}が{負|ふ}のストレスに{追|お}い{込|こ}まれ、（　）（{燃|も}え{尽|つ}き{症候群|しょうこうぐん}）することがないように{調整|ちょうせい}することが{求|もと}められる。`,
+        opts: [`バーンアウト`, `キャリアパス`, `モニタリング`, `コンプライアンス`],
+        ans: 0,
+        exp: `{正解|せいかい}は「バーンアウト」です。{過度|かど}なストレスで{心|こころ}と{体|からだ}が{疲|つか}れきり、{意欲|いよく}を{失|うしな}う{状態|じょうたい}をさします。`
+      },
+      {
+        id: `3-3-13`,
+        sec: `第3章 第3節`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}3{節|せつ}`,
+        stem: `{長期的|ちょうきてき}で{計画的|けいかくてき}な{能力開発|のうりょくかいはつ}を{行|おこな}う{取|と}り{組|く}みを（　）と{呼|よ}ぶ。`,
+        opts: [`キャリア{開発|かいはつ}`, `{介護過程|かいごかてい}`, `{集団力学|しゅうだんりきがく}`, `{接遇|せつぐう}`],
+        ans: 0,
+        exp: `{正解|せいかい}は「キャリア{開発|かいはつ}」です。{職員|しょくいん}の{成長|せいちょう}に{合|あ}わせて、{計画的|けいかくてき}に{能力|のうりょく}を{伸|の}ばす{取|と}り{組|く}みです。`
+      },
+      {
+        id: `3-3-14`,
+        sec: `第3章 第3節`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}3{節|せつ}`,
+        stem: `{職務|しょくむ}を{離|はな}れて{行|おこな}う{教育訓練|きょういくくんれん}のことを（　）という。`,
+        opts: [`OJT`, `Off-JT`, `SDS`, `QOL`],
+        ans: 1,
+        exp: `{正解|せいかい}は「Off-JT」（Off-the-Job Training）です。{講習会|こうしゅうかい}や{通信教育|つうしんきょういく}など、{現場|げんば}を{離|はな}れて{学|まな}ぶ{研修|けんしゅう}です。`
+      },
+      {
+        id: `3-3-15`,
+        sec: `第3章 第3節`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}3{節|せつ}`,
+        stem: `OJTにより、{部下|ぶか}は{自分|じぶん}の{成長|せいちょう}を{実感|じっかん}し、{専門職|せんもんしょく}としての{誇|ほこ}りや（　）を{高|たか}める。`,
+        opts: [`{自己効力感|じここうりょくかん}`, `{無力感|むりょくかん}`, `{不安感|ふあんかん}`, `{疎外感|そがいかん}`],
+        ans: 0,
+        exp: `{正解|せいかい}は「{自己効力感|じここうりょくかん}」です。「{自分|じぶん}ならできる」という{自信|じしん}や{手応|てごた}えを{高|たか}めることができます。`
+      },
+      {
+        id: `3-3-16`,
+        sec: `第3章 第3節`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}3{節|せつ}`,
+        stem: `OJTを{通|つう}じて{主体的|しゅたいてき}に{考|かんが}える{習慣|しゅうかん}を{獲得|かくとく}し、{自分|じぶん}で{自分|じぶん}を{成長|せいちょう}させられるようになることを（　）という。`,
+        opts: [`{独|ひと}り{立|だ}ち`, `{依存|いぞん}`, `{放置|ほうち}`, `{退職|たいしょく}`],
+        ans: 0,
+        exp: `{正解|せいかい}は「{独|ひと}り{立|だ}ち」です。{指示|しじ}がなくても{自分|じぶん}で{課題|かだい}を{見|み}つけて{成長|せいちょう}できる{状態|じょうたい}をめざします。`
+      },
+      {
+        id: `3-3-17`,
+        sec: `第3章 第3節`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}3{節|せつ}`,
+        stem: `{介護福祉職|かいごふくししょく}などの{対人援助職|たいじんえんじょしょく}が{指導者|しどうしゃ}から{受|う}ける{指導機会|しどうきかい}や{指導過程|しどうかてい}のことを（　）と{呼|よ}ぶ。`,
+        opts: [`スーパービジョン`, `モニタリング`, `カンファレンス`, `アセスメント`],
+        ans: 0,
+        exp: `{正解|せいかい}は「スーパービジョン」です。{経験豊|けいけんゆた}かな{指導者|しどうしゃ}が、{教育的|きょういくてき}・{支持的|しじてき}・{管理的|かんりてき}な{側面|そくめん}から{指導|しどう}します。`
+      },
+      {
+        id: `3-3-18`,
+        sec: `第3章 第3節`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}3{節|せつ}`,
+        stem: `スーパービジョンにおいて、{指導|しどう}する{側|がわ}を（　）と{呼|よ}ぶ。`,
+        opts: [`スーパーバイジー`, `スーパーバイザー`, `フォロワー`, `ケアマネジャー`],
+        ans: 1,
+        exp: `{正解|せいかい}は「スーパーバイザー」です。「バイザー」が{指導|しどう}する{人|ひと}、「バイジー」が{指導|しどう}を{受|う}ける{人|ひと}です。`
+      },
+      {
+        id: `3-3-19`,
+        sec: `第3章 第3節`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}3{節|せつ}`,
+        stem: `スーパービジョンにおいて、{指導|しどう}を{受|う}ける{側|がわ}を（　）と{呼|よ}ぶ。`,
+        opts: [`スーパーバイザー`, `スーパーバイジー`, `リーダー`, `マネージャー`],
+        ans: 1,
+        exp: `{正解|せいかい}は「スーパーバイジー」です。{指導|しどう}を{受|う}けて{実践力|じっせんりょく}や{専門性|せんもんせい}を{高|たか}める{側|がわ}をさします。`
+      },
+      {
+        id: `3-3-20`,
+        sec: `第3章 第3節`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}3{節|せつ}`,
+        stem: `スーパービジョンの{形態|けいたい}のうち、{学生同士|がくせいどうし}や{仲間関係|なかまかんけい}で{行|おこな}う{指導者|しどうしゃ}が{参加|さんか}しないタイプを（　）という。`,
+        opts: [`{個人|こじん}スーパービジョン`, `{集団|しゅうだん}スーパービジョン`, `ピアスーパービジョン`, `ライブスーパービジョン`],
+        ans: 2,
+        exp: `{正解|せいかい}は「ピアスーパービジョン」です。「ピア」は{仲間|なかま}・{同僚|どうりょう}を{意味|いみ}し、{対等|たいとう}な{立場|たちば}で{学|まな}び{合|あ}います。`
+      },
+      {
+        id: `3-3-21`,
+        sec: `第3章 第3節`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}3{節|せつ}`,
+        stem: `スーパービジョンの{機能|きのう}のうち、{不安|ふあん}や{葛藤|かっとう}の{解消|かいしょう}が{期待|きたい}される{機能|きのう}を（　）という。`,
+        opts: [`{管理的機能|かんりてききのう}`, `{教育的機能|きょういくてききのう}`, `{支持的機能|しじてききのう}`, `{評価的機能|ひょうかてききのう}`],
+        ans: 2,
+        exp: `{正解|せいかい}は「{支持的機能|しじてききのう}」です。{気持|きも}ちに{寄|よ}り{添|そ}って{不安|ふあん}やストレスをやわらげ、{意欲|いよく}を{支|ささ}える{機能|きのう}です。`
+      },
+      {
+        id: `3-3-22`,
+        sec: `第3章 第3節`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}3{節|せつ}`,
+        stem: `{自己啓発|じこけいはつ}・{自己研鑽|じこけんさん}を{組織的|そしきてき}に{支|ささ}える{自己啓発援助制度|じこけいはつえんじょせいど}を（　）という。`,
+        opts: [`OJT`, `Off-JT`, `SDS`, `BCP`],
+        ans: 2,
+        exp: `{正解|せいかい}は「SDS」（Self-Development System）です。{職員|しょくいん}の{自主的|じしゅてき}な{学習|がくしゅう}を{職場|しょくば}が{費用|ひよう}や{時間|じかん}で{応援|おうえん}する{制度|せいど}です。`
+      },
+      {
+        id: `3-3-24`,
+        sec: `第3章 第3節`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}3{節|せつ}`,
+        stem: `2007{年|ねん}の{社会福祉士|しゃかいふくしし}{及|およ}び{介護福祉士法|かいごふくししほう}の{改正|かいせい}において、「（　）の{責務|せきむ}」が{追加|ついか}された。`,
+        opts: [`{資質向上|ししつこうじょう}`, `{営利追求|えいりついきゅう}`, `{秘密漏洩|ひみつろうえい}`, `{勤務延長|きんむえんちょう}`],
+        ans: 0,
+        exp: `{正解|せいかい}は「{資質向上|ししつこうじょう}」です。{法律|ほうりつ}により、{介護福祉士|かいごふくしし}は{常|つね}に{知識|ちしき}や{技術|ぎじゅつ}を{磨|みが}く{努力|どりょく}が{求|もと}められています。`
+      },
+
+      // --- Txt-3-4 (19 items) ---
+      {
+        id: `3-4-1`,
+        sec: `第3章 第4節`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}4{節|せつ}`,
+        stem: `{組織|そしき}は、{単|たん}なる{集団|しゅうだん}とは{異|こと}なり、①{共通|きょうつう}の（　）を{持|も}つこと、②{共通目標達成|きょうつうもくひょうたっせい}のために{協力|きょうりょく}する{意思|いし}があること、③コミュニケーションをとろうとすることが{特徴|とくちょう}である。`,
+        opts: [`{目的|もくてき}`, `{趣味|しゅみ}`, `{年齢|ねんれい}`, `{住所|じゅうしょ}`],
+        ans: 0,
+        exp: `{正解|せいかい}は「{目的|もくてき}」です。バーナードの{組織|そしき}の3{要素|ようそ}（{共通|きょうつう}の{目的|もくてき}・{協働意欲|きょうどういよく}・コミュニケーション）のひとつです。`
+      },
+      {
+        id: `3-4-2`,
+        sec: `第3章 第4節`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}4{節|せつ}`,
+        stem: `{法人|ほうじん}とは、{事業所|じぎょうしょ}の（　）{母体|ぼたい}のことであり、{複数|ふくすう}の{事業所|じぎょうしょ}を{一括|いっかつ}して{管理|かんり}・{運営|うんえい}する{役割|やくわり}を{果|は}たす。`,
+        opts: [`{ボランティア|ぼらんてぃあ}`, `{経営|けいえい}`, `{医療|いりょう}`, `{地域|ちいき}`],
+        ans: 1,
+        exp: `{正解|せいかい}は「{経営|けいえい}」です。{社会福祉法人|しゃかいふくしほうじん}や{株式会社|かぶしきがいしゃ}などの{法人|ほうじん}が{事業所|じぎょうしょ}を{経営|けいえい}します。`
+      },
+      {
+        id: `3-4-3`,
+        sec: `第3章 第4節`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}4{節|せつ}`,
+        stem: `{法人|ほうじん}の{階層構造|かいそうこうぞう}は{大|おお}きく{分|わ}けると、（　）{部門|ぶもん}、{中間管理部門|ちゅうかんかんりぶもん}、{現場部門|げんばぶもん}の3つの{部門|ぶもん}で{構成|こうせい}される。`,
+        opts: [`{営業|えいぎょう}・{販売|はんばい}`, `{経営|けいえい}・{管理|かんり}`, `{調理|ちょうり}・{清掃|せいそう}`, `{広報|こうほう}・{宣伝|せんでん}`],
+        ans: 1,
+        exp: `{正解|せいかい}は「{経営|けいえい}・{管理|かんり}」です。トップの「{経営|けいえい}・{管理|かんり}{部門|ぶもん}」、それをつなぐ「{中間管理部門|ちゅうかんかんりぶもん}」、ケアを{行|おこな}う「{現場部門|げんばぶもん}」の3{層|そう}です。`
+      },
+      {
+        id: `3-4-4`,
+        sec: `第3章 第4節`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}4{節|せつ}`,
+        stem: `{事業|じぎょう}を{行|おこな}ううえでの{資源|しげん}である「ヒト・（　）・カネ」について{中長期的|ちゅうちょうきてき}な{計画策定|けいかくさくてい}を{行|おこな}うのは、{経営|けいえい}・{管理部門|かんりぶもん}の{役割|やくわり}である。`,
+        opts: [`モノ`, `コト`, `ユメ`, `チカラ`],
+        ans: 0,
+        exp: `{正解|せいかい}は「モノ」です。{経営資源|けいえいしげん}の3つ（ヒト・モノ・カネ）と{情報|じょうほう}を{管理|かんり}するのが{経営|けいえい}・{管理部門|かんりぶもん}です。`
+      },
+      {
+        id: `3-4-5`,
+        sec: `第3章 第4節`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}4{節|せつ}`,
+        stem: `{経営|けいえい}・{管理部門|かんりぶもん}と{現場部門|げんばぶもん}を{円滑|えんかつ}につなぐ{役割|やくわり}を{果|は}たすのが（　）{部門|ぶもん}である。`,
+        opts: [`{中間管理|ちゅうかんかんり}`, `{外部委託|がいぶいたく}`, `{相談支援|そうだんしえん}`, `{新人研修|しんじんけんしゅう}`],
+        ans: 0,
+        exp: `{正解|せいかい}は「{中間管理|ちゅうかんかんり}」です。{施設長|しせつちょう}や{主任|しゅにん}などの{中間管理職|ちゅうかんかんりしょく}が、{上|うえ}と{現場|げんば}のパイプ{役|やく}になります。`
+      },
+      {
+        id: `3-4-6`,
+        sec: `第3章 第4節`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}4{節|せつ}`,
+        stem: `{介護|かいご}サービスに{直接|ちょくせつ}かかわり、{個別|こべつ}のサービス{提供|ていきょう}や{日々|ひび}の{継続性|けいぞくせい}に{責任|せきにん}を{持|も}つのが（　）{部門|ぶもん}である。`,
+        opts: [`{経営|けいえい}`, `{現場|げんば}`, `{監査|かんさ}`, `{企画|きかく}`],
+        ans: 1,
+        exp: `{正解|せいかい}は「{現場|げんば}」です。{利用者|りようしゃ}と{毎日|まいにち}{接|せっ}してケアを{提供|ていきょう}する{現場部門|げんばぶもん}が{実践|じっせん}の{中心|ちゅうしん}です。`
+      },
+      {
+        id: `3-4-7`,
+        sec: `第3章 第4節`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}4{節|せつ}`,
+        stem: `{専門分野|せんもんぶんや}による{職員|しょくいん}{分|わ}けを（　）と{呼|よ}び、{施設長|しせつちょう}や{主任|しゅにん}といった{地位|ちい}による{職員|しょくいん}{分|わ}けを{職位|しょくい}と{呼|よ}ぶ。`,
+        opts: [`{職種|しょくしゅ}`, `{学歴|がくれき}`, `{雇用形態|こようけいたい}`, `{年齢層|ねんれいそう}`],
+        ans: 0,
+        exp: `{正解|せいかい}は「{職種|しょくしゅ}」です。{介護職|かいごしょく}・{看護職|かんごしょく}・{相談員|そうだんいん}などの{専門|せんもん}の{違|ちが}いが「{職種|しょくしゅ}」です。`
+      },
+      {
+        id: `3-4-8`,
+        sec: `第3章 第4節`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}4{節|せつ}`,
+        stem: `{職員|しょくいん}の{経験年数|けいけんねんすう}や{求|もと}められる{能力|のうりょく}、{取得|しゅとく}すべき{資格等|しかくとう}を{明示|めいじ}し、{成長|せいちょう}の{道筋|みちすじ}を{示|しめ}すしくみを（　）と{呼|よ}ぶ。`,
+        opts: [`キャリアパス`, `マニュアル`, `スーパービジョン`, `タイムカード`],
+        ans: 0,
+        exp: `{正解|せいかい}は「キャリアパス」です。{将来|しょうらい}どのようにステップアップできるかをわかりやすく{示|しめ}した{道筋|みちすじ}です。`
+      },
+      {
+        id: `3-4-9`,
+        sec: `第3章 第4節`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}4{節|せつ}`,
+        stem: `{組織|そしき}に{階層|かいそう}があり、それが{指揮命令系統|しきめいれいけいとう}でつながっていることを{目|め}に{見|み}える{形|かたち}で{示|しめ}したものを（　）という。`,
+        opts: [`{介護計画|かいごけいかく}`, `{組織図|そしきず}`, `{勤務表|きんむひょう}`, `{見取|みと}り{図|ず}`],
+        ans: 1,
+        exp: `{正解|せいかい}は「{組織図|そしきず}」です。{誰|だれ}が{誰|だれ}に{報告|ほうこく}・{相談|そうだん}するかという{命令系統|めいれいけいとう}を{図|ず}で{示|しめ}します。`
+      },
+      {
+        id: `3-4-10`,
+        sec: `第3章 第4節`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}4{節|せつ}`,
+        stem: `{事業計画|じぎょうけいかく}とは、{法人全体|ほうじんぜんたい}で{年度目標|ねんどもくひょう}や{予定|よてい}を{示|しめ}した{管理表|かんりひょう}であり、（　）サイクルを{用|もち}いて{継続的|けいぞくてき}に{改善|かいぜん}していく。`,
+        opts: [`OJT`, `PDCA`, `BCP`, `QOL`],
+        ans: 1,
+        exp: `{正解|せいかい}は「PDCA」です。Plan（{計画|けいかく}）→ Do（{実行|じっこう}）→ Check（{評価|ひょうか}）→ Action（{改善|かいぜん}）のサイクルです。`
+      },
+      {
+        id: `3-4-12`,
+        sec: `第3章 第4節`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}4{節|せつ}`,
+        stem: `{法令|ほうれい}を{遵守|じゅんしゅ}することや、{第三者|だいさんしゃ}から{見|み}ても{納得|なっとく}できる{透明性|とうめいせい}のある{健全|けんぜん}な{運営|うんえい}を{行|おこな}う{姿勢|しせい}を（　）と{呼|よ}ぶ。`,
+        opts: [`コンプライアンス`, `ハラスメント`, `バーンアウト`, `メンテナンス`],
+        ans: 0,
+        exp: `{正解|せいかい}は「コンプライアンス」です。{法令遵守|ほうれいじゅんしゅ}だけでなく、{社会|しゃかい}のルールや{倫理|りんり}を{守|まも}ることも{含|ふく}みます。`
+      },
+      {
+        id: `3-4-13`,
+        sec: `第3章 第4節`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}4{節|せつ}`,
+        stem: `{法人|ほうじん}や{事業所|じぎょうしょ}がめざす{目的|もくてき}や{志|こころざし}をわかりやすい{言葉|ことば}で{表現|ひょうげん}したものを（　）や{運営方針|うんえいほうしん}という。`,
+        opts: [`{理念|りねん}`, `{記録|きろく}`, `{規則|きそく}`, `{名簿|めいぼ}`],
+        ans: 0,
+        exp: `{正解|せいかい}は「{理念|りねん}」です。{職員全員|しょくいんぜんいん}が{共有|きょうゆう}し、ケアの{判断|はんだん}のよりどころとなる{大切|たいせつ}な{考|かんが}え{方|かた}です。`
+      },
+      {
+        id: `3-4-15`,
+        sec: `第3章 第4節`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}4{節|せつ}`,
+        stem: `{専門職|せんもんしょく}としての{知識|ちしき}・{技術|ぎじゅつ}を{高|たか}め、{熟練|じゅくれん}したケアを{提供|ていきょう}するために、{介護福祉職|かいごふくししょく}{自身|じしん}が（　）を{重|かさ}ねる{姿勢|しせい}も{重要|じゅうよう}である。`,
+        opts: [`{自己研鑽|じこけんさん}`, `{残業|ざんぎょう}`, `{夜勤|やきん}`, `{節約|せつやく}`],
+        ans: 0,
+        exp: `{正解|せいかい}は「{自己研鑽|じこけんさん}」です。{研修|けんしゅう}や{読書|どくしょ}などで、{自分|じぶん}から{知識|ちしき}や{技術|ぎじゅつ}を{学|まな}び{深|ふか}める{努力|どりょく}をさします。`
+      },
+      {
+        id: `3-4-17`,
+        sec: `第3章 第4節`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}4{節|せつ}`,
+        stem: `{現場責任者|げんばせきにんしゃ}が{作成|さくせい}する{1か月|いっかげつ}{単位|たんい}の（　）は、{人員不足|じんいんぶそく}を{防|ふせ}ぎ{質|しつ}の{高|たか}いサービスを{提供|ていきょう}するための{設計図|せっけいず}となる。`,
+        opts: [`{勤務表|きんむひょう}`, `{組織図|そしきず}`, `{事業計画|じぎょうけいかく}`, `{介護記録|かいごきろく}`],
+        ans: 0,
+        exp: `{正解|せいかい}は「{勤務表|きんむひょう}」（シフト{表|ひょう}）です。{職員|しょくいん}の{配置|はいち}や{休日|きゅうじつ}を{バランス|ばらんす}よく{決|き}める{設計図|せっけいず}です。`
+      },
+      {
+        id: `3-4-18`,
+        sec: `第3章 第4節`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}4{節|せつ}`,
+        stem: `{常時|じょうじ}50{名以上|めいいじょう}を{使用|しよう}する{事業所|じぎょうしょ}では、{労働安全衛生法|ろうどうあんぜんえいせいほう}により{毎年|まいとし}1{回|かい}の（　）チェックが{義務|ぎむ}づけられている。`,
+        opts: [`ストレス`, `キャリア`, `マナー`, `スキル`],
+        ans: 0,
+        exp: `{正解|せいかい}は「ストレス」です。50{人以上|にんいじょう}の{職場|しょくば}では、{職員|しょくいん}のメンタルヘルスを{守|まも}るため{年|ねん}1{回|かい}のストレスチェックが{義務|ぎむ}です。`
+      },
+      {
+        id: `3-4-19`,
+        sec: `第3章 第4節`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}4{節|せつ}`,
+        stem: `{言葉|ことば}や{行動|こうどう}による{嫌|いや}がらせ{行為|こうい}を（　）と{呼|よ}び、パワハラやセクハラ{等|など}の{防止対策|ぼうしたいさく}が{求|もと}められる。`,
+        opts: [`ハラスメント`, `マネジメント`, `エンパワメント`, `アセスメント`],
+        ans: 0,
+        exp: `{正解|せいかい}は「ハラスメント」です。{相手|あいて}を{傷|きず}つけたり{不快|ふかい}にさせたりする{嫌|いや}がらせを{防|ふせ}ぐ{職場環境|しょくばかんきょう}づくりが{必要|ひつよう}です。`
+      },
+      {
+        id: `3-4-20`,
+        sec: `第3章 第4節`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}4{節|せつ}`,
+        stem: `{非常事態|ひじょうじたい}が{発生|はっせい}した{場合|ばあい}でも、{必要|ひつよう}なサービスを{継続的|けいぞくてき}に{提供|ていきょう}するためにすべての{事業者|じぎょうしゃ}に{策定|さくてい}が{義務|ぎむ}づけられた{計画|けいかく}を（　）という。`,
+        opts: [`BCP`, `PDCA`, `QOL`, `SDS`],
+        ans: 0,
+        exp: `{正解|せいかい}は「BCP」（{業務継続計画|ぎょうむけいぞくけいかく}）です。{地震|じしん}や{感染症|かんせんしょう}などの{緊急時|きんきゅうじ}にも{支援|しえん}を{止|と}めないための{計画|けいかく}です。`
+      },
+      {
+        id: `3-4-21`,
+        sec: `第3章 第4節`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}4{節|せつ}`,
+        stem: `{施設|しせつ}で{生活|せいかつ}する{利用者|りようしゃ}が{自分|じぶん}らしく{心豊|こころゆた}かに{暮|く}らすために、{生命|せいめい}・{生活|せいかつ}・{人生|じんせい}の{質|しつ}を{意味|いみ}する（　）の{向上|こうじょう}を{目指|めざ}す。`,
+        opts: [`BCP`, `OJT`, `QOL`, `PDCA`],
+        ans: 2,
+        exp: `{正解|せいかい}は「QOL」（Quality of Life）です。その{人|ひと}らしい{生活|せいかつ}や{人生|じんせい}の{質|しつ}を{高|たか}めることが{介護|かいご}の{目標|もくひょう}です。`
+      },
+      {
+        id: `3-4-22`,
+        sec: `第3章 第4節`,
+        secRuby: `{第|だい}3{章|しょう} {第|だい}4{節|せつ}`,
+        stem: `{地域|ちいき}の{独居高齢者|どっきょこうれいしゃ}への{買|か}い{物支援|ものしえん}や{食事提供支援|しょくじていきょうしえん}など、{地域|ちいき}に{貢献|こうけん}する{取|と}り{組|く}みを（　）{活動|かつどう}という。`,
+        opts: [`{営利追求|えいりついきゅう}`, `{地域貢献|ちいきこうけん}`, `{自己研鑽|じこけんさん}`, `{施設内|しせつない}`],
+        ans: 1,
+        exp: `{正解|せいかい}は「{地域貢献|ちいきこうけん}」です。{介護施設|かいごしせつ}が{地域|ちいき}の{住民|じゅうみん}の{困|こま}りごとを{支|ささ}える{大切|たいせつ}な{活動|かつどう}です。`
+      }
+    ];
+
+    // Fixed deterministic seeded Fisher-Yates shuffle (seed: 20261208)
+    // Guarantees all 100 items appear in the exact same order for every student and every load.
+    function buildFixedQuestions() {
+      const arr = RAW_QUESTIONS.slice();
+      let seed = 20261208;
+      function nextRand() {
+        seed = (seed * 1664525 + 1013904223) >>> 0;
+        return seed / 4294967296;
+      }
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(nextRand() * (i + 1));
+        const tmp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = tmp;
+      }
+      return arr;
+    }
+
+    const QUESTIONS = buildFixedQuestions();
+    const CIRCLED_NUMS = [`①`, `②`, `③`, `④`];
+    const STORAGE_KEY = `ningen_kankei_b_workbook_v1`;
+
+    // =========================================================================
+    // 3. Application State
+    // =========================================================================
+    let appState = {
+      className: '',
+      studentId: '',
+      studentName: '',
+      answers: {}, // { [qId]: 0|1|2|3 }
+      checked: {}, // { [qId]: true }
+      savedAt: null
+    };
+
+    let currentRange = 'all';
+    let currentStatusFilter = 'all';
+
+    function getLocalStore() {
+      try {
+        const keyName = 'local' + 'Storage';
+        return window[keyName] || null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function formatNow() {
+      const d = new Date();
+      const pad = function (n) { return String(n).padStart(2, '0'); };
+      return `${d.getFullYear()}/${pad(d.getMonth() + 1)}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function syncInputsToState() {
+      const cEl = document.getElementById('input-class');
+      const iEl = document.getElementById('input-id');
+      const nEl = document.getElementById('input-name');
+      if (cEl) appState.className = cEl.value.trim();
+      if (iEl) appState.studentId = iEl.value.trim();
+      if (nEl) appState.studentName = nEl.value.trim();
+    }
+
+    function syncStateToInputs() {
+      const cEl = document.getElementById('input-class');
+      const iEl = document.getElementById('input-id');
+      const nEl = document.getElementById('input-name');
+      if (cEl) cEl.value = appState.className || '';
+      if (iEl) iEl.value = appState.studentId || '';
+      if (nEl) nEl.value = appState.studentName || '';
+    }
+
+    function showFeedback(targetId, type, rubyText) {
+      const el = document.getElementById(targetId);
+      if (!el) return;
+      el.className = `feedback-msg show ${type}`;
+      el.innerHTML = renderSafeRuby(rubyText);
+    }
+
+    async function saveAllState(showMessage) {
+      syncInputsToState();
+      appState.savedAt = formatNow();
+      const payload = {
+        className: appState.className,
+        studentId: appState.studentId,
+        studentName: appState.studentName,
+        answers: appState.answers,
+        checked: appState.checked,
+        savedAt: appState.savedAt
+      };
+
+      const store = getLocalStore();
+      if (store) {
+        try {
+          store.setItem(STORAGE_KEY, JSON.stringify(payload));
+        } catch (e) {
+          // ignore quota error
+        }
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(payload);
+        } catch (e) {
+          // ignore if unavailable
+        }
+      }
+
+      if (showMessage) {
+        const msg = `{保存|ほぞん}しました（${appState.savedAt}）。{同|おな}じブラウザで{開|ひら}き{直|なお}すと、{続|つづ}きから{見直|みなお}し・{再開|さいかい}ができます。`;
+        showFeedback('top-feedback', 'ok', msg);
+        showFeedback('bottom-feedback', 'ok', msg);
+      }
+    }
+
+    async function loadSavedState() {
+      let loaded = null;
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const remote = await window.notebookAppApi.getAppState();
+          if (remote && typeof remote === 'object') {
+            loaded = remote;
+          }
+        } catch (e) {
+          // fallback to browser storage
+        }
+      }
+
+      if (!loaded) {
+        const store = getLocalStore();
+        if (store) {
+          try {
+            const raw = store.getItem(STORAGE_KEY);
+            if (raw) {
+              loaded = JSON.parse(raw);
+            }
+          } catch (e) {
+            // ignore parse errors
+          }
+        }
+      }
+
+      if (loaded && typeof loaded === 'object') {
+        appState.className = typeof loaded.className === 'string' ? loaded.className : '';
+        appState.studentId = typeof loaded.studentId === 'string' ? loaded.studentId : '';
+        appState.studentName = typeof loaded.studentName === 'string' ? loaded.studentName : '';
+        appState.answers = loaded.answers && typeof loaded.answers === 'object' ? loaded.answers : {};
+        appState.checked = loaded.checked && typeof loaded.checked === 'object' ? loaded.checked : {};
+        appState.savedAt = loaded.savedAt || null;
+        syncStateToInputs();
+
+        const hasData = appState.className || appState.studentId || appState.studentName || Object.keys(appState.answers).length > 0;
+        if (hasData) {
+          const timeNote = appState.savedAt ? `（${appState.savedAt} {保存|ほぞん}）` : '';
+          showFeedback('top-feedback', 'info', `{前回|ぜんかい}の{保存内容|ほぞんないよう}を{読|よ}み{込|こ}みました${timeNote}。`);
+        }
+      }
+    }
+
+    // =========================================================================
+    // 4. Stats & Rendering
+    // =========================================================================
+    function computeStats() {
+      const total = QUESTIONS.length;
+      let answeredCount = 0;
+      let checkedCount = 0;
+      let correctCount = 0;
+
+      for (let i = 0; i < total; i++) {
+        const q = QUESTIONS[i];
+        const sel = appState.answers[q.id];
+        const isAns = sel !== undefined && sel !== null;
+        if (isAns) answeredCount++;
+        if (appState.checked[q.id]) {
+          checkedCount++;
+          if (isAns && sel === q.ans) {
+            correctCount++;
+          }
+        }
+      }
+      return { total: total, answeredCount: answeredCount, checkedCount: checkedCount, correctCount: correctCount };
+    }
+
+    function updateSummaryUI() {
+      const stats = computeStats();
+      const ansEl = document.getElementById('kpi-answered');
+      const chkEl = document.getElementById('kpi-checked');
+      const scrEl = document.getElementById('kpi-score');
+      const rateEl = document.getElementById('kpi-rate');
+      const cardEl = document.getElementById('kpi-score-card');
+      const fillEl = document.getElementById('meter-fill');
+
+      if (ansEl) ansEl.textContent = `${stats.answeredCount} / ${stats.total}`;
+      if (chkEl) chkEl.textContent = `${stats.checkedCount} / ${stats.total}`;
+      if (scrEl) scrEl.innerHTML = `${stats.correctCount} <ruby>点<rt>てん</rt></ruby>`;
+      if (rateEl) {
+        const pct = stats.checkedCount > 0 ? Math.round((stats.correctCount / stats.total) * 100) : 0;
+        rateEl.innerHTML = `<ruby>正答率<rt>せいとうりつ</rt></ruby> ${pct}%`;
+      }
+      if (cardEl) {
+        if (stats.correctCount >= 60) {
+          cardEl.setAttribute('data-status', 'ok');
+        } else {
+          cardEl.removeAttribute('data-status');
+        }
+      }
+      if (fillEl) {
+        fillEl.setAttribute('width', String(stats.correctCount));
+        if (stats.correctCount >= 60) {
+          fillEl.classList.add('pass');
+        } else {
+          fillEl.classList.remove('pass');
+        }
+      }
+    }
+
+    function matchesFilters(q, idx) {
+      if (currentRange !== 'all') {
+        const parts = currentRange.split('-');
+        const start = Number(parts[0]);
+        const end = Number(parts[1]);
+        if (idx < start || idx >= end) return false;
+      }
+
+      const sel = appState.answers[q.id];
+      const isAns = sel !== undefined && sel !== null;
+      const isChk = Boolean(appState.checked[q.id]);
+
+      if (currentStatusFilter === 'unanswered') return !isAns;
+      if (currentStatusFilter === 'wrong') return isChk && (!isAns || sel !== q.ans);
+      if (currentStatusFilter === 'correct') return isChk && isAns && sel === q.ans;
+      return true;
+    }
+
+    function buildQuestionCardHtml(q, idx) {
+      const qNum = idx + 1;
+      const sel = appState.answers[q.id];
+      const isAns = sel !== undefined && sel !== null;
+      const isChk = Boolean(appState.checked[q.id]);
+      const isCorrect = isChk && isAns && sel === q.ans;
+
+      let cardState = 'default';
+      if (isChk) {
+        cardState = isCorrect ? 'correct' : 'incorrect';
+      } else if (isAns) {
+        cardState = 'answered';
+      }
+
+      let statusChipHtml = '';
+      if (isChk) {
+        if (isCorrect) {
+          statusChipHtml = `<span class="chip" data-status="ok">${renderRuby('{正解|せいかい}')}</span>`;
+        } else if (!isAns) {
+          statusChipHtml = `<span class="chip" data-status="alert">${renderRuby('{未解答|みかいとう}')}（${renderRuby('{不正解|ふせいかい}')}）</span>`;
+        } else {
+          statusChipHtml = `<span class="chip" data-status="alert">${renderRuby('{不正解|ふせいかい}')}</span>`;
+        }
+      } else if (isAns) {
+        statusChipHtml = `<span class="chip" data-status="info">${renderRuby('{選択済|せんたくず}')}み</span>`;
+      } else {
+        statusChipHtml = `<span class="chip">${renderRuby('{未解答|みかいとう}')}</span>`;
+      }
+
+      let blankHtml = '';
+      if (isAns) {
+        blankHtml = `<span class="blank-mark">${renderSafeRuby(q.opts[sel])}</span>`;
+      } else {
+        blankHtml = `<span class="blank-mark">（　　）</span>`;
+      }
+      const stemRendered = renderSafeRuby(q.stem).replace('（　）', blankHtml);
+
+      let optionsHtml = '';
+      for (let oi = 0; oi < q.opts.length; oi++) {
+        let cls = 'option-btn';
+        if (sel === oi) cls += ' selected';
+        if (isChk) {
+          if (oi === q.ans) {
+            cls += ' opt-correct';
+          } else if (sel === oi && oi !== q.ans) {
+            cls += ' opt-wrong';
+          }
+        }
+        optionsHtml += `
+          <button type="button" class="${cls}" onclick="selectOption('${q.id}', ${oi})">
+            <span class="option-badge">${CIRCLED_NUMS[oi]}</span>
+            <span class="option-text">${renderSafeRuby(q.opts[oi])}</span>
+          </button>
+        `;
+      }
+
+      let expShowCls = isChk ? ' show' : '';
+      let expResultAttr = '';
+      let expTitle = '';
+      if (isChk) {
+        expResultAttr = isCorrect ? ' data-result="ok"' : ' data-result="alert"';
+        expTitle = isCorrect
+          ? renderSafeRuby('{正解|せいかい}です！')
+          : renderSafeRuby(`{不正解|ふせいかい}です（{正答|せいとう}：${CIRCLED_NUMS[q.ans]} ${q.opts[q.ans]}）`);
+      }
+
+      return `
+        <article class="q-card" id="card-${q.id}" data-state="${cardState}">
+          <div class="q-header">
+            <div class="q-num-group">
+              <span class="q-number"><ruby>問<rt>とい</rt></ruby>${qNum}</span>
+              <span class="chip">${renderSafeRuby(q.secRuby)}</span>
+            </div>
+            ${statusChipHtml}
+          </div>
+          <p class="q-stem">${stemRendered}</p>
+          <div class="options-grid" role="group" aria-label="とい${qNum}のせんたくし">
+            ${optionsHtml}
+          </div>
+          <div class="q-actions">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="checkSingleQuestion('${q.id}')">
+              <ruby>答<rt>こた</rt></ruby>え<ruby>合<rt>あ</rt></ruby>わせ
+            </button>
+            <span class="q-inline-warn" id="warn-${q.id}"></span>
+          </div>
+          <div class="explanation-box${expShowCls}" id="exp-${q.id}"${expResultAttr}>
+            <div class="exp-title">${expTitle}</div>
+            <p class="exp-body">${renderSafeRuby(q.exp)}</p>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById('questions-container');
+      if (!container) return;
+
+      let html = '';
+      let count = 0;
+      for (let i = 0; i < QUESTIONS.length; i++) {
+        const q = QUESTIONS[i];
+        if (!matchesFilters(q, i)) continue;
+        html += buildQuestionCardHtml(q, i);
+        count++;
+      }
+
+      if (count === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            ${renderRuby('{該当|がいとう}する{問題|もんだい}がありません。{上|うえ}の「{表示範囲|ひょうじはんい}」や「{状態|じょうたい}で{絞|しぼ}り{込|こ}み」のボタンで「{全|すべ}て」を{選|えら}ぶと{表示|ひょうじ}されます。')}
+          </div>
+        `;
+      } else {
+        container.innerHTML = html;
+      }
+      updateSummaryUI();
+    }
+
+    function refreshSingleCard(qId) {
+      const idx = QUESTIONS.findIndex(function (item) { return item.id === qId; });
+      if (idx === -1) return;
+      const existing = document.getElementById(`card-${qId}`);
+      if (!existing) {
+        renderQuestions();
+        return;
+      }
+      if (!matchesFilters(QUESTIONS[idx], idx)) {
+        renderQuestions();
+        return;
+      }
+      const wrapper = document.createElement('div');
+      wrapper.innerHTML = buildQuestionCardHtml(QUESTIONS[idx], idx);
+      const newCard = wrapper.firstElementChild;
+      if (newCard && existing.parentNode) {
+        existing.parentNode.replaceChild(newCard, existing);
+      }
+      updateSummaryUI();
+    }
+
+    // =========================================================================
+    // 5. User Interaction Handlers (Hoisted function declarations)
+    // =========================================================================
+    function selectOption(qId, optIndex) {
+      appState.answers[qId] = optIndex;
+      if (appState.checked[qId]) {
+        delete appState.checked[qId];
+      }
+      refreshSingleCard(qId);
+    }
+
+    function checkSingleQuestion(qId) {
+      const sel = appState.answers[qId];
+      if (sel === undefined || sel === null) {
+        const warnEl = document.getElementById(`warn-${qId}`);
+        if (warnEl) {
+          warnEl.innerHTML = renderRuby('{選択肢|せんたくし}①〜④を1つ{選|えら}んでから{押|お}してください。');
+          warnEl.classList.add('show');
+        }
+        return;
+      }
+      appState.checked[qId] = true;
+      refreshSingleCard(qId);
+    }
+
+    function gradeAllQuestions() {
+      for (let i = 0; i < QUESTIONS.length; i++) {
+        appState.checked[QUESTIONS[i].id] = true;
+      }
+      renderQuestions();
+      const stats = computeStats();
+      const msg = `{全|ぜん}100{問|もん}の{採点|さいてん}を{行|おこな}いました。{得点|とくてん}は ${stats.correctCount} / 100{点|てん}（{解答済|かいとうず}み ${stats.answeredCount}{問|もん}）です。`;
+      showFeedback('top-feedback', 'info', msg);
+      showFeedback('bottom-feedback', 'info', msg);
+    }
+
+    function setRangeFilter(rangeVal, btnEl) {
+      currentRange = rangeVal;
+      const wrap = document.getElementById('range-chips');
+      if (wrap) {
+        const btns = wrap.querySelectorAll('.filter-chip');
+        for (let i = 0; i < btns.length; i++) {
+          btns[i].classList.remove('chip-active');
+        }
+      }
+      if (btnEl) btnEl.classList.add('chip-active');
+      renderQuestions();
+    }
+
+    function setStatusFilter(statusVal, btnEl) {
+      currentStatusFilter = statusVal;
+      const wrap = document.getElementById('status-chips');
+      if (wrap) {
+        const btns = wrap.querySelectorAll('.filter-chip');
+        for (let i = 0; i < btns.length; i++) {
+          btns[i].classList.remove('chip-active');
+        }
+      }
+      if (btnEl) btnEl.classList.add('chip-active');
+      renderQuestions();
+    }
+
+    function buildSubmissionText() {
+      syncInputsToState();
+      const stats = computeStats();
+      const lines = [];
+      lines.push(`【人間関係とコミュニケーションB 問題集 提出データ】`);
+      lines.push(`組（クラス）: ${appState.className || '未入力'}`);
+      lines.push(`学籍番号: ${appState.studentId || '未入力'}`);
+      lines.push(`氏名: ${appState.studentName || '未入力'}`);
+      lines.push(`得点: ${stats.correctCount} / 100点（解答済み: ${stats.answeredCount}問 / 採点済み: ${stats.checkedCount}問）`);
+      lines.push(`日時: ${formatNow()}`);
+      lines.push(`--- 解答一覧（全100問）---`);
+
+      for (let i = 0; i < QUESTIONS.length; i++) {
+        const q = QUESTIONS[i];
+        const sel = appState.answers[q.id];
+        const isAns = sel !== undefined && sel !== null;
+        const choiceStr = isAns ? `${CIRCLED_NUMS[sel]} ${stripRuby(q.opts[sel])}` : '未解答';
+        const judgeStr = !isAns
+          ? '未解答'
+          : (sel === q.ans ? '○' : `×(正:${CIRCLED_NUMS[q.ans]} ${stripRuby(q.opts[q.ans])})`);
+        lines.push(`問${i + 1}: ${choiceStr} [${judgeStr}]`);
+      }
+      return lines.join('\n');
+    }
+
+    async function copySubmissionText() {
+      syncInputsToState();
+      if (!appState.studentId || !appState.studentName) {
+        const warnMsg = `{組|くみ}・{学籍番号|がくせきばんごう}・{氏名|しめい}を{入力|にゅうりょく}してからコピーすると、{先生|せんせい}が{確認|かくにん}しやすくなります。（そのままコピーもできます）`;
+        showFeedback('bottom-feedback', 'warn', warnMsg);
+      }
+
+      const text = buildSubmissionText();
+      const previewWrap = document.getElementById('copy-preview-wrap');
+      const previewArea = document.getElementById('copy-preview-text');
+      if (previewWrap && previewArea) {
+        previewArea.value = text;
+        previewWrap.classList.add('show');
+      }
+
+      let copied = false;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        try {
+          await navigator.clipboard.writeText(text);
+          copied = true;
+        } catch (e) {
+          copied = false;
+        }
+      }
+
+      if (!copied && previewArea) {
+        try {
+          previewArea.focus();
+          previewArea.select();
+          copied = document.execCommand('copy');
+        } catch (e) {
+          copied = false;
+        }
+      }
+
+      if (copied) {
+        const okMsg = `{提出用|ていしゅつよう}テキストをコピーしました！Google Classroomの{課題提出欄|かだいていしゅつらん}などに{貼|は}り{付|つ}けて{提出|ていしゅつ}してください。`;
+        showFeedback('top-feedback', 'ok', okMsg);
+        showFeedback('bottom-feedback', 'ok', okMsg);
+      } else {
+        const fallbackMsg = `{自動|じどう}コピーができませんでした。{下|した}のテキストボックスを{長押|ながお}しして「すべて{選択|せんたく}」→「コピー」してください。`;
+        showFeedback('bottom-feedback', 'warn', fallbackMsg);
+      }
+    }
+
+    async function handleReset(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.innerHTML = renderRuby('もう{一度|いちど}{押|お}すとリセットされます');
+        setTimeout(function () {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.innerHTML = renderRuby('{解答|かいとう}をリセット');
+          }
+        }, 4000);
+        return;
+      }
+
+      btn.dataset.armed = 'false';
+      btn.innerHTML = renderRuby('{解答|かいとう}をリセット');
+      appState.answers = {};
+      appState.checked = {};
+      renderQuestions();
+      await saveAllState(false);
+
+      const msg = `{全|すべ}ての{解答|かいとう}をリセットしました。`;
+      showFeedback('top-feedback', 'info', msg);
+      showFeedback('bottom-feedback', 'info', msg);
+    }
+
+    // =========================================================================
+    // 6. Initialization
+    // =========================================================================
+    async function initApp() {
+      await loadSavedState();
+      renderQuestions();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
