@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light only">
+  <title>生活支援技術ワークシート：サーカディアンリズムと活動・休息</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* 強制ライトモード・高コントラスト設定 */
+    :root {
+      color-scheme: light only;
+      --bg-main: #FFFFFF;
+      --bg-sub: #F4F6F9;
+      --text-main: #1A1A1A;
+      --text-muted: #4A5568;
+      --accent: #1B4F72;
+      --accent-hover: #153E5A;
+      --border-color: #CBD5E1;
+      --danger: #B91C1C;
+      --danger-bg: #FEF2F2;
+      --success: #166534;
+      --success-bg: #F0FDF4;
+    }
+
+    html, body {
+      background-color: #FFFFFF !important;
+      color: #1A1A1A !important;
+      font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+      line-height: 1.85;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      html, body {
+        background-color: #FFFFFF !important;
+        color: #1A1A1A !important;
+      }
+      input, textarea, select, button {
+        background-color: #FFFFFF;
+        color: #1A1A1A;
+      }
+    }
+
+    /* ルビの視認性調整 */
+    ruby {
+      ruby-align: center;
+    }
+    rt {
+      font-size: 0.62em;
+      color: #334155;
+      font-weight: 500;
+      user-select: none;
+    }
+
+    /* アクセントカラー用ユーティリティ */
+    .bg-accent {
+      background-color: #1B4F72 !important;
+      color: #FFFFFF !important;
+    }
+    .bg-accent rt {
+      color: #E2E8F0 !important;
+    }
+    .bg-accent:hover {
+      background-color: #153E5A !important;
+    }
+    .text-accent {
+      color: #1B4F72 !important;
+    }
+    .border-accent {
+      border-color: #1B4F72 !important;
+    }
+
+    /* 選択ボタンのアクティブ状態 */
+    .choice-btn {
+      background-color: #FFFFFF !important;
+      color: #1A1A1A !important;
+      border: 2px solid #CBD5E1;
+      transition: all 0.15s ease;
+    }
+    .choice-btn.active {
+      background-color: #1B4F72 !important;
+      color: #FFFFFF !important;
+      border-color: #1B4F72 !important;
+      font-weight: 700;
+    }
+    .choice-btn.active rt {
+      color: #E2E8F0 !important;
+    }
+
+    /* フォーム要素の強制ライトスタイル */
+    .form-input {
+      background-color: #FFFFFF !important;
+      color: #1A1A1A !important;
+      border: 2px solid #CBD5E1;
+      border-radius: 0.5rem;
+      width: 100%;
+      padding: 0.75rem;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+    .form-input:focus {
+      outline: none;
+      border-color: #1B4F72;
+      box-shadow: 0 0 0 3px rgba(27, 79, 114, 0.15);
+    }
+
+    /* 折りたたみ詳細のマーカー制御 */
+    details > summary {
+      list-style: none;
+    }
+    details > summary::-webkit-details-marker {
+      display: none;
+    }
+    details[open] .summary-arrow {
+      transform: rotate(90deg);
+    }
+    .summary-arrow {
+      display: inline-block;
+      transition: transform 0.2s ease;
+    }
+  </style>
+</head>
+<body class="bg-white text-[#1A1A1A] min-h-screen pb-16">
+
+  <!-- 0. ヘッダー -->
+  <header class="bg-accent text-white py-5 px-4 shadow-md sticky top-0 z-30">
+    <div class="max-w-2xl mx-auto">
+      <p class="text-xs tracking-wider opacity-90 mb-1">
+        <ruby>生活支援技術<rt>せいかつしえんぎじゅつ</rt></ruby>（90<ruby>分授業<rt>ふんじゅぎょう</rt></ruby>）
+      </p>
+      <h1 class="text-lg sm:text-xl font-bold leading-snug">
+        ■ サーカディアンリズムと「<ruby>活動<rt>かつどう</rt></ruby>と<ruby>休息<rt>きゅうそく</rt></ruby>」
+      </h1>
+      <div class="flex items-center justify-between mt-2 text-xs">
+        <span id="save-status" class="opacity-95">
+          ● <ruby>自動保存<rt>じどうほぞん</rt></ruby>：オン
+        </span>
+        <button type="button" id="open-reset-modal-btn" class="border border-white/70 rounded px-2.5 py-1 text-xs font-bold hover:bg-white/10">
+          ［ <ruby>入力<rt>にゅうりょく</rt></ruby>をリセット ］
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-2xl mx-auto px-4 pt-5 space-y-6">
+
+    <!-- 0-2. 折りたたみ式「専門用語ミニ単語帳」 -->
+    <section class="border-2 border-[#1B4F72] rounded-xl bg-[#F4F6F9] overflow-hidden">
+      <details id="glossary-details">
+        <summary class="p-4 font-bold text-[#1B4F72] cursor-pointer flex items-center justify-between select-none">
+          <span class="text-base">
+            <span class="summary-arrow mr-1">▶</span>
+            <ruby>専門用語<rt>せんもんようご</rt></ruby>ミニ<ruby>単語帳<rt>たんごちょう</rt></ruby>（タップで<ruby>開<rt>ひら</rt></ruby>く）
+          </span>
+          <span class="text-xs font-normal text-[#4A5568]">13<ruby>項目<rt>こうもく</rt></ruby></span>
+        </summary>
+        <div class="px-4 pb-4 pt-1 bg-white border-t border-[#CBD5E1] divide-y divide-[#E2E8F0] text-sm">
+          <div class="py-2.5">
+            <p class="font-bold text-[#1B4F72]">● サーカディアンリズム（<ruby>概日<rt>がいじつ</rt></ruby>リズム）</p>
+            <p><ruby>人間<rt>にんげん</rt></ruby>のからだにある、<ruby>約<rt>やく</rt></ruby>24<ruby>時間<rt>じかん</rt></ruby>（24<ruby>時間<rt>じかん</rt></ruby>10<ruby>分<rt>ふん</rt></ruby>）の<ruby>体内時計<rt>たいないどけい</rt></ruby>。<ruby>朝<rt>あさ</rt></ruby>の<ruby>光<rt>ひかり</rt></ruby>と<ruby>食事<rt>しょくじ</rt></ruby>で<ruby>毎日<rt>まいにち</rt></ruby>リセットされる。</p>
+          </div>
+          <div class="py-2.5">
+            <p class="font-bold text-[#1B4F72]">● <ruby>視交叉上核<rt>しこうさじょうかく</rt></ruby></p>
+            <p><ruby>脳<rt>のう</rt></ruby>の<ruby>中<rt>なか</rt></ruby>にあり、<ruby>体内時計<rt>たいないどけい</rt></ruby>をコントロールする<ruby>場所<rt>ばしょ</rt></ruby>。<ruby>目<rt>め</rt></ruby>から<ruby>入<rt>はい</rt></ruby>った<ruby>光<rt>ひかり</rt></ruby>の<ruby>情報<rt>じょうほう</rt></ruby>が<ruby>届<rt>とど</rt></ruby>く。</p>
+          </div>
+          <div class="py-2.5">
+            <p class="font-bold text-[#1B4F72]">● セロトニン</p>
+            <p><ruby>日中<rt>にっちゅう</rt></ruby>に<ruby>元気<rt>げんき</rt></ruby>に<ruby>活動<rt>かつどう</rt></ruby>したり、<ruby>気持<rt>きも</rt></ruby>ちを<ruby>安定<rt>あんてい</rt></ruby>させたりする<ruby>物質<rt>ぶっしつ</rt></ruby>。<ruby>朝<rt>あさ</rt></ruby>の<ruby>日光<rt>にっこう</rt></ruby>で<ruby>増<rt>ふ</rt></ruby>え、<ruby>夜<rt>よる</rt></ruby>のメラトニンの<ruby>材料<rt>ざいりょう</rt></ruby>になる。</p>
+          </div>
+          <div class="py-2.5">
+            <p class="font-bold text-[#1B4F72]">● メラトニン</p>
+            <p><ruby>夜<rt>よる</rt></ruby>になると<ruby>脳<rt>のう</rt></ruby>から<ruby>出<rt>で</rt></ruby>て、<ruby>自然<rt>しぜん</rt></ruby>な<ruby>眠気<rt>ねむけ</rt></ruby>をつくるホルモン。<ruby>朝<rt>あさ</rt></ruby>の<ruby>光<rt>ひかり</rt></ruby>から<ruby>約<rt>やく</rt></ruby>14〜16<ruby>時間後<rt>じかんご</rt></ruby>に<ruby>増<rt>ふ</rt></ruby>える。</p>
+          </div>
+          <div class="py-2.5">
+            <p class="font-bold text-[#1B4F72]">● <ruby>交感神経<rt>こうかんしんけい</rt></ruby></p>
+            <p><ruby>昼間<rt>ひるま</rt></ruby>に<ruby>働<rt>はたら</rt></ruby>き、からだを「<ruby>活動<rt>かつどう</rt></ruby>モード」にする<ruby>自律神経<rt>じりつしんけい</rt></ruby>。<ruby>脈拍<rt>みゃくはく</rt></ruby>や<ruby>血圧<rt>けつあつ</rt></ruby>が<ruby>上<rt>あ</rt></ruby>がる。</p>
+          </div>
+          <div class="py-2.5">
+            <p class="font-bold text-[#1B4F72]">● <ruby>副交感神経<rt>ふくこうかんしんけい</rt></ruby></p>
+            <p><ruby>夜間<rt>やかん</rt></ruby>に<ruby>働<rt>はたら</rt></ruby>き、からだを「リラックス・<ruby>休息<rt>きゅうそく</rt></ruby>モード」にする<ruby>自律神経<rt>じりつしんけい</rt></ruby>。<ruby>眠<rt>ねむ</rt></ruby>りやすくなる。</p>
+          </div>
+          <div class="py-2.5">
+            <p class="font-bold text-[#1B4F72]">● <ruby>深部体温<rt>しんぶたいおん</rt></ruby></p>
+            <p><ruby>脳<rt>のう</rt></ruby>や<ruby>内臓<rt>ないぞう</rt></ruby>など、からだの<ruby>奥<rt>おく</rt></ruby>の<ruby>温度<rt>おんど</rt></ruby>。<ruby>深部体温<rt>しんぶたいおん</rt></ruby>が<ruby>下<rt>さ</rt></ruby>がるときに<ruby>強<rt>つよ</rt></ruby>い<ruby>眠気<rt>ねむけ</rt></ruby>が<ruby>起<rt>お</rt></ruby>きる。</p>
+          </div>
+          <div class="py-2.5">
+            <p class="font-bold text-[#1B4F72]">● <ruby>睡眠圧<rt>すいみんあつ</rt></ruby></p>
+            <p><ruby>起<rt>お</rt></ruby>きている<ruby>時間<rt>じかん</rt></ruby>が<ruby>長<rt>なが</rt></ruby>くなるほどたまる「<ruby>眠<rt>ねむ</rt></ruby>りたい<ruby>力<rt>ちから</rt></ruby>」。<ruby>日中<rt>にっちゅう</rt></ruby>に<ruby>適度<rt>てきど</rt></ruby>に<ruby>動<rt>うご</rt></ruby>くとたまる。</p>
+          </div>
+          <div class="py-2.5">
+            <p class="font-bold text-[#1B4F72]">● <ruby>傾眠<rt>けいみん</rt></ruby></p>
+            <p><ruby>日中<rt>にっちゅう</rt></ruby>、いすに<ruby>座<rt>すわ</rt></ruby>ったままうとうとと<ruby>眠<rt>ねむ</rt></ruby>っている<ruby>状態<rt>じょうたい</rt></ruby>。</p>
+          </div>
+          <div class="py-2.5">
+            <p class="font-bold text-[#1B4F72]">● <ruby>徘徊<rt>はいかい</rt></ruby></p>
+            <p><ruby>本人<rt>ほんにん</rt></ruby>なりの<ruby>理由<rt>りゆう</rt></ruby>（「<ruby>家<rt>いえ</rt></ruby>に<ruby>帰<rt>かえ</rt></ruby>る」など）で、<ruby>廊下<rt>ろうか</rt></ruby>や<ruby>外<rt>そと</rt></ruby>を<ruby>歩<rt>ある</rt></ruby>き<ruby>回<rt>まわ</rt></ruby>ること。</p>
+          </div>
+          <div class="py-2.5">
+            <p class="font-bold text-[#1B4F72]">● <ruby>夜間<rt>やかん</rt></ruby>せん<ruby>妄<rt>もう</rt></ruby></p>
+            <p><ruby>夜<rt>よる</rt></ruby>になると<ruby>急<rt>きゅう</rt></ruby>に<ruby>混乱<rt>こんらん</rt></ruby>し、<ruby>場所<rt>ばしょ</rt></ruby>がわからなくなったり<ruby>興奮<rt>こうふん</rt></ruby>したりする<ruby>状態<rt>じょうたい</rt></ruby>。</p>
+          </div>
+          <div class="py-2.5">
+            <p class="font-bold text-[#1B4F72]">● <ruby>中途覚醒<rt>ちゅうとかくせい</rt></ruby>・<ruby>早朝覚醒<rt>そうちょうかくせい</rt></ruby></p>
+            <p><ruby>夜中<rt>よなか</rt></ruby>に<ruby>何度<rt>なんど</rt></ruby>も<ruby>目<rt>め</rt></ruby>が<ruby>覚<rt>さ</rt></ruby>めるのが<ruby>中途覚醒<rt>ちゅうとかくせい</rt></ruby>、<ruby>予定<rt>よてい</rt></ruby>よりずっと<ruby>早<rt>はや</rt></ruby>く<ruby>目<rt>め</rt></ruby>が<ruby>覚<rt>さ</rt></ruby>めるのが<ruby>早朝覚醒<rt>そうちょうかくせい</rt></ruby>。</p>
+          </div>
+          <div class="py-2.5">
+            <p class="font-bold text-[#1B4F72]">● <ruby>離床<rt>りしょう</rt></ruby>・<ruby>日光浴<rt>にっこうよく</rt></ruby>・<ruby>足浴<rt>そくよく</rt></ruby></p>
+            <p><ruby>離床<rt>りしょう</rt></ruby>＝ベッドから<ruby>起<rt>お</rt></ruby>き<ruby>上<rt>あ</rt></ruby>がること。<ruby>日光浴<rt>にっこうよく</rt></ruby>＝<ruby>太陽<rt>たいよう</rt></ruby>の<ruby>光<rt>ひかり</rt></ruby>を<ruby>浴<rt>あ</rt></ruby>びること。<ruby>足浴<rt>そくよく</rt></ruby>＝お<ruby>湯<rt>ゆ</rt></ruby>に<ruby>足<rt>あし</rt></ruby>をつけて<ruby>温<rt>あたた</rt></ruby>めるケア。</p>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- 1. 基本情報 -->
+    <section id="section-basic" class="border-2 border-[#CBD5E1] rounded-xl p-4 sm:p-5 bg-white shadow-sm space-y-5">
+      <h2 class="text-lg font-bold text-[#1B4F72] border-b-2 border-[#1B4F72] pb-2">
+        ■ 1. <ruby>基本情報<rt>きほんじょうほう</rt></ruby>（<ruby>必須<rt>ひっす</rt></ruby>）
+      </h2>
+
+      <!-- クラス選択 -->
+      <div>
+        <label class="block font-bold mb-2">
+          ◆ クラス <span class="text-[#B91C1C] text-xs font-bold">［ <ruby>必須<rt>ひっす</rt></ruby> ］</span>
+        </label>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="class-btn-group">
+          <button type="button" class="choice-btn rounded-lg py-3 px-2 text-center font-bold" data-class="26A">26A</button>
+          <button type="button" class="choice-btn rounded-lg py-3 px-2 text-center font-bold" data-class="26B">26B</button>
+          <button type="button" class="choice-btn rounded-lg py-3 px-2 text-center font-bold" data-class="27A">27A</button>
+          <button type="button" class="choice-btn rounded-lg py-3 px-2 text-center font-bold" data-class="27B">27B</button>
+        </div>
+      </div>
+
+      <!-- 学籍番号 -->
+      <div>
+        <label for="student-id" class="block font-bold mb-2">
+          ◆ <ruby>学籍番号<rt>がくせきばんごう</rt></ruby> <span class="text-[#B91C1C] text-xs font-bold">［ <ruby>必須<rt>ひっす</rt></ruby> ］</span>
+        </label>
+        <input type="text" id="student-id" class="form-input" placeholder="926xxxx" inputmode="text" autocomplete="off">
+      </div>
+
+      <!-- ニックネーム -->
+      <div>
+        <label for="nickname" class="block font-bold mb-2">
+          ◆ ニックネーム <span class="text-[#B91C1C] text-xs font-bold">［ <ruby>必須<rt>ひっす</rt></ruby> ］</span>
+        </label>
+        <input type="text" id="nickname" class="form-input" placeholder="タロウ" autocomplete="off">
+      </div>
+
+      <!-- グループ選択 -->
+      <div>
+        <label class="block font-bold mb-2">
+          ◆ グループ
+        </label>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="group-btn-group">
+          <button type="button" class="choice-btn active rounded-lg py-3 px-2 text-center text-sm" data-group="個人ワーク">
+            <ruby>個人<rt>こじん</rt></ruby>ワーク
+          </button>
+          <button type="button" class="choice-btn rounded-lg py-3 px-2 text-center text-sm" data-group="1班">
+            1<ruby>班<rt>はん</rt></ruby>
+          </button>
+          <button type="button" class="choice-btn rounded-lg py-3 px-2 text-center text-sm" data-group="2班">
+            2<ruby>班<rt>はん</rt></ruby>
+          </button>
+          <button type="button" class="choice-btn rounded-lg py-3 px-2 text-center text-sm" data-group="3班">
+            3<ruby>班<rt>はん</rt></ruby>
+          </button>
+          <button type="button" class="choice-btn rounded-lg py-3 px-2 text-center text-sm" data-group="4班">
+            4<ruby>班<rt>はん</rt></ruby>
+          </button>
+          <button type="button" class="choice-btn rounded-lg py-3 px-2 text-center text-sm" data-group="5班">
+            5<ruby>班<rt>はん</rt></ruby>
+          </button>
+          <button type="button" class="choice-btn rounded-lg py-3 px-2 text-center text-sm" data-group="6班">
+            6<ruby>班<rt>はん</rt></ruby>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Part 1：事例検討ワーク -->
+    <section class="border-2 border-[#CBD5E1] rounded-xl p-4 sm:p-5 bg-white shadow-sm space-y-5">
+      <h2 class="text-lg font-bold text-[#1B4F72] border-b-2 border-[#1B4F72] pb-2">
+        ■ Part 1：<ruby>事例検討<rt>じれいけんとう</rt></ruby>ワーク（Aさんの1<ruby>日<rt>にち</rt></ruby>の<ruby>生活支援<rt>せいかつしえん</rt></ruby>プラン）
+      </h2>
+
+      <!-- 事例ボックス -->
+      <div class="bg-[#F4F6F9] border-l-4 border-[#1B4F72] p-4 rounded-r-lg space-y-2">
+        <p class="font-bold text-[#1B4F72]">
+          ◆ <ruby>事例<rt>じれい</rt></ruby>：Aさん（84<ruby>歳<rt>さい</rt></ruby>・<ruby>女性<rt>じょせい</rt></ruby>・<ruby>軽度<rt>けいど</rt></ruby>の<ruby>認知症<rt>にんちしょう</rt></ruby>・<ruby>特養<rt>とくよう</rt></ruby><ruby>入所中<rt>にゅうしょちゅう</rt></ruby>）
+        </p>
+        <p class="text-sm sm:text-base">
+          <ruby>最近<rt>さいきん</rt></ruby>、<ruby>日中<rt>にっちゅう</rt></ruby>はリビングのいすに<ruby>座<rt>すわ</rt></ruby>ったまま<ruby>眠<rt>ねむ</rt></ruby>っている（<ruby>傾眠<rt>けいみん</rt></ruby>）ことが<ruby>増<rt>ふ</rt></ruby>えた。<ruby>昼食<rt>ちゅうしょく</rt></ruby>のあとも、ベッドで2<ruby>時間<rt>じかん</rt></ruby>ほど<ruby>昼寝<rt>ひるね</rt></ruby>をしている。<ruby>一方<rt>いっぽう</rt></ruby>、<ruby>夜中<rt>よなか</rt></ruby>の2<ruby>時<rt>じ</rt></ruby>ごろになると<ruby>目<rt>め</rt></ruby>が<ruby>覚<rt>さ</rt></ruby>め、「<ruby>家<rt>いえ</rt></ruby>に<ruby>帰<rt>かえ</rt></ruby>る」と<ruby>言<rt>い</rt></ruby>って<ruby>廊下<rt>ろうか</rt></ruby>を<ruby>歩<rt>ある</rt></ruby>き<ruby>回<rt>まわ</rt></ruby>る（<ruby>徘徊<rt>はいかい</rt></ruby>）ことがある。そのため、<ruby>翌朝<rt>よくあさ</rt></ruby>は<ruby>眠<rt>ねむ</rt></ruby>くて<ruby>起<rt>お</rt></ruby>きられず、<ruby>朝食<rt>ちょうしょく</rt></ruby>をあまり<ruby>食<rt>た</rt></ruby>べられない<ruby>日<rt>ひ</rt></ruby>が<ruby>続<rt>つづ</rt></ruby>いている。
+        </p>
+      </div>
+
+      <!-- ヒントボックス -->
+      <div class="border border-[#1B4F72] rounded-lg p-3.5 bg-white text-sm">
+        <p class="font-bold text-[#1B4F72] mb-1">
+          ▶ ヒント：4つの<ruby>視点<rt>してん</rt></ruby>から<ruby>考<rt>かんが</rt></ruby>えよう
+        </p>
+        <p>
+          ① <ruby>光<rt>ひかり</rt></ruby>　② <ruby>食事<rt>しょくじ</rt></ruby>・<ruby>水分<rt>すいぶん</rt></ruby>　③ <ruby>活動<rt>かつどう</rt></ruby>・<ruby>運動<rt>うんどう</rt></ruby>　④ <ruby>環境<rt>かんきょう</rt></ruby>（<ruby>音<rt>おと</rt></ruby>・<ruby>温度<rt>おんど</rt></ruby>・<ruby>照明<rt>しょうめい</rt></ruby>）
+        </p>
+      </div>
+
+      <!-- 時間帯1：朝 -->
+      <div class="border border-[#CBD5E1] rounded-lg p-4 space-y-3 bg-[#F8FAFC]">
+        <h3 class="font-bold text-[#1B4F72] text-base">
+          ● <ruby>朝<rt>あさ</rt></ruby>（<ruby>起床<rt>きしょう</rt></ruby>〜<ruby>午前<rt>ごぜん</rt></ruby>）
+        </h3>
+        <div>
+          <label for="morn-s1" class="block text-sm font-bold mb-1">
+            <ruby>具体的<rt>ぐたいてき</rt></ruby>な<ruby>介護支援<rt>かいごしえん</rt></ruby> 1
+          </label>
+          <input type="text" id="morn-s1" class="form-input" placeholder="例：カーテンを開けて朝日を浴びる">
+        </div>
+        <div>
+          <label for="morn-s2" class="block text-sm font-bold mb-1">
+            <ruby>具体的<rt>ぐたいてき</rt></ruby>な<ruby>介護支援<rt>かいごしえん</rt></ruby> 2
+          </label>
+          <input type="text" id="morn-s2" class="form-input" placeholder="例：決まった時間に起きて朝食をとる">
+        </div>
+        <div>
+          <label for="morn-reason" class="block text-sm font-bold mb-1">
+            <ruby>根拠<rt>こんきょ</rt></ruby>（なぜそれをおこなうのか）
+          </label>
+          <textarea id="morn-reason" rows="2" class="form-input" placeholder="例：光と食事で体内時計をリセットするため"></textarea>
+        </div>
+      </div>
+
+      <!-- 時間帯2：昼 -->
+      <div class="border border-[#CBD5E1] rounded-lg p-4 space-y-3 bg-[#F8FAFC]">
+        <h3 class="font-bold text-[#1B4F72] text-base">
+          ● <ruby>昼<rt>ひる</rt></ruby>（<ruby>昼食<rt>ちゅうしょく</rt></ruby>〜15<ruby>時<rt>じ</rt></ruby>）
+        </h3>
+        <div>
+          <label for="noon-s1" class="block text-sm font-bold mb-1">
+            <ruby>具体的<rt>ぐたいてき</rt></ruby>な<ruby>介護支援<rt>かいごしえん</rt></ruby> 1
+          </label>
+          <input type="text" id="noon-s1" class="form-input" placeholder="例：散歩やレクリエーションに参加する">
+        </div>
+        <div>
+          <label for="noon-s2" class="block text-sm font-bold mb-1">
+            <ruby>具体的<rt>ぐたいてき</rt></ruby>な<ruby>介護支援<rt>かいごしえん</rt></ruby> 2
+          </label>
+          <input type="text" id="noon-s2" class="form-input" placeholder="例：昼寝は15時までに30分以内にする">
+        </div>
+        <div>
+          <label for="noon-reason" class="block text-sm font-bold mb-1">
+            <ruby>根拠<rt>こんきょ</rt></ruby>（なぜそれをおこなうのか）
+          </label>
+          <textarea id="noon-reason" rows="2" class="form-input" placeholder="例：日中の活動で夜の睡眠圧を高めるため"></textarea>
+        </div>
+      </div>
+
+      <!-- 時間帯3：夕方 -->
+      <div class="border border-[#CBD5E1] rounded-lg p-4 space-y-3 bg-[#F8FAFC]">
+        <h3 class="font-bold text-[#1B4F72] text-base">
+          ● <ruby>夕方<rt>ゆうがた</rt></ruby>（15<ruby>時<rt>じ</rt></ruby>〜<ruby>夕食<rt>ゆうしょく</rt></ruby>）
+        </h3>
+        <div>
+          <label for="eve-s1" class="block text-sm font-bold mb-1">
+            <ruby>具体的<rt>ぐたいてき</rt></ruby>な<ruby>介護支援<rt>かいごしえん</rt></ruby> 1
+          </label>
+          <input type="text" id="eve-s1" class="form-input" placeholder="例：入浴や足浴で体を温める">
+        </div>
+        <div>
+          <label for="eve-s2" class="block text-sm font-bold mb-1">
+            <ruby>具体的<rt>ぐたいてき</rt></ruby>な<ruby>介護支援<rt>かいごしえん</rt></ruby> 2
+          </label>
+          <input type="text" id="eve-s2" class="form-input" placeholder="例：カフェインの飲み物を控える">
+        </div>
+        <div>
+          <label for="eve-reason" class="block text-sm font-bold mb-1">
+            <ruby>根拠<rt>こんきょ</rt></ruby>（なぜそれをおこなうのか）
+          </label>
+          <textarea id="eve-reason" rows="2" class="form-input" placeholder="例：深部体温を一度上げ、夜の体温低下を促すため"></textarea>
+        </div>
+      </div>
+
+      <!-- 時間帯4：夜 -->
+      <div class="border border-[#CBD5E1] rounded-lg p-4 space-y-3 bg-[#F8FAFC]">
+        <h3 class="font-bold text-[#1B4F72] text-base">
+          ● <ruby>夜<rt>よる</rt></ruby>（<ruby>就寝前<rt>しゅうしんまえ</rt></ruby>〜<ruby>夜間<rt>やかん</rt></ruby>）
+        </h3>
+        <div>
+          <label for="night-s1" class="block text-sm font-bold mb-1">
+            <ruby>具体的<rt>ぐたいてき</rt></ruby>な<ruby>介護支援<rt>かいごしえん</rt></ruby> 1
+          </label>
+          <input type="text" id="night-s1" class="form-input" placeholder="例：寝る前に部屋の照明を暗くする">
+        </div>
+        <div>
+          <label for="night-s2" class="block text-sm font-bold mb-1">
+            <ruby>具体的<rt>ぐたいてき</rt></ruby>な<ruby>介護支援<rt>かいごしえん</rt></ruby> 2
+          </label>
+          <input type="text" id="night-s2" class="form-input" placeholder="例：トイレを済ませ、安心できる声かけをする">
+        </div>
+        <div>
+          <label for="night-reason" class="block text-sm font-bold mb-1">
+            <ruby>根拠<rt>こんきょ</rt></ruby>（なぜそれをおこなうのか）
+          </label>
+          <textarea id="night-reason" rows="2" class="form-input" placeholder="例：メラトニン分泌を促し、中途覚醒を防ぐため"></textarea>
+        </div>
+      </div>
+
+      <!-- 一番大切だと思った支援 -->
+      <div>
+        <label for="best-support" class="block font-bold mb-2">
+          ◆ グループ（または<ruby>自分<rt>じぶん</rt></ruby>）で<ruby>一番大切<rt>いちばんたいせつ</rt></ruby>だと<ruby>思<rt>おも</rt></ruby>った<ruby>支援<rt>しえん</rt></ruby>と<ruby>理由<rt>りゆう</rt></ruby>
+        </label>
+        <textarea id="best-support" rows="3" class="form-input" placeholder="一番大切だと思った支援と、その理由を書いてください"></textarea>
+      </div>
+    </section>
+
+    <!-- 3. Part 2：確認小テスト（全5問） -->
+    <section class="border-2 border-[#CBD5E1] rounded-xl p-4 sm:p-5 bg-white shadow-sm space-y-5">
+      <h2 class="text-lg font-bold text-[#1B4F72] border-b-2 border-[#1B4F72] pb-2">
+        ■ Part 2：<ruby>確認<rt>かくにん</rt></ruby><ruby>小<rt>しょう</rt></ruby>テスト（<ruby>全<rt>ぜん</rt></ruby>5<ruby>問<rt>もん</rt></ruby>）
+      </h2>
+
+      <!-- 問1 -->
+      <div class="border border-[#CBD5E1] rounded-lg p-4 space-y-3" data-quiz="q1">
+        <p class="font-bold">
+          ◆ <ruby>問<rt>とい</rt></ruby>1：<ruby>人間<rt>にんげん</rt></ruby>のサーカディアンリズム（<ruby>概日<rt>がいじつ</rt></ruby>リズム）は、<ruby>朝<rt>あさ</rt></ruby>に<ruby>太陽<rt>たいよう</rt></ruby>の<ruby>光<rt>ひかり</rt></ruby>を<ruby>浴<rt>あ</rt></ruby>びることでリセットされる。
+        </p>
+        <div class="grid grid-cols-2 gap-3">
+          <button type="button" class="choice-btn rounded-lg py-3 font-bold text-base" data-q="q1" data-val="○">○（<ruby>正<rt>ただ</rt></ruby>しい）</button>
+          <button type="button" class="choice-btn rounded-lg py-3 font-bold text-base" data-q="q1" data-val="×">×（<ruby>誤<rt>あやま</rt></ruby>り）</button>
+        </div>
+        <div id="fb-q1" class="hidden text-sm p-3 rounded-lg"></div>
+      </div>
+
+      <!-- 問2 -->
+      <div class="border border-[#CBD5E1] rounded-lg p-4 space-y-3" data-quiz="q2">
+        <p class="font-bold">
+          ◆ <ruby>問<rt>とい</rt></ruby>2：<ruby>高齢者<rt>こうれいしゃ</rt></ruby>は<ruby>加齢<rt>かれい</rt></ruby>にともない、<ruby>深<rt>ふか</rt></ruby>い<ruby>睡眠<rt>すいみん</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>え、<ruby>夜中<rt>よなか</rt></ruby>に<ruby>目<rt>め</rt></ruby>が<ruby>覚<rt>さ</rt></ruby>めにくくなる。
+        </p>
+        <div class="grid grid-cols-2 gap-3">
+          <button type="button" class="choice-btn rounded-lg py-3 font-bold text-base" data-q="q2" data-val="○">○（<ruby>正<rt>ただ</rt></ruby>しい）</button>
+          <button type="button" class="choice-btn rounded-lg py-3 font-bold text-base" data-q="q2" data-val="×">×（<ruby>誤<rt>あやま</rt></ruby>り）</button>
+        </div>
+        <div id="fb-q2" class="hidden text-sm p-3 rounded-lg"></div>
+      </div>
+
+      <!-- 問3 -->
+      <div class="border border-[#CBD5E1] rounded-lg p-4 space-y-3" data-quiz="q3">
+        <p class="font-bold">
+          ◆ <ruby>問<rt>とい</rt></ruby>3：<ruby>夜<rt>よる</rt></ruby>ぐっすり<ruby>眠<rt>ねむ</rt></ruby>るためには、<ruby>夕方<rt>ゆうがた</rt></ruby>17<ruby>時<rt>じ</rt></ruby>ごろに1<ruby>時間<rt>じかん</rt></ruby>ほど<ruby>昼寝<rt>ひるね</rt></ruby>をするのが<ruby>効果的<rt>こうかてき</rt></ruby>である。
+        </p>
+        <div class="grid grid-cols-2 gap-3">
+          <button type="button" class="choice-btn rounded-lg py-3 font-bold text-base" data-q="q3" data-val="○">○（<ruby>正<rt>ただ</rt></ruby>しい）</button>
+          <button type="button" class="choice-btn rounded-lg py-3 font-bold text-base" data-q="q3" data-val="×">×（<ruby>誤<rt>あやま</rt></ruby>り）</button>
+        </div>
+        <div id="fb-q3" class="hidden text-sm p-3 rounded-lg"></div>
+      </div>
+
+      <!-- 問4 -->
+      <div class="border border-[#CBD5E1] rounded-lg p-4 space-y-3" data-quiz="q4">
+        <p class="font-bold">
+          ◆ <ruby>問<rt>とい</rt></ruby>4：<ruby>睡眠<rt>すいみん</rt></ruby>を<ruby>促<rt>うなが</rt></ruby>すホルモンとして、<ruby>最<rt>もっと</rt></ruby>も<ruby>適切<rt>てきせつ</rt></ruby>なものを1つ<ruby>選<rt>えら</rt></ruby>びなさい。
+        </p>
+        <div class="space-y-2">
+          <button type="button" class="choice-btn w-full text-left rounded-lg p-3" data-q="q4" data-val="1">1. インスリン</button>
+          <button type="button" class="choice-btn w-full text-left rounded-lg p-3" data-q="q4" data-val="2">2. メラトニン</button>
+          <button type="button" class="choice-btn w-full text-left rounded-lg p-3" data-q="q4" data-val="3">3. アドレナリン</button>
+          <button type="button" class="choice-btn w-full text-left rounded-lg p-3" data-q="q4" data-val="4">4. コルチゾール</button>
+          <button type="button" class="choice-btn w-full text-left rounded-lg p-3" data-q="q4" data-val="5">5. ガストリン</button>
+        </div>
+        <div id="fb-q4" class="hidden text-sm p-3 rounded-lg"></div>
+      </div>
+
+      <!-- 問5 -->
+      <div class="border border-[#CBD5E1] rounded-lg p-4 space-y-3" data-quiz="q5">
+        <p class="font-bold">
+          ◆ <ruby>問<rt>とい</rt></ruby>5：<ruby>概日<rt>がいじつ</rt></ruby>リズム<ruby>睡眠障害<rt>すいみんしょうがい</rt></ruby>に<ruby>関<rt>かん</rt></ruby>する<ruby>記述<rt>きじゅつ</rt></ruby>として、<ruby>最<rt>もっと</rt></ruby>も<ruby>適切<rt>てきせつ</rt></ruby>なものを1つ<ruby>選<rt>えら</rt></ruby>びなさい。（<ruby>第<rt>だい</rt></ruby>36<ruby>回<rt>かい</rt></ruby><ruby>介護福祉士<rt>かいごふくしし</rt></ruby><ruby>国家試験<rt>こっかしけん</rt></ruby> <ruby>問題<rt>もんだい</rt></ruby>29）
+        </p>
+        <div class="space-y-2 text-sm sm:text-base">
+          <button type="button" class="choice-btn w-full text-left rounded-lg p-3" data-q="q5" data-val="1">
+            1. <ruby>睡眠中<rt>すいみんちゅう</rt></ruby>に<ruby>呼吸<rt>こきゅう</rt></ruby>が<ruby>何度<rt>なんど</rt></ruby>も<ruby>止<rt>と</rt></ruby>まる。
+          </button>
+          <button type="button" class="choice-btn w-full text-left rounded-lg p-3" data-q="q5" data-val="2">
+            2. <ruby>睡眠中<rt>すいみんちゅう</rt></ruby>に<ruby>大声<rt>おおごえ</rt></ruby>を<ruby>出<rt>だ</rt></ruby>したり、<ruby>手足<rt>てあし</rt></ruby>を<ruby>激<rt>はげ</rt></ruby>しく<ruby>動<rt>うご</rt></ruby>かしたりする。
+          </button>
+          <button type="button" class="choice-btn w-full text-left rounded-lg p-3" data-q="q5" data-val="3">
+            3. <ruby>夕方<rt>ゆうがた</rt></ruby>に<ruby>強<rt>つよ</rt></ruby>い<ruby>眠気<rt>ねむけ</rt></ruby>を<ruby>感<rt>かん</rt></ruby>じて<ruby>就寝<rt>しゅうしん</rt></ruby>し、<ruby>深夜<rt>しんや</rt></ruby>に<ruby>目<rt>め</rt></ruby>が<ruby>覚<rt>さ</rt></ruby>めてしまう。
+          </button>
+          <button type="button" class="choice-btn w-full text-left rounded-lg p-3" data-q="q5" data-val="4">
+            4. <ruby>夕方<rt>ゆうがた</rt></ruby>から<ruby>夜<rt>よる</rt></ruby>にかけて、<ruby>脚<rt>あし</rt></ruby>の<ruby>中<rt>なか</rt></ruby>を<ruby>虫<rt>むし</rt></ruby>がはうような<ruby>不快感<rt>ふかいかん</rt></ruby>がある。
+          </button>
+          <button type="button" class="choice-btn w-full text-left rounded-lg p-3" data-q="q5" data-val="5">
+            5. <ruby>睡眠中<rt>すいみんちゅう</rt></ruby>に<ruby>下肢<rt>かし</rt></ruby>が<ruby>勝手<rt>かって</rt></ruby>にピクピクと<ruby>動<rt>うご</rt></ruby>いてしまう。
+          </button>
+        </div>
+        <div id="fb-q5" class="hidden text-sm p-3 rounded-lg"></div>
+      </div>
+
+      <!-- 答え合わせボタン＆スコア表示 -->
+      <div class="pt-2 space-y-3">
+        <button type="button" id="grade-quiz-btn" class="bg-accent w-full py-3.5 px-4 rounded-xl font-bold text-base shadow">
+          ▶ <ruby>答<rt>こた</rt></ruby>え<ruby>合<rt>あ</rt></ruby>わせをする
+        </button>
+        <div id="quiz-score-box" class="hidden border-2 border-[#1B4F72] bg-[#F4F6F9] rounded-xl p-4 text-center">
+          <p class="text-sm font-bold text-[#4A5568]">
+            <ruby>確認<rt>かくにん</rt></ruby><ruby>小<rt>しょう</rt></ruby>テストの<ruby>結果<rt>けっか</rt></ruby>
+          </p>
+          <p id="quiz-score-text" class="text-2xl font-bold text-[#1B4F72] mt-1"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Part 3：振り返りシート -->
+    <section class="border-2 border-[#CBD5E1] rounded-xl p-4 sm:p-5 bg-white shadow-sm space-y-5">
+      <h2 class="text-lg font-bold text-[#1B4F72] border-b-2 border-[#1B4F72] pb-2">
+        ■ Part 3：<ruby>振<rt>ふ</rt></ruby>り<ruby>返<rt>かえ</rt></ruby>りシート
+      </h2>
+
+      <!-- 理解度 -->
+      <div>
+        <label class="block font-bold mb-2">
+          ◆ 1. <ruby>今日<rt>きょう</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>の<ruby>理解度<rt>りかいど</rt></ruby>を<ruby>選<rt>えら</rt></ruby>んでください。
+        </label>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="understanding-btn-group">
+          <button type="button" class="choice-btn rounded-lg py-3 px-3 text-left font-bold" data-understanding="よくわかった">
+            ● よくわかった
+          </button>
+          <button type="button" class="choice-btn rounded-lg py-3 px-3 text-left font-bold" data-understanding="だいたいわかった">
+            ● だいたいわかった
+          </button>
+          <button type="button" class="choice-btn rounded-lg py-3 px-3 text-left font-bold" data-understanding="少し難しかった">
+            ● <ruby>少<rt>すこ</rt></ruby>し<ruby>難<rt>むずか</rt></ruby>しかった
+          </button>
+          <button type="button" class="choice-btn rounded-lg py-3 px-3 text-left font-bold" data-understanding="わからなかった">
+            ● わからなかった
+          </button>
+        </div>
+      </div>
+
+      <!-- 印象に残ったこと -->
+      <div>
+        <label for="reflection-impression" class="block font-bold mb-2">
+          ◆ 2. <ruby>今日<rt>きょう</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>で<ruby>一番印象<rt>いちばんいんしょう</rt></ruby>に<ruby>残<rt>のこ</rt></ruby>ったこと・<ruby>新<rt>あたら</rt></ruby>しく<ruby>知<rt>し</rt></ruby>ったことは<ruby>何<rt>なん</rt></ruby>ですか？
+        </label>
+        <textarea id="reflection-impression" rows="3" class="form-input" placeholder="自由に書いてください"></textarea>
+      </div>
+
+      <!-- 介護実習や現場で意識したいこと -->
+      <div>
+        <label for="reflection-practice" class="block font-bold mb-2">
+          ◆ 3. <ruby>介護実習<rt>かいごじっしゅう</rt></ruby>や<ruby>現場<rt>げんば</rt></ruby>で、<ruby>利用者<rt>りようしゃ</rt></ruby>の「<ruby>活動<rt>かつどう</rt></ruby>と<ruby>休息<rt>きゅうそく</rt></ruby>」を<ruby>支援<rt>しえん</rt></ruby>するときに<ruby>意識<rt>いしき</rt></ruby>したいことを1つ<ruby>書<rt>か</rt></ruby>いてください。
+        </label>
+        <textarea id="reflection-practice" rows="3" class="form-input" placeholder="例：朝はカーテンを開けて日光を浴びてもらうようにする"></textarea>
+      </div>
+    </section>
+
+    <!-- 5. Part 4：提出データの保存・提出 -->
+    <section class="border-2 border-[#1B4F72] rounded-xl p-4 sm:p-5 bg-[#F4F6F9] shadow-sm space-y-4">
+      <h2 class="text-lg font-bold text-[#1B4F72] border-b-2 border-[#1B4F72] pb-2">
+        ■ Part 4：<ruby>提出<rt>ていしゅつ</rt></ruby>データの<ruby>保存<rt>ほぞん</rt></ruby>・<ruby>提出<rt>ていしゅつ</rt></ruby>
+      </h2>
+
+      <!-- バリデーション警告メッセージ -->
+      <div id="validation-error" class="hidden border-2 border-[#B91C1C] bg-[#FEF2F2] text-[#B91C1C] rounded-lg p-3.5 text-sm font-bold"></div>
+
+      <!-- 通知メッセージ -->
+      <div id="action-message" class="hidden border-2 border-[#166534] bg-[#F0FDF4] text-[#166534] rounded-lg p-3.5 text-sm font-bold"></div>
+
+      <div class="space-y-3">
+        <!-- TXT保存（推奨・先頭） -->
+        <button type="button" id="download-txt-btn" class="bg-accent w-full py-3.5 px-4 rounded-xl font-bold text-base shadow text-center">
+          ▶ TXTファイルで<ruby>保存<rt>ほぞん</rt></ruby>する［<ruby>推奨<rt>すいしょう</rt></ruby>］
+        </button>
+
+        <!-- CSV保存 -->
+        <button type="button" id="download-csv-btn" class="w-full py-3.5 px-4 rounded-xl font-bold text-base border-2 border-[#1B4F72] bg-white text-[#1B4F72] hover:bg-[#EBF2F7] text-center">
+          ▶ CSVファイルで<ruby>保存<rt>ほぞん</rt></ruby>する（UTF-8 BOM<ruby>付<rt>つ</rt></ruby>き）
+        </button>
+
+        <!-- iPhone対応 Web Share API 共有ボタン -->
+        <button type="button" id="share-btn" class="w-full py-3.5 px-4 rounded-xl font-bold text-base border-2 border-[#1B4F72] bg-white text-[#1B4F72] hover:bg-[#EBF2F7] text-center">
+          ▶ iPhone・スマホで<ruby>共有<rt>きょうゆう</rt></ruby>／コピーする
+        </button>
+
+        <!-- Google Classroomを開くリンクボタン -->
+        <a href="https://classroom.google.com/" target="_blank" rel="noopener noreferrer" class="block w-full py-3.5 px-4 rounded-xl font-bold text-base border-2 border-[#334155] bg-white text-[#1A1A1A] hover:bg-[#E2E8F0] text-center">
+          ▶ Google Classroomを<ruby>開<rt>ひら</rt></ruby>いて<ruby>提出<rt>ていしゅつ</rt></ruby>する
+        </a>
+      </div>
+
+      <p class="text-xs text-[#4A5568] pt-1">
+        ● <ruby>保存<rt>ほぞん</rt></ruby>したTXTまたはCSVファイルを、Google Classroomの<ruby>課題<rt>かだい</rt></ruby>に<ruby>添付<rt>てんぷ</rt></ruby>して<ruby>提出<rt>ていしゅつ</rt></ruby>してください。
+      </p>
+    </section>
+
+  </main>
+
+  <!-- リセット確認モーダル（confirm()の代替） -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+    <div class="bg-white border-2 border-[#1B4F72] rounded-xl max-w-sm w-full p-5 space-y-4 shadow-xl">
+      <h3 class="font-bold text-lg text-[#B91C1C]">
+        ■ <ruby>入力<rt>にゅうりょく</rt></ruby>をすべてリセットしますか？
+      </h3>
+      <p class="text-sm text-[#1A1A1A]">
+        これまで<ruby>入力<rt>にゅうりょく</rt></ruby>した<ruby>内容<rt>ないよう</rt></ruby>がすべて<ruby>消<rt>き</rt></ruby>えます。<ruby>元<rt>もと</rt></ruby>には<ruby>戻<rt>もど</rt></ruby>せません。
+      </p>
+      <div class="grid grid-cols-2 gap-3 pt-2">
+        <button type="button" id="cancel-reset-btn" class="py-3 rounded-lg border-2 border-[#CBD5E1] bg-white text-[#1A1A1A] font-bold">
+          キャンセル
+        </button>
+        <button type="button" id="confirm-reset-btn" class="py-3 rounded-lg bg-[#B91C1C] text-white font-bold">
+          リセットする
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'care_circadian_rhythm_v1';
+
+      // 小テストの正解と解説（全漢字ルビ付き）
+      const QUIZ_DATA = {
+        q1: {
+          answer: '○',
+          explanation: '<ruby>朝<rt>あさ</rt></ruby>の<ruby>光<rt>ひかり</rt></ruby>が<ruby>網膜<rt>もうまく</rt></ruby>から<ruby>視交叉上核<rt>しこうさじょうかく</rt></ruby>に<ruby>伝<rt>つた</rt></ruby>わり、<ruby>約<rt>やく</rt></ruby>24<ruby>時間<rt>じかん</rt></ruby>10<ruby>分<rt>ふん</rt></ruby>の<ruby>体内時計<rt>たいないどけい</rt></ruby>が24<ruby>時間<rt>じかん</rt></ruby>にリセットされます。'
+        },
+        q2: {
+          answer: '×',
+          explanation: '<ruby>加齢<rt>かれい</rt></ruby>にともない<ruby>深<rt>ふか</rt></ruby>い<ruby>睡眠<rt>すいみん</rt></ruby>は<ruby>減少<rt>げんしょう</rt></ruby>し、<ruby>浅<rt>あさ</rt></ruby>い<ruby>睡眠<rt>すいみん</rt></ruby>や<ruby>中途覚醒<rt>ちゅうとかくせい</rt></ruby>・<ruby>早朝覚醒<rt>そうちょうかくせい</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>えます。'
+        },
+        q3: {
+          answer: '×',
+          explanation: '<ruby>昼寝<rt>ひるね</rt></ruby>は15<ruby>時<rt>じ</rt></ruby>までに30<ruby>分以内<rt>ふんいない</rt></ruby>が<ruby>望<rt>のぞ</rt></ruby>ましいです。<ruby>夕方<rt>ゆうがた</rt></ruby>の<ruby>長<rt>なが</rt></ruby>い<ruby>昼寝<rt>ひるね</rt></ruby>は<ruby>夜<rt>よる</rt></ruby>の<ruby>入眠<rt>にゅうみん</rt></ruby>を<ruby>妨<rt>さまた</rt></ruby>げます。'
+        },
+        q4: {
+          answer: '2',
+          explanation: '<ruby>正解<rt>せいかい</rt></ruby>は2（メラトニン）です。<ruby>朝<rt>あさ</rt></ruby>の<ruby>光<rt>ひかり</rt></ruby>を<ruby>浴<rt>あ</rt></ruby>びてから<ruby>約<rt>やく</rt></ruby>14〜16<ruby>時間後<rt>じかんご</rt></ruby>に<ruby>分泌<rt>ぶんぴつ</rt></ruby>が<ruby>高<rt>たか</rt></ruby>まり、<ruby>自然<rt>しぜん</rt></ruby>な<ruby>眠気<rt>ねむけ</rt></ruby>を<ruby>誘<rt>さそ</rt></ruby>います。'
+        },
+        q5: {
+          answer: '3',
+          explanation: '<ruby>正解<rt>せいかい</rt></ruby>は3です。<ruby>体内時計<rt>たいないどけい</rt></ruby>のズレによる<ruby>睡眠<rt>すいみん</rt></ruby>・<ruby>覚醒時間帯<rt>かくせいじかんたい</rt></ruby>の<ruby>異常<rt>いじょう</rt></ruby>です（1＝<ruby>睡眠時無呼吸症候群<rt>すいみんじむこきゅうしょうこうぐん</rt></ruby>、2＝レム<ruby>睡眠行動障害<rt>すいみんこうどうしょうがい</rt></ruby>、4＝レストレスレッグス<ruby>症候群<rt>しょうこうぐん</rt></ruby>、5＝<ruby>周期性四肢運動障害<rt>しゅうきせいししうんどうしょうがい</rt></ruby>）。'
+        }
+      };
+
+      // アプリ状態
+      function getDefaultState() {
+        return {
+          className: '',
+          studentId: '',
+          nickname: '',
+          groupName: '個人ワーク',
+          mornS1: '',
+          mornS2: '',
+          mornReason: '',
+          noonS1: '',
+          noonS2: '',
+          noonReason: '',
+          eveS1: '',
+          eveS2: '',
+          eveReason: '',
+          nightS1: '',
+          nightS2: '',
+          nightReason: '',
+          bestSupport: '',
+          quiz: { q1: '', q2: '', q3: '', q4: '', q5: '' },
+          quizGraded: false,
+          quizScore: null,
+          understanding: '',
+          reflectionImpression: '',
+          reflectionPractice: ''
+        };
+      }
+
+      let state = getDefaultState();
+
+      // テキスト入力欄とstateキーの対応
+      const TEXT_FIELDS = [
+        ['student-id', 'studentId'],
+        ['nickname', 'nickname'],
+        ['morn-s1', 'mornS1'],
+        ['morn-s2', 'mornS2'],
+        ['morn-reason', 'mornReason'],
+        ['noon-s1', 'noonS1'],
+        ['noon-s2', 'noonS2'],
+        ['noon-reason', 'noonReason'],
+        ['eve-s1', 'eveS1'],
+        ['eve-s2', 'eveS2'],
+        ['eve-reason', 'eveReason'],
+        ['night-s1', 'nightS1'],
+        ['night-s2', 'nightS2'],
+        ['night-reason', 'nightReason'],
+        ['best-support', 'bestSupport'],
+        ['reflection-impression', 'reflectionImpression'],
+        ['reflection-practice', 'reflectionPractice']
+      ];
+
+      // localStorageへ保存
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          const statusEl = document.getElementById('save-status');
+          if (statusEl) {
+            const now = new Date();
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
+            statusEl.innerHTML = '● <ruby>自動保存<rt>じどうほぞん</rt></ruby><ruby>済<rt>ず</rt></ruby>み（' + hh + ':' + mm + '）';
+          }
+        } catch (e) {
+          // プライベートブラウズ等で保存できない場合は無視
+        }
+      }
+
+      // localStorageから復元
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            state = Object.assign(getDefaultState(), parsed);
+            state.quiz = Object.assign({ q1: '', q2: '', q3: '', q4: '', q5: '' }, parsed.quiz || {});
+          }
+        } catch (e) {
+          state = getDefaultState();
+        }
+      }
+
+      // UIにstateを反映
+      function renderUI() {
+        // テキストフィールド
+        TEXT_FIELDS.forEach(([id, key]) => {
+          const el = document.getElementById(id);
+          if (el) el.value = state[key] || '';
+        });
+
+        // クラス選択ボタン
+        document.querySelectorAll('#class-btn-group button').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.class === state.className);
+        });
+
+        // グループ選択ボタン
+        document.querySelectorAll('#group-btn-group button').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.group === state.groupName);
+        });
+
+        // 小テスト選択ボタン
+        ['q1', 'q2', 'q3', 'q4', 'q5'].forEach(qKey => {
+          document.querySelectorAll('button[data-q="' + qKey + '"]').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.val === state.quiz[qKey]);
+          });
+        });
+
+        // 小テスト採点済み表示
+        if (state.quizGraded) {
+          gradeQuiz(false);
+        } else {
+          document.getElementById('quiz-score-box').classList.add('hidden');
+          ['q1', 'q2', 'q3', 'q4', 'q5'].forEach(qKey => {
+            const fb = document.getElementById('fb-' + qKey);
+            if (fb) {
+              fb.classList.add('hidden');
+              fb.innerHTML = '';
+            }
+          });
+        }
+
+        // 理解度ボタン
+        document.querySelectorAll('#understanding-btn-group button').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.understanding === state.understanding);
+        });
+      }
+
+      // 小テスト採点
+      function gradeQuiz(shouldSave = true) {
+        let score = 0;
+        ['q1', 'q2', 'q3', 'q4', 'q5'].forEach(qKey => {
+          const userVal = state.quiz[qKey];
+          const correct = QUIZ_DATA[qKey].answer;
+          const isCorrect = userVal === correct;
+          if (isCorrect) score++;
+
+          const fb = document.getElementById('fb-' + qKey);
+          fb.classList.remove('hidden', 'bg-[#F0FDF4]', 'text-[#166534]', 'border-[#166534]', 'bg-[#FEF2F2]', 'text-[#B91C1C]', 'border-[#B91C1C]');
+          fb.classList.add('border');
+          if (isCorrect) {
+            fb.classList.add('bg-[#F0FDF4]', 'text-[#166534]', 'border-[#166534]');
+            fb.innerHTML = '<p class="font-bold mb-1">● <ruby>正解<rt>せいかい</rt></ruby>！</p><p>' + QUIZ_DATA[qKey].explanation + '</p>';
+          } else {
+            fb.classList.add('bg-[#FEF2F2]', 'text-[#B91C1C]', 'border-[#B91C1C]');
+            const userLabel = userVal ? userVal : '<ruby>未回答<rt>みかいとう</rt></ruby>';
+            fb.innerHTML = '<p class="font-bold mb-1">× <ruby>不正解<rt>ふせいかい</rt></ruby>（あなたの<ruby>回答<rt>かいとう</rt></ruby>：' + userLabel + ' ／ <ruby>正解<rt>せいかい</rt></ruby>：' + correct + '）</p><p>' + QUIZ_DATA[qKey].explanation + '</p>';
+          }
+        });
+
+        state.quizGraded = true;
+        state.quizScore = score;
+        const scoreBox = document.getElementById('quiz-score-box');
+        const scoreText = document.getElementById('quiz-score-text');
+        scoreText.innerHTML = score + ' / 5 <ruby>点<rt>てん</rt></ruby>';
+        scoreBox.classList.remove('hidden');
+
+        if (shouldSave) saveState();
+      }
+
+      // 必須項目のバリデーション
+      function validateRequired() {
+        const missing = [];
+        if (!state.className) missing.push('クラス');
+        if (!state.studentId.trim()) missing.push('<ruby>学籍番号<rt>がくせきばんごう</rt></ruby>');
+        if (!state.nickname.trim()) missing.push('ニックネーム');
+
+        const errEl = document.getElementById('validation-error');
+        const msgEl = document.getElementById('action-message');
+        msgEl.classList.add('hidden');
+
+        if (missing.length > 0) {
+          errEl.innerHTML = '■ <ruby>未入力<rt>みにゅうりょく</rt></ruby>の<ruby>必須項目<rt>ひっすこうもく</rt></ruby>があります：' + missing.join('、') + '<br><ruby>基本情報<rt>きほんじょうほう</rt></ruby>を<ruby>入力<rt>にゅうりょく</rt></ruby>してから<ruby>保存<rt>ほぞん</rt></ruby>してください。';
+          errEl.classList.remove('hidden');
+          document.getElementById('section-basic').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return false;
+        }
+        errEl.classList.add('hidden');
+        return true;
+      }
+
+      // 完了メッセージ表示
+      function showActionMessage(html) {
+        const msgEl = document.getElementById('action-message');
+        msgEl.innerHTML = html;
+        msgEl.classList.remove('hidden');
+      }
+
+      // ファイル名生成
+      function buildFileName(ext) {
+        const safeId = state.studentId.trim().replace(/[^a-zA-Z0-9_-]/g, '');
+        const safeClass = state.className || 'class';
+        return '生活支援技術_サーカディアンリズム_' + safeClass + '_' + safeId + '.' + ext;
+      }
+
+      // 提出用TXTテキスト生成
+      function buildTxtContent() {
+        const scoreStr = state.quizScore !== null ? (state.quizScore + ' / 5点') : '未採点';
+        const lines = [
+          '========================================',
+          '生活支援技術：サーカディアンリズムと「活動と休息」',
+          '========================================',
+          '',
+          '【1. 基本情報】',
+          'クラス：' + state.className,
+          '学籍番号：' + state.studentId.trim(),
+          'ニックネーム：' + state.nickname.trim(),
+          'グループ：' + state.groupName,
+          '',
+          '【Part 1：事例検討ワーク（Aさんの1日の生活支援プラン）】',
+          '■ 朝（起床〜午前）',
+          '具体的な介護支援 1：' + state.mornS1,
+          '具体的な介護支援 2：' + state.mornS2,
+          '根拠（なぜそれをおこなうのか）：' + state.mornReason,
+          '',
+          '■ 昼（昼食〜15時）',
+          '具体的な介護支援 1：' + state.noonS1,
+          '具体的な介護支援 2：' + state.noonS2,
+          '根拠（なぜそれをおこなうのか）：' + state.noonReason,
+          '',
+          '■ 夕方（15時〜夕食）',
+          '具体的な介護支援 1：' + state.eveS1,
+          '具体的な介護支援 2：' + state.eveS2,
+          '根拠（なぜそれをおこなうのか）：' + state.eveReason,
+          '',
+          '■ 夜（就寝前〜夜間）',
+          '具体的な介護支援 1：' + state.nightS1,
+          '具体的な介護支援 2：' + state.nightS2,
+          '根拠（なぜそれをおこなうのか）：' + state.nightReason,
+          '',
+          '■ グループ（または自分）で一番大切だと思った支援と理由',
+          state.bestSupport,
+          '',
+          '【Part 2：確認小テスト（全5問）】',
+          '問1：' + (state.quiz.q1 || '未回答'),
+          '問2：' + (state.quiz.q2 || '未回答'),
+          '問3：' + (state.quiz.q3 || '未回答'),
+          '問4：' + (state.quiz.q4 || '未回答'),
+          '問5：' + (state.quiz.q5 || '未回答'),
+          '得点：' + scoreStr,
+          '',
+          '【Part 3：振り返りシート】',
+          '1. 今日の授業の理解度：' + (state.understanding || '未選択'),
+          '2. 今日の授業で一番印象に残ったこと・新しく知ったこと：',
+          state.reflectionImpression,
+          '3. 介護実習や現場で意識したいこと：',
+          state.reflectionPractice
+        ];
+        return lines.join('\n');
+      }
+
+      // 提出用CSV生成（UTF-8 BOM付き、画面ラベルと一致）
+      function escapeCsv(val) {
+        const str = String(val == null ? '' : val);
+        return '"' + str.replace(/"/g, '""') + '"';
+      }
+
+      function buildCsvContent() {
+        const headers = [
+          'クラス',
+          '学籍番号',
+          'ニックネーム',
+          'グループ',
+          '朝（起床〜午前）_具体的な介護支援1',
+          '朝（起床〜午前）_具体的な介護支援2',
+          '朝（起床〜午前）_根拠',
+          '昼（昼食〜15時）_具体的な介護支援1',
+          '昼（昼食〜15時）_具体的な介護支援2',
+          '昼（昼食〜15時）_根拠',
+          '夕方（15時〜夕食）_具体的な介護支援1',
+          '夕方（15時〜夕食）_具体的な介護支援2',
+          '夕方（15時〜夕食）_根拠',
+          '夜（就寝前〜夜間）_具体的な介護支援1',
+          '夜（就寝前〜夜間）_具体的な介護支援2',
+          '夜（就寝前〜夜間）_根拠',
+          '一番大切だと思った支援と理由',
+          '問1',
+          '問2',
+          '問3',
+          '問4',
+          '問5',
+          '小テスト得点',
+          '今日の授業の理解度',
+          '一番印象に残ったこと・新しく知ったこと',
+          '介護実習や現場で意識したいこと'
+        ];
+        const values = [
+          state.className,
+          state.studentId.trim(),
+          state.nickname.trim(),
+          state.groupName,
+          state.mornS1,
+          state.mornS2,
+          state.mornReason,
+          state.noonS1,
+          state.noonS2,
+          state.noonReason,
+          state.eveS1,
+          state.eveS2,
+          state.eveReason,
+          state.nightS1,
+          state.nightS2,
+          state.nightReason,
+          state.bestSupport,
+          state.quiz.q1,
+          state.quiz.q2,
+          state.quiz.q3,
+          state.quiz.q4,
+          state.quiz.q5,
+          state.quizScore !== null ? state.quizScore : '',
+          state.understanding,
+          state.reflectionImpression,
+          state.reflectionPractice
+        ];
+        return '\uFEFF' + headers.map(escapeCsv).join(',') + '\n' + values.map(escapeCsv).join(',') + '\n';
+      }
+
+      // ファイルダウンロード共通処理
+      function triggerDownload(content, filename, mimeType) {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      // クリップボードコピー（execCommandフォールバック）
+      function copyTextToClipboard(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (e) {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      // イベント登録
+      function bindEvents() {
+        // テキスト入力
+        TEXT_FIELDS.forEach(([id, key]) => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.addEventListener('input', () => {
+              state[key] = el.value;
+              saveState();
+            });
+          }
+        });
+
+        // クラス選択
+        document.querySelectorAll('#class-btn-group button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.className = btn.dataset.class;
+            renderUI();
+            saveState();
+          });
+        });
+
+        // グループ選択
+        document.querySelectorAll('#group-btn-group button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.groupName = btn.dataset.group;
+            renderUI();
+            saveState();
+          });
+        });
+
+        // 小テスト選択
+        document.querySelectorAll('button[data-q]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.quiz[btn.dataset.q] = btn.dataset.val;
+            renderUI();
+            saveState();
+          });
+        });
+
+        // 答え合わせ
+        document.getElementById('grade-quiz-btn').addEventListener('click', () => {
+          gradeQuiz(true);
+        });
+
+        // 理解度選択
+        document.querySelectorAll('#understanding-btn-group button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.understanding = btn.dataset.understanding;
+            renderUI();
+            saveState();
+          });
+        });
+
+        // TXT保存
+        document.getElementById('download-txt-btn').addEventListener('click', () => {
+          if (!validateRequired()) return;
+          const txt = buildTxtContent();
+          const filename = buildFileName('txt');
+          triggerDownload(txt, filename, 'text/plain;charset=utf-8');
+          showActionMessage('● TXTファイルを<ruby>保存<rt>ほぞん</rt></ruby>しました（' + filename + '）。');
+        });
+
+        // CSV保存
+        document.getElementById('download-csv-btn').addEventListener('click', () => {
+          if (!validateRequired()) return;
+          const csv = buildCsvContent();
+          const filename = buildFileName('csv');
+          triggerDownload(csv, filename, 'text/csv;charset=utf-8');
+          showActionMessage('● CSVファイルを<ruby>保存<rt>ほぞん</rt></ruby>しました（' + filename + '）。');
+        });
+
+        // Web Share API 共有 / コピー
+        document.getElementById('share-btn').addEventListener('click', async () => {
+          if (!validateRequired()) return;
+          const txt = buildTxtContent();
+          const filename = buildFileName('txt');
+
+          if (navigator.share) {
+            try {
+              const file = new File([txt], filename, { type: 'text/plain' });
+              if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                await navigator.share({
+                  title: '生活支援技術ワークシート',
+                  files: [file]
+                });
+                showActionMessage('● ファイルを<ruby>共有<rt>きょうゆう</rt></ruby>しました。');
+                return;
+              }
+              await navigator.share({
+                title: '生活支援技術ワークシート',
+                text: txt
+              });
+              showActionMessage('● テキストを<ruby>共有<rt>きょうゆう</rt></ruby>しました。');
+              return;
+            } catch (err) {
+              if (err && err.name === 'AbortError') return;
+            }
+          }
+
+          // フォールバック：クリップボードにコピー
+          if (copyTextToClipboard(txt)) {
+            showActionMessage('● <ruby>入力内容<rt>にゅうりょくないよう</rt></ruby>をクリップボードにコピーしました。メモやClassroomに<ruby>貼<rt>は</rt></ruby>り<ruby>付<rt>つ</rt></ruby>けてください。');
+          } else {
+            showActionMessage('● コピーできませんでした。TXT<ruby>保存<rt>ほぞん</rt></ruby>ボタンを<ruby>使<rt>つか</rt></ruby>ってください。');
+          }
+        });
+
+        // リセットモーダル制御
+        const modal = document.getElementById('reset-modal');
+        document.getElementById('open-reset-modal-btn').addEventListener('click', () => {
+          modal.classList.remove('hidden');
+        });
+        document.getElementById('cancel-reset-btn').addEventListener('click', () => {
+          modal.classList.add('hidden');
+        });
+        document.getElementById('confirm-reset-btn').addEventListener('click', () => {
+          state = getDefaultState();
+          try {
+            localStorage.removeItem(STORAGE_KEY);
+          } catch (e) {}
+          document.getElementById('validation-error').classList.add('hidden');
+          document.getElementById('action-message').classList.add('hidden');
+          renderUI();
+          modal.classList.add('hidden');
+        });
+      }
+
+      // 初期化
+      loadState();
+      renderUI();
+      bindEvents();
+    })();
+  </script>
+</body>
+</html>
