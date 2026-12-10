@@ -532,8 +532,14 @@ st.markdown("<hr style='margin:16px 0; border:none; border-top:1px solid #D5DBDB
 col_g, col_r = st.columns(2)
 with col_g:
     st.link_button("■ Google Classroom を開く", "https://classroom.google.com/")
+
+def reset_all():
+    for k, v in DEFAULTS.items():
+        st.session_state[k] = v
+
 with col_r:
-    if st.button("■ 入力内容をすべてリセット", key="btn_reset"):
-        for k, v in DEFAULTS.items():
-            st.session_state[k] = v
-        st.rerun()
+    st.button(
+        "■ 入力内容をすべてリセット",
+        key="btn_reset",
+        on_click=reset_all,
+    )
