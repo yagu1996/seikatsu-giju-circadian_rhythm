@@ -5,6 +5,11 @@ from datetime import datetime
 import streamlit as st
 import streamlit.components.v1 as components
 
+try:
+    from streamlit_js_eval import streamlit_js_eval
+except ImportError:
+    streamlit_js_eval = None
+
 st.set_page_config(
     page_title="生活支援技術｜サーカディアンリズム ワーク",
     layout="centered",
@@ -221,7 +226,8 @@ st.markdown(
 # ==============================================================================
 # ルビ付きテキスト定義
 # ==============================================================================
-R = {'title': 'サーカディアンリズムを<ruby>整<rt>ととの</rt></ruby>える<ruby>生活支援<rt>せいかつしえん</rt></ruby>', 'subtitle': '<ruby>生活支援技術<rt>せいかつしえんぎじゅつ</rt></ruby>｜<ruby>活動<rt>かつどう</rt></ruby>と<ruby>休息<rt>きゅうそく</rt></ruby>・<ruby>睡眠<rt>すいみん</rt></ruby>の<ruby>介護<rt>かいご</rt></ruby>', 'dark_warn': '■ <ruby>画面<rt>がめん</rt></ruby>が<ruby>見<rt>み</rt></ruby>にくいときは、スマホのダークモードをオフにしてください。', 'sec_info': '■ <ruby>基本情報<rt>きほんじょうほう</rt></ruby>（<ruby>必須<rt>ひっす</rt></ruby>）', 'lbl_class': 'クラス（<ruby>必須<rt>ひっす</rt></ruby>）', 'lbl_sid': '<ruby>学籍番号<rt>がくせきばんごう</rt></ruby>（<ruby>必須<rt>ひっす</rt></ruby>）', 'lbl_nick': 'ニックネーム（<ruby>必須<rt>ひっす</rt></ruby>）', 'lbl_group': 'グループ', 'part1': 'Part 1：<ruby>事例<rt>じれい</rt></ruby>の<ruby>確認<rt>かくにん</rt></ruby>', 'case_head': '■ <ruby>事例<rt>じれい</rt></ruby>：Aさん（84<ruby>歳<rt>さい</rt></ruby>・<ruby>女性<rt>じょせい</rt></ruby>・<ruby>軽度<rt>けいど</rt></ruby>の<ruby>認知症<rt>にんちしょう</rt></ruby>）', 'case_body': '<ruby>特別養護老人<rt>とくべつようごろうじん</rt></ruby>ホームに<ruby>入所中<rt>にゅうしょちゅう</rt></ruby>。<ruby>最近<rt>さいきん</rt></ruby>、<ruby>日中<rt>にっちゅう</rt></ruby>はリビングのいすに<ruby>座<rt>すわ</rt></ruby>ったまま<ruby>眠<rt>ねむ</rt></ruby>っている（<ruby>傾眠<rt>けいみん</rt></ruby>）ことが<ruby>増<rt>ふ</rt></ruby>えた。<ruby>昼食<rt>ちゅうしょく</rt></ruby>のあとも、ベッドで2<ruby>時間<rt>じかん</rt></ruby>ほど<ruby>昼寝<rt>ひるね</rt></ruby>をしている。<ruby>一方<rt>いっぽう</rt></ruby>、<ruby>夜中<rt>よなか</rt></ruby>の2<ruby>時<rt>じ</rt></ruby>ごろになると<ruby>目<rt>め</rt></ruby>が<ruby>覚<rt>さ</rt></ruby>め、「<ruby>家<rt>いえ</rt></ruby>に<ruby>帰<rt>かえ</rt></ruby>る」と<ruby>言<rt>い</rt></ruby>って<ruby>廊下<rt>ろうか</rt></ruby>を<ruby>歩<rt>ある</rt></ruby>き<ruby>回<rt>まわ</rt></ruby>る（<ruby>徘徊<rt>はいかい</rt></ruby>）ことがある。そのため、<ruby>翌朝<rt>よくあさ</rt></ruby>は<ruby>眠<rt>ねむ</rt></ruby>くて<ruby>起<rt>お</rt></ruby>きられず、<ruby>朝食<rt>ちょうしょく</rt></ruby>をあまり<ruby>食<rt>た</rt></ruby>べられない<ruby>日<rt>ひ</rt></ruby>が<ruby>続<rt>つづ</rt></ruby>いている。', 'hint': '【ヒント：4つの<ruby>視点<rt>してん</rt></ruby>】 ①<ruby>光<rt>ひかり</rt></ruby>\u3000②<ruby>食事<rt>しょくじ</rt></ruby>・<ruby>水分<rt>すいぶん</rt></ruby>\u3000③<ruby>活動<rt>かつどう</rt></ruby>・<ruby>運動<rt>うんどう</rt></ruby>\u3000④<ruby>環境<rt>かんきょう</rt></ruby>（<ruby>音<rt>おと</rt></ruby>・<ruby>温度<rt>おんど</rt></ruby>・<ruby>照明<rt>しょうめい</rt></ruby>）', 'part2': 'Part 2：1<ruby>日<rt>にち</rt></ruby>の<ruby>生活支援<rt>せいかつしえん</rt></ruby>プラン', 'part2_desc': 'Aさんの「<ruby>日中<rt>にっちゅう</rt></ruby>の<ruby>活動<rt>かつどう</rt></ruby>」と「<ruby>夜間<rt>やかん</rt></ruby>の<ruby>休息<rt>きゅうそく</rt></ruby>」のリズムを<ruby>整<rt>ととの</rt></ruby>えるために、4つの<ruby>時間帯<rt>じかんたい</rt></ruby>ごとに<ruby>具体的<rt>ぐたいてき</rt></ruby>な<ruby>支援<rt>しえん</rt></ruby>（2つ<ruby>以上<rt>いじょう</rt></ruby>）と、その<ruby>理由<rt>りゆう</rt></ruby>（<ruby>根拠<rt>こんきょ</rt></ruby>）を<ruby>入力<rt>にゅうりょく</rt></ruby>しましょう。', 't_morning': '① <ruby>朝<rt>あさ</rt></ruby>（<ruby>起床<rt>きしょう</rt></ruby>〜<ruby>午前<rt>ごぜん</rt></ruby>）', 't_noon': '② <ruby>昼<rt>ひる</rt></ruby>（<ruby>昼食<rt>ちゅうしょく</rt></ruby>〜15<ruby>時<rt>じ</rt></ruby>）', 't_evening': '③ <ruby>夕方<rt>ゆうがた</rt></ruby>（15<ruby>時<rt>じ</rt></ruby>〜<ruby>夕食<rt>ゆうしょく</rt></ruby>）', 't_night': '④ <ruby>夜<rt>よる</rt></ruby>（<ruby>就寝前<rt>しゅうしんまえ</rt></ruby>〜<ruby>夜間<rt>やかん</rt></ruby>）', 'lbl_care': '<ruby>具体的<rt>ぐたいてき</rt></ruby>な<ruby>介護支援<rt>かいごしえん</rt></ruby>（2つ<ruby>以上<rt>いじょう</rt></ruby>）', 'lbl_reason': 'なぜそれを<ruby>行<rt>おこな</rt></ruby>うのか（<ruby>根拠<rt>こんきょ</rt></ruby>）', 'lbl_best': '■ <ruby>一番大切<rt>いちばんたいせつ</rt></ruby>だと<ruby>思<rt>おも</rt></ruby>った<ruby>支援<rt>しえん</rt></ruby>と<ruby>理由<rt>りゆう</rt></ruby>', 'part3': 'Part 3：<ruby>確認小<rt>かくにんしょう</rt></ruby>テスト（<ruby>全<rt>ぜん</rt></ruby>5<ruby>問<rt>もん</rt></ruby>）', 'q1_3_inst': '【<ruby>問<rt>とい</rt></ruby>1〜3】<ruby>正<rt>ただ</rt></ruby>しいものに「○」、<ruby>誤<rt>あやま</rt></ruby>っているものに「×」を<ruby>選<rt>えら</rt></ruby>びなさい。', 'q1': '<ruby>問<rt>とい</rt></ruby>1. <ruby>人間<rt>にんげん</rt></ruby>のサーカディアンリズム（<ruby>概日<rt>がいじつ</rt></ruby>リズム）は、<ruby>朝<rt>あさ</rt></ruby>に<ruby>太陽<rt>たいよう</rt></ruby>の<ruby>光<rt>ひかり</rt></ruby>を<ruby>浴<rt>あ</rt></ruby>びることでリセットされる。', 'q2': '<ruby>問<rt>とい</rt></ruby>2. <ruby>高齢者<rt>こうれいしゃ</rt></ruby>は<ruby>加齢<rt>かれい</rt></ruby>にともない、<ruby>深<rt>ふか</rt></ruby>い<ruby>睡眠<rt>すいみん</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>え、<ruby>夜中<rt>よなか</rt></ruby>に<ruby>目<rt>め</rt></ruby>が<ruby>覚<rt>さ</rt></ruby>めにくくなる。', 'q3': '<ruby>問<rt>とい</rt></ruby>3. <ruby>夜<rt>よる</rt></ruby>ぐっすり<ruby>眠<rt>ねむ</rt></ruby>るためには、<ruby>夕方<rt>ゆうがた</rt></ruby>17<ruby>時<rt>じ</rt></ruby>ごろに1<ruby>時間<rt>じかん</rt></ruby>ほど<ruby>昼寝<rt>ひるね</rt></ruby>をするのが<ruby>効果的<rt>こうかてき</rt></ruby>である。', 'q4': '【<ruby>問<rt>とい</rt></ruby>4】<ruby>睡眠<rt>すいみん</rt></ruby>を<ruby>促<rt>うなが</rt></ruby>すホルモンとして、<ruby>最<rt>もっと</rt></ruby>も<ruby>適切<rt>てきせつ</rt></ruby>なものを1つ<ruby>選<rt>えら</rt></ruby>びなさい。', 'q4_opts': '1. インスリン\u3000／\u30002. メラトニン\u3000／\u30003. アドレナリン\u3000／\u30004. コルチゾール\u3000／\u30005. ガストリン', 'q5': '【<ruby>問<rt>とい</rt></ruby>5】<ruby>概日<rt>がいじつ</rt></ruby>リズム<ruby>睡眠障害<rt>すいみんしょうがい</rt></ruby>に<ruby>関<rt>かん</rt></ruby>する<ruby>記述<rt>きじゅつ</rt></ruby>として、<ruby>最<rt>もっと</rt></ruby>も<ruby>適切<rt>てきせつ</rt></ruby>なものを1つ<ruby>選<rt>えら</rt></ruby>びなさい。', 'q5_opts': '1. <ruby>睡眠中<rt>すいみんちゅう</rt></ruby>に<ruby>呼吸<rt>こきゅう</rt></ruby>が<ruby>何度<rt>なんど</rt></ruby>も<ruby>止<rt>と</rt></ruby>まる。<br>2. <ruby>睡眠中<rt>すいみんちゅう</rt></ruby>に<ruby>大声<rt>おおごえ</rt></ruby>を<ruby>出<rt>だ</rt></ruby>したり、<ruby>手足<rt>てあし</rt></ruby>を<ruby>激<rt>はげ</rt></ruby>しく<ruby>動<rt>うご</rt></ruby>かしたりする。<br>3. <ruby>夕方<rt>ゆうがた</rt></ruby>に<ruby>強<rt>つよ</rt></ruby>い<ruby>眠気<rt>ねむけ</rt></ruby>を<ruby>感<rt>かん</rt></ruby>じて<ruby>就寝<rt>しゅうしん</rt></ruby>し、<ruby>深夜<rt>しんや</rt></ruby>に<ruby>目<rt>め</rt></ruby>が<ruby>覚<rt>さ</rt></ruby>めてしまう。<br>4. <ruby>夕方<rt>ゆうがた</rt></ruby>から<ruby>夜<rt>よる</rt></ruby>にかけて、<ruby>脚<rt>あし</rt></ruby>の<ruby>中<rt>なか</rt></ruby>を<ruby>虫<rt>むし</rt></ruby>がはうような<ruby>不快感<rt>ふかいかん</rt></ruby>がある。<br>5. <ruby>睡眠中<rt>すいみんちゅう</rt></ruby>に<ruby>下肢<rt>かし</rt></ruby>が<ruby>勝手<rt>かって</rt></ruby>にピクピクと<ruby>動<rt>うご</rt></ruby>いてしまう。', 'exp1': '<ruby>問<rt>とい</rt></ruby>1（<ruby>正解<rt>せいかい</rt></ruby>：○）：<ruby>朝<rt>あさ</rt></ruby>の<ruby>光<rt>ひかり</rt></ruby>が<ruby>網膜<rt>もうまく</rt></ruby>から<ruby>視交叉上核<rt>しこうさじょうかく</rt></ruby>に<ruby>伝<rt>つた</rt></ruby>わり、<ruby>体内時計<rt>たいないどけい</rt></ruby>が24<ruby>時間<rt>じかん</rt></ruby>にリセットされます。', 'exp2': '<ruby>問<rt>とい</rt></ruby>2（<ruby>正解<rt>せいかい</rt></ruby>：×）：<ruby>加齢<rt>かれい</rt></ruby>にともない<ruby>深<rt>ふか</rt></ruby>い<ruby>睡眠<rt>すいみん</rt></ruby>は<ruby>減<rt>へ</rt></ruby>り、<ruby>中途覚醒<rt>ちゅうとかくせい</rt></ruby>や<ruby>早朝覚醒<rt>そうちょうかくせい</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>えます。', 'exp3': '<ruby>問<rt>とい</rt></ruby>3（<ruby>正解<rt>せいかい</rt></ruby>：×）：<ruby>昼寝<rt>ひるね</rt></ruby>は15<ruby>時<rt>じ</rt></ruby>までに30<ruby>分以内<rt>ふんいない</rt></ruby>が<ruby>望<rt>のぞ</rt></ruby>ましく、<ruby>夕方<rt>ゆうがた</rt></ruby>の<ruby>長<rt>なが</rt></ruby>い<ruby>昼寝<rt>ひるね</rt></ruby>は<ruby>夜<rt>よる</rt></ruby>の<ruby>入眠<rt>にゅうみん</rt></ruby>を<ruby>妨<rt>さまた</rt></ruby>げます。', 'exp4': '<ruby>問<rt>とい</rt></ruby>4（<ruby>正解<rt>せいかい</rt></ruby>：2 メラトニン）：<ruby>朝<rt>あさ</rt></ruby>の<ruby>光<rt>ひかり</rt></ruby>を<ruby>浴<rt>あ</rt></ruby>びてから<ruby>約<rt>やく</rt></ruby>14〜16<ruby>時間後<rt>じかんご</rt></ruby>に<ruby>分泌<rt>ぶんぴつ</rt></ruby>が<ruby>高<rt>たか</rt></ruby>まり、<ruby>自然<rt>しぜん</rt></ruby>な<ruby>眠気<rt>ねむけ</rt></ruby>をつくります。', 'exp5': '<ruby>問<rt>とい</rt></ruby>5（<ruby>正解<rt>せいかい</rt></ruby>：3）：<ruby>体内時計<rt>たいないどけい</rt></ruby>のずれによる<ruby>睡眠<rt>すいみん</rt></ruby>・<ruby>覚醒時間帯<rt>かくせいじかんたい</rt></ruby>の<ruby>異常<rt>いじょう</rt></ruby>です（1＝<ruby>睡眠時無呼吸症候群<rt>すいみんじむこきゅうしょうこうぐん</rt></ruby>、2＝レム<ruby>睡眠行動障害<rt>すいみんこうどうしょうがい</rt></ruby>、4＝レストレスレッグス<ruby>症候群<rt>しょうこうぐん</rt></ruby>、5＝<ruby>周期性四肢運動障害<rt>しゅうきせいししうんどうしょうがい</rt></ruby>）。', 'part4': 'Part 4：<ruby>振<rt>ふ</rt></ruby>り<ruby>返<rt>かえ</rt></ruby>り・<ruby>提出<rt>ていしゅつ</rt></ruby>', 'ref1': '1. <ruby>今日<rt>きょう</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>の<ruby>理解度<rt>りかいど</rt></ruby>を<ruby>選<rt>えら</rt></ruby>んでください。', 'ref2': '2. <ruby>今日<rt>きょう</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>で<ruby>一番印象<rt>いちばんいんしょう</rt></ruby>に<ruby>残<rt>のこ</rt></ruby>ったこと・<ruby>新<rt>あたら</rt></ruby>しく<ruby>知<rt>し</rt></ruby>ったことは<ruby>何<rt>なん</rt></ruby>ですか？', 'ref3': '3. <ruby>介護実習<rt>かいごじっしゅう</rt></ruby>や<ruby>現場<rt>げんば</rt></ruby>で、<ruby>利用者<rt>りようしゃ</rt></ruby>の「<ruby>活動<rt>かつどう</rt></ruby>と<ruby>休息<rt>きゅうそく</rt></ruby>」を<ruby>支援<rt>しえん</rt></ruby>するときに<ruby>意識<rt>いしき</rt></ruby>したいことを1つ<ruby>書<rt>か</rt></ruby>いてください。', 'submit_title': '■ <ruby>回答<rt>かいとう</rt></ruby>の<ruby>保存<rt>ほぞん</rt></ruby>と<ruby>提出<rt>ていしゅつ</rt></ruby>', 'submit_note': '1. <ruby>下<rt>した</rt></ruby>のボタンからファイル（TXT<ruby>推奨<rt>すいしょう</rt></ruby> または CSV）を<ruby>保存<rt>ほぞん</rt></ruby>してください。<br>2. <ruby>保存<rt>ほぞん</rt></ruby>したファイルを Google Classroom の<ruby>課題<rt>かだい</rt></ruby>に<ruby>添付<rt>てんぷ</rt></ruby>して<ruby>提出<rt>ていしゅつ</rt></ruby>してください。', 'err_missing': '■ <ruby>未入力<rt>みにゅうりょく</rt></ruby>の<ruby>必須項目<rt>ひっすこうもく</rt></ruby>があります：<ruby>基本情報<rt>きほんじょうほう</rt></ruby>の「クラス」「<ruby>学籍番号<rt>がくせきばんごう</rt></ruby>」「ニックネーム」をすべて<ruby>入力<rt>にゅうりょく</rt></ruby>してください。', 'share_note': '※ iPhone（Safari）でファイルがうまく<ruby>保存<rt>ほぞん</rt></ruby>できない<ruby>場合<rt>ばあい</rt></ruby>は、<ruby>下<rt>した</rt></ruby>の「iPhone・スマホ<ruby>共有<rt>きょうゆう</rt></ruby>ボタン」から「ファイルに<ruby>保存<rt>ほぞん</rt></ruby>」を<ruby>選<rt>えら</rt></ruby>んでください。'}
+R = {'title': 'サーカディアンリズムを<ruby>整<rt>ととの</rt></ruby>える<ruby>生活支援<rt>せいかつしえん</rt></ruby>', 'subtitle': '<ruby>生活支援技術<rt>せいかつしえんぎじゅつ</rt></ruby>｜<ruby>活動<rt>かつどう</rt></ruby>と<ruby>休息<rt>きゅうそく</rt></ruby>・<ruby>睡眠<rt>すいみん</rt></ruby>の<ruby>介護<rt>かいご</rt></ruby>', 'dark_warn': '■ <ruby>画面<rt>がめん</rt></ruby>が<ruby>見<rt>み</rt></ruby>にくいときは、スマホのダークモードをオフにしてください。',
+    'autosave_note': '■ <ruby>入力<rt>にゅうりょく</rt></ruby>した<ruby>内容<rt>ないよう</rt></ruby>はこのブラウザに<ruby>自動保存<rt>じどうほぞん</rt></ruby>されます（<ruby>画面<rt>がめん</rt></ruby>を<ruby>閉<rt>と</rt></ruby>じても<ruby>再<rt>ふたた</rt></ruby>び<ruby>開<rt>ひら</rt></ruby>くと<ruby>復元<rt>ふくげん</rt></ruby>されます）。', 'sec_info': '■ <ruby>基本情報<rt>きほんじょうほう</rt></ruby>（<ruby>必須<rt>ひっす</rt></ruby>）', 'lbl_class': 'クラス（<ruby>必須<rt>ひっす</rt></ruby>）', 'lbl_sid': '<ruby>学籍番号<rt>がくせきばんごう</rt></ruby>（<ruby>必須<rt>ひっす</rt></ruby>）', 'lbl_nick': 'ニックネーム（<ruby>必須<rt>ひっす</rt></ruby>）', 'lbl_group': 'グループ', 'part1': 'Part 1：<ruby>事例<rt>じれい</rt></ruby>の<ruby>確認<rt>かくにん</rt></ruby>', 'case_head': '■ <ruby>事例<rt>じれい</rt></ruby>：Aさん（84<ruby>歳<rt>さい</rt></ruby>・<ruby>女性<rt>じょせい</rt></ruby>・<ruby>軽度<rt>けいど</rt></ruby>の<ruby>認知症<rt>にんちしょう</rt></ruby>）', 'case_body': '<ruby>特別養護老人<rt>とくべつようごろうじん</rt></ruby>ホームに<ruby>入所中<rt>にゅうしょちゅう</rt></ruby>。<ruby>最近<rt>さいきん</rt></ruby>、<ruby>日中<rt>にっちゅう</rt></ruby>はリビングのいすに<ruby>座<rt>すわ</rt></ruby>ったまま<ruby>眠<rt>ねむ</rt></ruby>っている（<ruby>傾眠<rt>けいみん</rt></ruby>）ことが<ruby>増<rt>ふ</rt></ruby>えた。<ruby>昼食<rt>ちゅうしょく</rt></ruby>のあとも、ベッドで2<ruby>時間<rt>じかん</rt></ruby>ほど<ruby>昼寝<rt>ひるね</rt></ruby>をしている。<ruby>一方<rt>いっぽう</rt></ruby>、<ruby>夜中<rt>よなか</rt></ruby>の2<ruby>時<rt>じ</rt></ruby>ごろになると<ruby>目<rt>め</rt></ruby>が<ruby>覚<rt>さ</rt></ruby>め、「<ruby>家<rt>いえ</rt></ruby>に<ruby>帰<rt>かえ</rt></ruby>る」と<ruby>言<rt>い</rt></ruby>って<ruby>廊下<rt>ろうか</rt></ruby>を<ruby>歩<rt>ある</rt></ruby>き<ruby>回<rt>まわ</rt></ruby>る（<ruby>徘徊<rt>はいかい</rt></ruby>）ことがある。そのため、<ruby>翌朝<rt>よくあさ</rt></ruby>は<ruby>眠<rt>ねむ</rt></ruby>くて<ruby>起<rt>お</rt></ruby>きられず、<ruby>朝食<rt>ちょうしょく</rt></ruby>をあまり<ruby>食<rt>た</rt></ruby>べられない<ruby>日<rt>ひ</rt></ruby>が<ruby>続<rt>つづ</rt></ruby>いている。', 'hint': '【ヒント：4つの<ruby>視点<rt>してん</rt></ruby>】 ①<ruby>光<rt>ひかり</rt></ruby>\u3000②<ruby>食事<rt>しょくじ</rt></ruby>・<ruby>水分<rt>すいぶん</rt></ruby>\u3000③<ruby>活動<rt>かつどう</rt></ruby>・<ruby>運動<rt>うんどう</rt></ruby>\u3000④<ruby>環境<rt>かんきょう</rt></ruby>（<ruby>音<rt>おと</rt></ruby>・<ruby>温度<rt>おんど</rt></ruby>・<ruby>照明<rt>しょうめい</rt></ruby>）', 'part2': 'Part 2：1<ruby>日<rt>にち</rt></ruby>の<ruby>生活支援<rt>せいかつしえん</rt></ruby>プラン', 'part2_desc': 'Aさんの「<ruby>日中<rt>にっちゅう</rt></ruby>の<ruby>活動<rt>かつどう</rt></ruby>」と「<ruby>夜間<rt>やかん</rt></ruby>の<ruby>休息<rt>きゅうそく</rt></ruby>」のリズムを<ruby>整<rt>ととの</rt></ruby>えるために、4つの<ruby>時間帯<rt>じかんたい</rt></ruby>ごとに<ruby>具体的<rt>ぐたいてき</rt></ruby>な<ruby>支援<rt>しえん</rt></ruby>（2つ<ruby>以上<rt>いじょう</rt></ruby>）と、その<ruby>理由<rt>りゆう</rt></ruby>（<ruby>根拠<rt>こんきょ</rt></ruby>）を<ruby>入力<rt>にゅうりょく</rt></ruby>しましょう。', 't_morning': '① <ruby>朝<rt>あさ</rt></ruby>（<ruby>起床<rt>きしょう</rt></ruby>〜<ruby>午前<rt>ごぜん</rt></ruby>）', 't_noon': '② <ruby>昼<rt>ひる</rt></ruby>（<ruby>昼食<rt>ちゅうしょく</rt></ruby>〜15<ruby>時<rt>じ</rt></ruby>）', 't_evening': '③ <ruby>夕方<rt>ゆうがた</rt></ruby>（15<ruby>時<rt>じ</rt></ruby>〜<ruby>夕食<rt>ゆうしょく</rt></ruby>）', 't_night': '④ <ruby>夜<rt>よる</rt></ruby>（<ruby>就寝前<rt>しゅうしんまえ</rt></ruby>〜<ruby>夜間<rt>やかん</rt></ruby>）', 'lbl_care': '<ruby>具体的<rt>ぐたいてき</rt></ruby>な<ruby>介護支援<rt>かいごしえん</rt></ruby>（2つ<ruby>以上<rt>いじょう</rt></ruby>）', 'lbl_reason': 'なぜそれを<ruby>行<rt>おこな</rt></ruby>うのか（<ruby>根拠<rt>こんきょ</rt></ruby>）', 'lbl_best': '■ <ruby>一番大切<rt>いちばんたいせつ</rt></ruby>だと<ruby>思<rt>おも</rt></ruby>った<ruby>支援<rt>しえん</rt></ruby>と<ruby>理由<rt>りゆう</rt></ruby>', 'part3': 'Part 3：<ruby>確認小<rt>かくにんしょう</rt></ruby>テスト（<ruby>全<rt>ぜん</rt></ruby>5<ruby>問<rt>もん</rt></ruby>）', 'q1_3_inst': '【<ruby>問<rt>とい</rt></ruby>1〜3】<ruby>正<rt>ただ</rt></ruby>しいものに「○」、<ruby>誤<rt>あやま</rt></ruby>っているものに「×」を<ruby>選<rt>えら</rt></ruby>びなさい。', 'q1': '<ruby>問<rt>とい</rt></ruby>1. <ruby>人間<rt>にんげん</rt></ruby>のサーカディアンリズム（<ruby>概日<rt>がいじつ</rt></ruby>リズム）は、<ruby>朝<rt>あさ</rt></ruby>に<ruby>太陽<rt>たいよう</rt></ruby>の<ruby>光<rt>ひかり</rt></ruby>を<ruby>浴<rt>あ</rt></ruby>びることでリセットされる。', 'q2': '<ruby>問<rt>とい</rt></ruby>2. <ruby>高齢者<rt>こうれいしゃ</rt></ruby>は<ruby>加齢<rt>かれい</rt></ruby>にともない、<ruby>深<rt>ふか</rt></ruby>い<ruby>睡眠<rt>すいみん</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>え、<ruby>夜中<rt>よなか</rt></ruby>に<ruby>目<rt>め</rt></ruby>が<ruby>覚<rt>さ</rt></ruby>めにくくなる。', 'q3': '<ruby>問<rt>とい</rt></ruby>3. <ruby>夜<rt>よる</rt></ruby>ぐっすり<ruby>眠<rt>ねむ</rt></ruby>るためには、<ruby>夕方<rt>ゆうがた</rt></ruby>17<ruby>時<rt>じ</rt></ruby>ごろに1<ruby>時間<rt>じかん</rt></ruby>ほど<ruby>昼寝<rt>ひるね</rt></ruby>をするのが<ruby>効果的<rt>こうかてき</rt></ruby>である。', 'q4': '【<ruby>問<rt>とい</rt></ruby>4】<ruby>睡眠<rt>すいみん</rt></ruby>を<ruby>促<rt>うなが</rt></ruby>すホルモンとして、<ruby>最<rt>もっと</rt></ruby>も<ruby>適切<rt>てきせつ</rt></ruby>なものを1つ<ruby>選<rt>えら</rt></ruby>びなさい。', 'q4_opts': '1. インスリン\u3000／\u30002. メラトニン\u3000／\u30003. アドレナリン\u3000／\u30004. コルチゾール\u3000／\u30005. ガストリン', 'q5': '【<ruby>問<rt>とい</rt></ruby>5】<ruby>概日<rt>がいじつ</rt></ruby>リズム<ruby>睡眠障害<rt>すいみんしょうがい</rt></ruby>に<ruby>関<rt>かん</rt></ruby>する<ruby>記述<rt>きじゅつ</rt></ruby>として、<ruby>最<rt>もっと</rt></ruby>も<ruby>適切<rt>てきせつ</rt></ruby>なものを1つ<ruby>選<rt>えら</rt></ruby>びなさい。', 'q5_opts': '1. <ruby>睡眠中<rt>すいみんちゅう</rt></ruby>に<ruby>呼吸<rt>こきゅう</rt></ruby>が<ruby>何度<rt>なんど</rt></ruby>も<ruby>止<rt>と</rt></ruby>まる。<br>2. <ruby>睡眠中<rt>すいみんちゅう</rt></ruby>に<ruby>大声<rt>おおごえ</rt></ruby>を<ruby>出<rt>だ</rt></ruby>したり、<ruby>手足<rt>てあし</rt></ruby>を<ruby>激<rt>はげ</rt></ruby>しく<ruby>動<rt>うご</rt></ruby>かしたりする。<br>3. <ruby>夕方<rt>ゆうがた</rt></ruby>に<ruby>強<rt>つよ</rt></ruby>い<ruby>眠気<rt>ねむけ</rt></ruby>を<ruby>感<rt>かん</rt></ruby>じて<ruby>就寝<rt>しゅうしん</rt></ruby>し、<ruby>深夜<rt>しんや</rt></ruby>に<ruby>目<rt>め</rt></ruby>が<ruby>覚<rt>さ</rt></ruby>めてしまう。<br>4. <ruby>夕方<rt>ゆうがた</rt></ruby>から<ruby>夜<rt>よる</rt></ruby>にかけて、<ruby>脚<rt>あし</rt></ruby>の<ruby>中<rt>なか</rt></ruby>を<ruby>虫<rt>むし</rt></ruby>がはうような<ruby>不快感<rt>ふかいかん</rt></ruby>がある。<br>5. <ruby>睡眠中<rt>すいみんちゅう</rt></ruby>に<ruby>下肢<rt>かし</rt></ruby>が<ruby>勝手<rt>かって</rt></ruby>にピクピクと<ruby>動<rt>うご</rt></ruby>いてしまう。', 'exp1': '<ruby>問<rt>とい</rt></ruby>1（<ruby>正解<rt>せいかい</rt></ruby>：○）：<ruby>朝<rt>あさ</rt></ruby>の<ruby>光<rt>ひかり</rt></ruby>が<ruby>網膜<rt>もうまく</rt></ruby>から<ruby>視交叉上核<rt>しこうさじょうかく</rt></ruby>に<ruby>伝<rt>つた</rt></ruby>わり、<ruby>体内時計<rt>たいないどけい</rt></ruby>が24<ruby>時間<rt>じかん</rt></ruby>にリセットされます。', 'exp2': '<ruby>問<rt>とい</rt></ruby>2（<ruby>正解<rt>せいかい</rt></ruby>：×）：<ruby>加齢<rt>かれい</rt></ruby>にともない<ruby>深<rt>ふか</rt></ruby>い<ruby>睡眠<rt>すいみん</rt></ruby>は<ruby>減<rt>へ</rt></ruby>り、<ruby>中途覚醒<rt>ちゅうとかくせい</rt></ruby>や<ruby>早朝覚醒<rt>そうちょうかくせい</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>えます。', 'exp3': '<ruby>問<rt>とい</rt></ruby>3（<ruby>正解<rt>せいかい</rt></ruby>：×）：<ruby>昼寝<rt>ひるね</rt></ruby>は15<ruby>時<rt>じ</rt></ruby>までに30<ruby>分以内<rt>ふんいない</rt></ruby>が<ruby>望<rt>のぞ</rt></ruby>ましく、<ruby>夕方<rt>ゆうがた</rt></ruby>の<ruby>長<rt>なが</rt></ruby>い<ruby>昼寝<rt>ひるね</rt></ruby>は<ruby>夜<rt>よる</rt></ruby>の<ruby>入眠<rt>にゅうみん</rt></ruby>を<ruby>妨<rt>さまた</rt></ruby>げます。', 'exp4': '<ruby>問<rt>とい</rt></ruby>4（<ruby>正解<rt>せいかい</rt></ruby>：2 メラトニン）：<ruby>朝<rt>あさ</rt></ruby>の<ruby>光<rt>ひかり</rt></ruby>を<ruby>浴<rt>あ</rt></ruby>びてから<ruby>約<rt>やく</rt></ruby>14〜16<ruby>時間後<rt>じかんご</rt></ruby>に<ruby>分泌<rt>ぶんぴつ</rt></ruby>が<ruby>高<rt>たか</rt></ruby>まり、<ruby>自然<rt>しぜん</rt></ruby>な<ruby>眠気<rt>ねむけ</rt></ruby>をつくります。', 'exp5': '<ruby>問<rt>とい</rt></ruby>5（<ruby>正解<rt>せいかい</rt></ruby>：3）：<ruby>体内時計<rt>たいないどけい</rt></ruby>のずれによる<ruby>睡眠<rt>すいみん</rt></ruby>・<ruby>覚醒時間帯<rt>かくせいじかんたい</rt></ruby>の<ruby>異常<rt>いじょう</rt></ruby>です（1＝<ruby>睡眠時無呼吸症候群<rt>すいみんじむこきゅうしょうこうぐん</rt></ruby>、2＝レム<ruby>睡眠行動障害<rt>すいみんこうどうしょうがい</rt></ruby>、4＝レストレスレッグス<ruby>症候群<rt>しょうこうぐん</rt></ruby>、5＝<ruby>周期性四肢運動障害<rt>しゅうきせいししうんどうしょうがい</rt></ruby>）。', 'part4': 'Part 4：<ruby>振<rt>ふ</rt></ruby>り<ruby>返<rt>かえ</rt></ruby>り・<ruby>提出<rt>ていしゅつ</rt></ruby>', 'ref1': '1. <ruby>今日<rt>きょう</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>の<ruby>理解度<rt>りかいど</rt></ruby>を<ruby>選<rt>えら</rt></ruby>んでください。', 'ref2': '2. <ruby>今日<rt>きょう</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>で<ruby>一番印象<rt>いちばんいんしょう</rt></ruby>に<ruby>残<rt>のこ</rt></ruby>ったこと・<ruby>新<rt>あたら</rt></ruby>しく<ruby>知<rt>し</rt></ruby>ったことは<ruby>何<rt>なん</rt></ruby>ですか？', 'ref3': '3. <ruby>介護実習<rt>かいごじっしゅう</rt></ruby>や<ruby>現場<rt>げんば</rt></ruby>で、<ruby>利用者<rt>りようしゃ</rt></ruby>の「<ruby>活動<rt>かつどう</rt></ruby>と<ruby>休息<rt>きゅうそく</rt></ruby>」を<ruby>支援<rt>しえん</rt></ruby>するときに<ruby>意識<rt>いしき</rt></ruby>したいことを1つ<ruby>書<rt>か</rt></ruby>いてください。', 'submit_title': '■ <ruby>回答<rt>かいとう</rt></ruby>の<ruby>保存<rt>ほぞん</rt></ruby>と<ruby>提出<rt>ていしゅつ</rt></ruby>', 'submit_note': '1. <ruby>下<rt>した</rt></ruby>のボタンからファイル（TXT<ruby>推奨<rt>すいしょう</rt></ruby> または CSV）を<ruby>保存<rt>ほぞん</rt></ruby>してください。<br>2. <ruby>保存<rt>ほぞん</rt></ruby>したファイルを Google Classroom の<ruby>課題<rt>かだい</rt></ruby>に<ruby>添付<rt>てんぷ</rt></ruby>して<ruby>提出<rt>ていしゅつ</rt></ruby>してください。', 'err_missing': '■ <ruby>未入力<rt>みにゅうりょく</rt></ruby>の<ruby>必須項目<rt>ひっすこうもく</rt></ruby>があります：<ruby>基本情報<rt>きほんじょうほう</rt></ruby>の「クラス」「<ruby>学籍番号<rt>がくせきばんごう</rt></ruby>」「ニックネーム」をすべて<ruby>入力<rt>にゅうりょく</rt></ruby>してください。', 'share_note': '※ iPhone（Safari）でファイルがうまく<ruby>保存<rt>ほぞん</rt></ruby>できない<ruby>場合<rt>ばあい</rt></ruby>は、<ruby>下<rt>した</rt></ruby>の「iPhone・スマホ<ruby>共有<rt>きょうゆう</rt></ruby>ボタン」から「ファイルに<ruby>保存<rt>ほぞん</rt></ruby>」を<ruby>選<rt>えら</rt></ruby>んでください。'}
 VOCAB_ROWS = "<tr><td class='v-term'>サーカディアンリズム（<ruby>概日<rt>がいじつ</rt></ruby>リズム）</td><td class='v-desc'><ruby>約<rt>やく</rt></ruby>24<ruby>時間<rt>じかん</rt></ruby>の<ruby>体内時計<rt>たいないどけい</rt></ruby>。<ruby>朝<rt>あさ</rt></ruby>の<ruby>光<rt>ひかり</rt></ruby>と<ruby>食事<rt>しょくじ</rt></ruby>でリセットする。</td></tr><tr><td class='v-term'><ruby>視交叉上核<rt>しこうさじょうかく</rt></ruby></td><td class='v-desc'><ruby>脳<rt>のう</rt></ruby>にあり、<ruby>体内時計<rt>たいないどけい</rt></ruby>をコントロールする<ruby>場所<rt>ばしょ</rt></ruby>。</td></tr><tr><td class='v-term'>セロトニン</td><td class='v-desc'><ruby>日中<rt>にっちゅう</rt></ruby>の<ruby>活動<rt>かつどう</rt></ruby>や<ruby>気持<rt>きも</rt></ruby>ちの<ruby>安定<rt>あんてい</rt></ruby>にかかわる<ruby>物質<rt>ぶっしつ</rt></ruby>。<ruby>朝<rt>あさ</rt></ruby>の<ruby>光<rt>ひかり</rt></ruby>で<ruby>増<rt>ふ</rt></ruby>える。</td></tr><tr><td class='v-term'>メラトニン</td><td class='v-desc'><ruby>夜<rt>よる</rt></ruby>に<ruby>出<rt>で</rt></ruby>て<ruby>自然<rt>しぜん</rt></ruby>な<ruby>眠気<rt>ねむけ</rt></ruby>をつくるホルモン。</td></tr><tr><td class='v-term'><ruby>交感神経<rt>こうかんしんけい</rt></ruby>／<ruby>副交感神経<rt>ふくこうかんしんけい</rt></ruby></td><td class='v-desc'><ruby>昼<rt>ひる</rt></ruby>の「<ruby>活動<rt>かつどう</rt></ruby>モード」と<ruby>夜<rt>よる</rt></ruby>の「リラックスモード」を<ruby>切<rt>き</rt></ruby>りかえる<ruby>神経<rt>しんけい</rt></ruby>。</td></tr><tr><td class='v-term'><ruby>深部体温<rt>しんぶたいおん</rt></ruby></td><td class='v-desc'>からだの<ruby>奥<rt>おく</rt></ruby>の<ruby>温度<rt>おんど</rt></ruby>。<ruby>下<rt>さ</rt></ruby>がるときに<ruby>眠気<rt>ねむけ</rt></ruby>が<ruby>起<rt>お</rt></ruby>きる。</td></tr><tr><td class='v-term'><ruby>睡眠圧<rt>すいみんあつ</rt></ruby></td><td class='v-desc'><ruby>日中<rt>にっちゅう</rt></ruby>に<ruby>活動<rt>かつどう</rt></ruby>するほどたまる「<ruby>眠<rt>ねむ</rt></ruby>りたい<ruby>力<rt>ちから</rt></ruby>」。</td></tr><tr><td class='v-term'><ruby>睡眠相前進<rt>すいみんそうぜんしん</rt></ruby></td><td class='v-desc'><ruby>高齢者<rt>こうれいしゃ</rt></ruby>に<ruby>多<rt>おお</rt></ruby>い「<ruby>早寝早起<rt>はやねはやお</rt></ruby>き」の<ruby>変化<rt>へんか</rt></ruby>。</td></tr><tr><td class='v-term'><ruby>中途覚醒<rt>ちゅうとかくせい</rt></ruby>／<ruby>早朝覚醒<rt>そうちょうかくせい</rt></ruby></td><td class='v-desc'><ruby>夜中<rt>よなか</rt></ruby>や<ruby>朝早<rt>あさはや</rt></ruby>くに<ruby>目<rt>め</rt></ruby>が<ruby>覚<rt>さ</rt></ruby>めてしまうこと。</td></tr><tr><td class='v-term'><ruby>傾眠<rt>けいみん</rt></ruby></td><td class='v-desc'><ruby>日中<rt>にっちゅう</rt></ruby>、うとうとと<ruby>眠<rt>ねむ</rt></ruby>っている<ruby>状態<rt>じょうたい</rt></ruby>。</td></tr><tr><td class='v-term'><ruby>夜間<rt>やかん</rt></ruby>せん<ruby>妄<rt>もう</rt></ruby></td><td class='v-desc'><ruby>夜<rt>よる</rt></ruby>に<ruby>急<rt>きゅう</rt></ruby>に<ruby>混乱<rt>こんらん</rt></ruby>したり<ruby>興奮<rt>こうふん</rt></ruby>したりする<ruby>状態<rt>じょうたい</rt></ruby>。</td></tr><tr><td class='v-term'><ruby>離床<rt>りしょう</rt></ruby>／<ruby>日光浴<rt>にっこうよく</rt></ruby></td><td class='v-desc'><ruby>朝<rt>あさ</rt></ruby>ベッドから<ruby>起<rt>お</rt></ruby>きること／<ruby>太陽<rt>たいよう</rt></ruby>の<ruby>光<rt>ひかり</rt></ruby>を<ruby>浴<rt>あ</rt></ruby>びること。</td></tr><tr><td class='v-term'><ruby>足浴<rt>そくよく</rt></ruby>／<ruby>睡眠衛生<rt>すいみんえいせい</rt></ruby></td><td class='v-desc'>お<ruby>湯<rt>ゆ</rt></ruby>に<ruby>足<rt>あし</rt></ruby>をつけて<ruby>温<rt>あたた</rt></ruby>めるケア／よい<ruby>睡眠<rt>すいみん</rt></ruby>のための<ruby>環境<rt>かんきょう</rt></ruby>づくり。</td></tr>"
 
 DEFAULTS = {
@@ -240,9 +246,66 @@ DEFAULTS = {
     "ref_impr": "",
     "ref_action": "",
 }
+STORAGE_KEY = "circadian_rhythm_work_v1"
+PERSIST_KEYS = list(DEFAULTS.keys())
+VALID_OPTIONS = {
+    "student_class": {None, "26A", "26B", "27A", "27B"},
+    "group_name": {"個人ワーク", "1班", "2班", "3班", "4班", "5班", "6班"},
+    "q1": {None, "○", "×"},
+    "q2": {None, "○", "×"},
+    "q3": {None, "○", "×"},
+    "q4": {None, "1", "2", "3", "4", "5"},
+    "q5": {None, "1", "2", "3", "4", "5"},
+    "ref_level": {None, "よくわかった", "だいたいわかった", "少し難しかった", "わからなかった"},
+}
+
 for k, v in DEFAULTS.items():
     if k not in st.session_state:
         st.session_state[k] = v
+
+if "_ls_loaded" not in st.session_state:
+    st.session_state["_ls_loaded"] = False
+if "_last_saved_json" not in st.session_state:
+    st.session_state["_last_saved_json"] = ""
+if "_save_seq" not in st.session_state:
+    st.session_state["_save_seq"] = 0
+if "_need_ls_clear" not in st.session_state:
+    st.session_state["_need_ls_clear"] = False
+if "_clear_seq" not in st.session_state:
+    st.session_state["_clear_seq"] = 0
+
+# 初回ロード時のみブラウザの localStorage から入力内容を復元（ウィジェット生成前に実行）
+if streamlit_js_eval is not None and not st.session_state["_ls_loaded"]:
+    ls_read_js = (
+        f"(() => {{ try {{ return localStorage.getItem({json.dumps(STORAGE_KEY)}) || ''; }}"
+        " catch(e) { return ''; } })()"
+    )
+    ls_raw = streamlit_js_eval(js_expressions=ls_read_js, key="ls_load_once")
+    if ls_raw is not None:
+        st.session_state["_ls_loaded"] = True
+        if isinstance(ls_raw, str) and ls_raw.strip():
+            try:
+                saved = json.loads(ls_raw)
+                if isinstance(saved, dict):
+                    for k in PERSIST_KEYS:
+                        if k not in saved:
+                            continue
+                        val = saved[k]
+                        if k in VALID_OPTIONS:
+                            if val in VALID_OPTIONS[k]:
+                                st.session_state[k] = val
+                        elif k == "graded":
+                            if isinstance(val, bool):
+                                st.session_state[k] = val
+                        else:
+                            if isinstance(val, str):
+                                st.session_state[k] = val
+            except Exception:
+                pass
+        st.session_state["_last_saved_json"] = json.dumps(
+            {k: st.session_state[k] for k in PERSIST_KEYS},
+            ensure_ascii=False,
+        )
 
 # ==============================================================================
 # ヘッダー & ミニ単語帳
@@ -253,7 +316,7 @@ st.markdown(
         <h1>{R["title"]}</h1>
         <div class="sub">{R["subtitle"]}</div>
     </div>
-    <div class="notice-bar">{R["dark_warn"]}</div>
+    <div class="notice-bar">{R["dark_warn"]}<br>{R["autosave_note"]}</div>
     """,
     unsafe_allow_html=True,
 )
@@ -476,6 +539,50 @@ else:
             mime="text/csv",
         )
 
+    # 提出用テキストをコピーする（貼付け提出用）
+    copy_template = """
+    <div style="font-family:sans-serif; margin-top:6px;">
+      <button id="copySubmitBtn" style="width:100%; padding:11px 12px; background:#145A32; color:#FFFFFF; border:none; border-radius:6px; font-weight:700; font-size:14px; cursor:pointer;">
+        ■ 提出用テキストをコピーする（貼付け提出用）
+      </button>
+      <div id="copyMsg" style="font-size:12px; color:#145A32; font-weight:700; margin-top:6px;"></div>
+    </div>
+    <script>
+      const copyTextData = __COPY_TXT_JSON__;
+      document.getElementById("copySubmitBtn").addEventListener("click", async () => {
+        const msg = document.getElementById("copyMsg");
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(copyTextData);
+          } else {
+            throw new Error("Clipboard API unavailable");
+          }
+          msg.textContent = "■ コピーしました！Google Classroom に貼り付けて提出してください。";
+        } catch (err) {
+          try {
+            const ta = document.createElement("textarea");
+            ta.value = copyTextData;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.focus();
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+            msg.textContent = "■ コピーしました！Google Classroom に貼り付けて提出してください。";
+          } catch (e2) {
+            msg.textContent = "■ 自動コピーできない場合は、下の「提出用テキストを確認・手動コピー」からコピーしてください。";
+          }
+        }
+      });
+    </script>
+    """
+    copy_html = copy_template.replace("__COPY_TXT_JSON__", json.dumps(txt_content))
+    components.html(copy_html, height=78)
+
+    with st.expander("■ 提出用テキストを確認・手動コピーする", expanded=False):
+        st.code(txt_content, language=None)
+
     st.markdown(f'<div style="font-size:0.84rem; line-height:1.9; color:#333333; margin-top:8px;">{R["share_note"]}</div>', unsafe_allow_html=True)
 
     share_template = """
@@ -532,10 +639,15 @@ st.markdown("<hr style='margin:16px 0; border:none; border-top:1px solid #D5DBDB
 col_g, col_r = st.columns(2)
 with col_g:
     st.link_button("■ Google Classroom を開く", "https://classroom.google.com/")
-
 def reset_all():
     for k, v in DEFAULTS.items():
         st.session_state[k] = v
+    st.session_state["_need_ls_clear"] = True
+    st.session_state["_clear_seq"] += 1
+    st.session_state["_last_saved_json"] = json.dumps(
+        {k: DEFAULTS[k] for k in PERSIST_KEYS},
+        ensure_ascii=False,
+    )
 
 with col_r:
     st.button(
@@ -543,3 +655,36 @@ with col_r:
         key="btn_reset",
         on_click=reset_all,
     )
+
+# ==============================================================================
+# ブラウザ localStorage 自動保存 / リセット時クリア
+# ==============================================================================
+if streamlit_js_eval is not None:
+    if st.session_state["_need_ls_clear"]:
+        clear_js = (
+            f"(() => {{ try {{ localStorage.removeItem({json.dumps(STORAGE_KEY)}); }}"
+            " catch(e) {} })()"
+        )
+        streamlit_js_eval(
+            js_expressions=clear_js,
+            want_output=False,
+            key=f"ls_clear_{st.session_state['_clear_seq']}",
+        )
+        st.session_state["_need_ls_clear"] = False
+    elif st.session_state["_ls_loaded"]:
+        current_json = json.dumps(
+            {k: st.session_state[k] for k in PERSIST_KEYS},
+            ensure_ascii=False,
+        )
+        if current_json != st.session_state["_last_saved_json"]:
+            st.session_state["_save_seq"] += 1
+            save_js = (
+                f"(() => {{ try {{ localStorage.setItem({json.dumps(STORAGE_KEY)}, {json.dumps(current_json)}); }}"
+                " catch(e) {} })()"
+            )
+            streamlit_js_eval(
+                js_expressions=save_js,
+                want_output=False,
+                key=f"ls_save_{st.session_state['_save_seq']}",
+            )
+            st.session_state["_last_saved_json"] = current_json
